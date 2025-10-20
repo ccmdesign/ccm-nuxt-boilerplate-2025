@@ -1,25 +1,39 @@
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineContentConfig, defineCollection } from '@nuxt/content'
 import { z } from 'zod'
+
+const rootDir = dirname(fileURLToPath(import.meta.url))
+const contentDir = resolve(rootDir, 'src/content')
 
 export default defineContentConfig({
   collections: {
     blog: defineCollection({
       type: 'page',
-      source: 'blog/*.md',
+      source: {
+        include: 'blog/*.md',
+        cwd: contentDir
+      },
       schema: z.object({
         published: z.boolean().default(true)
       })
     }),
     casestudies: defineCollection({
       type: 'page',
-      source: 'case-studies/*.md',
+      source: {
+        include: 'case-studies/*.md',
+        cwd: contentDir
+      },
       schema: z.object({
         published: z.boolean().default(true)
       })
     }),
     services: defineCollection({
       type: 'page',
-      source: 'services/*.md',
+      source: {
+        include: 'services/*.md',
+        cwd: contentDir
+      },
       schema: z.object({
         // Adding a basic schema for services as well
         status: z.string().optional()
@@ -27,7 +41,10 @@ export default defineContentConfig({
     }),
     uilibrary: defineCollection({
       type: 'page',
-      source: 'ui-library/**/*.md',
+      source: {
+        include: 'ui-library/**/*.md',
+        cwd: contentDir
+      },
       schema: z.object({
         published: z.boolean().default(true),
         title: z.string().optional(),

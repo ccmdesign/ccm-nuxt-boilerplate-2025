@@ -5,6 +5,7 @@
 .nitro
 .cache
 dist
+coverage/
 
 # Node dependencies
 node_modules
@@ -22,6 +23,6 @@ logs
 .env
 .env.*
 !.env.example
-content/
+/content/
 
 package-lock.json

@@ -17,11 +17,11 @@ description: "Task list template for feature implementation"
 - Include exact file paths in descriptions
 
 ## Path Conventions
-- Pages live in `pages/` (routing) and MUST stay orchestration-only.
-- Reusable UI belongs in `components/ccm*/`.
-- Shared logic/composables belong in `composables/` and Pinia stores in `plugins/` when required.
-- Content is stored under `content/` and CSS layers under `public/css/`.
-- Vitest specs mirror source structure inside `tests/` (e.g., `tests/components/`, `tests/composables/`).
+- Pages live in `src/pages/` (routing) and MUST stay orchestration-only.
+- Reusable UI belongs in `src/components/ccm*/`.
+- Shared logic/composables belong in `src/composables/` and Pinia stores in `src/plugins/` when required.
+- Content is stored under `src/content/` and CSS layers under `src/public/css/`.
+- Vitest specs mirror source structure inside `src/tests/` (e.g., `src/tests/components/`, `src/tests/composables/`).
 
 <!-- 
   ============================================================================
@@ -46,7 +46,7 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Scaffold feature directories (e.g., `components/ccmFeature/`, `content/feature/`)
+- [ ] T001 Scaffold feature directories (e.g., `src/components/ccmFeature/`, `src/content/feature/`)
 - [ ] T002 Ensure dependencies installed (`npm install`)
 - [ ] T003 [P] Configure linting (`npx eslint . --ext .ts,.vue`) and formatting checkpoints
 
@@ -62,10 +62,10 @@ Examples of foundational tasks (adjust based on your project):
 
 - [ ] T004 Create/extend base layout or shared `ccm` components required across stories
 - [ ] T005 [P] Add composables/Pinia stores for shared data or configuration
-- [ ] T006 [P] Define required Markdown/content entries with front matter in `content/`
-- [ ] T007 Register necessary plugins in `plugins/` and expose runtime config defaults
+- [ ] T006 [P] Define required Markdown/content entries with front matter in `src/content/`
+- [ ] T007 Register necessary plugins in `src/plugins/` and expose runtime config defaults
 - [ ] T008 Configure error handling/logging for affected server routes (if any)
-- [ ] T009 Update `public/css` layers with required tokens/utilities
+- [ ] T009 Update `src/public/css` layers with required tokens/utilities
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -81,16 +81,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Component test for `ccmFeaturePrimary.vue` in `tests/components/ccmFeaturePrimary.spec.ts`
-- [ ] T011 [P] [US1] Composable test for `useFeatureData` in `tests/composables/useFeatureData.spec.ts`
+- [ ] T010 [P] [US1] Component test for `ccmFeaturePrimary.vue` in `src/tests/components/ccmFeaturePrimary.spec.ts`
+- [ ] T011 [P] [US1] Composable test for `useFeatureData` in `src/tests/composables/useFeatureData.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Build `components/ccmFeaturePrimary.vue` with `<script setup lang="ts">`
-- [ ] T013 [P] [US1] Add supporting elements (e.g., call-to-action) in `components/ccmFeature/`
-- [ ] T014 [US1] Implement `useFeatureData.ts` composable under `composables/`
-- [ ] T015 [US1] Wire route in `pages/feature.vue` to use the new components/composables
-- [ ] T016 [US1] Load copy from `content/feature/index.md` and handle empty state
+- [ ] T012 [P] [US1] Build `src/components/ccmFeaturePrimary.vue` with `<script setup lang="ts">`
+- [ ] T013 [P] [US1] Add supporting elements (e.g., call-to-action) in `src/components/ccmFeature/`
+- [ ] T014 [US1] Implement `useFeatureData.ts` composable under `src/composables/`
+- [ ] T015 [US1] Wire route in `src/pages/feature.vue` to use the new components/composables
+- [ ] T016 [US1] Load copy from `src/content/feature/index.md` and handle empty state
 - [ ] T017 [US1] Ensure logging/analytics hooks fire where required
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
@@ -105,13 +105,13 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Component test for secondary view in `tests/components/ccmFeatureSecondary.spec.ts`
-- [ ] T019 [P] [US2] Store/composable regression test in `tests/composables/useFeatureData.spec.ts`
+- [ ] T018 [P] [US2] Component test for secondary view in `src/tests/components/ccmFeatureSecondary.spec.ts`
+- [ ] T019 [P] [US2] Store/composable regression test in `src/tests/composables/useFeatureData.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Extend `content/` collection with P2-specific entries
-- [ ] T021 [US2] Add interactive behavior within `components/ccmFeatureSecondary.vue`
+- [ ] T020 [P] [US2] Extend `src/content/` collection with P2-specific entries
+- [ ] T021 [US2] Add interactive behavior within `src/components/ccmFeatureSecondary.vue`
 - [ ] T022 [US2] Update composables or Pinia store to expose additional state
 - [ ] T023 [US2] Integrate new component into layout while preserving US1 independence
 
@@ -132,8 +132,8 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Add tertiary content variants under `content/feature/`
-- [ ] T027 [US3] Enhance `components/ccmFeatureTertiary.vue` with progressive enhancement
+- [ ] T026 [P] [US3] Add tertiary content variants under `src/content/feature/`
+- [ ] T027 [US3] Enhance `src/components/ccmFeatureTertiary.vue` with progressive enhancement
 - [ ] T028 [US3] Update route/page level composition while keeping composables reusable
 
 **Checkpoint**: All user stories should now be independently functional
@@ -148,7 +148,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates (`content/`, README extracts, or design notes)
+- [ ] TXXX [P] Documentation updates (`src/content/`, README extracts, or design notes)
 - [ ] TXXX Code cleanup and refactoring (split oversized components, remove dead composables)
 - [ ] TXXX Performance optimization (analyze bundle via `npm run build --analyze`)
 - [ ] TXXX [P] Additional Vitest coverage (component/composable)
@@ -197,12 +197,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Component test for `ccmFeaturePrimary` in tests/components/ccmFeaturePrimary.spec.ts"
-Task: "Composable test for `useFeatureData` in tests/composables/useFeatureData.spec.ts"
+Task: "Component test for `ccmFeaturePrimary` in src/tests/components/ccmFeaturePrimary.spec.ts"
+Task: "Composable test for `useFeatureData` in src/tests/composables/useFeatureData.spec.ts"
 
 # Launch UI building tasks for User Story 1 together:
-Task: "Build `components/ccmFeaturePrimary.vue`"
-Task: "Add supporting `components/ccmFeature/CallToAction.vue`"
+Task: "Build `src/components/ccmFeaturePrimary.vue`"
+Task: "Add supporting `src/components/ccmFeature/CallToAction.vue`"
 ```
 
 ---

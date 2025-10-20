@@ -13,14 +13,14 @@ Sync Impact Report
 ## Core Principles
 
 ### Component-First Pages
-- `pages/` files MUST limit themselves to Nuxt orchestration (`definePageMeta`, composable wiring, layout selection) and render UI through reusable `components/ccm*.vue` building blocks.
-- Every new shared component MUST live under `components/` with a PascalCase `ccm` prefix, use `<script setup lang="ts">`, and expose typed props/emit contracts.
+- `src/pages/` files MUST limit themselves to Nuxt orchestration (`definePageMeta`, composable wiring, layout selection) and render UI through reusable `src/components/ccm*.vue` building blocks.
+- Every new shared component MUST live under `src/components/` with a PascalCase `ccm` prefix, use `<script setup lang="ts">`, and expose typed props/emit contracts.
 - Layout-wide chrome MUST reside in `layouts/` and remain free from feature-specific business logic.
 *Rationale: Strict separation keeps route files maintainable and enables reuse across marketing surfaces.*
 
 ### Layered Styling Discipline
-- Styling changes MUST flow through the existing `@layer` stack in `public/css/` (reset → defaults → utils → overrides); component-scoped PostCSS MUST defer to these tokens.
-- New design tokens (colors, spacing, typography) MUST be declared in `public/css/vars/` and documented in the feature PR.
+- Styling changes MUST flow through the existing `@layer` stack in `src/public/css/` (reset → defaults → utils → overrides); component-scoped PostCSS MUST defer to these tokens.
+- New design tokens (colors, spacing, typography) MUST be declared in `src/public/css/vars/` and documented in the feature PR.
 - Inline styles and ad-hoc global overrides are prohibited unless an incident hotfix is documented and scheduled for remediation within the next release.
 *Rationale: Layer enforcement protects the design system and prevents regressions when CSS loads out of order.*
 

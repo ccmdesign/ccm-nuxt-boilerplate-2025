@@ -76,10 +76,10 @@
 
 ### Functional Requirements
 
-- **FR-001**: Feature MUST render via `components/ccm*.vue`, keeping `pages/` files limited to orchestration.
+- **FR-001**: Feature MUST render via `src/components/ccm*.vue`, keeping `src/pages/` files limited to orchestration.
 - **FR-002**: Copy and metadata MUST load from `@nuxt/content` or documented runtime config, never hard-coded inside components.
-- **FR-003**: Composables MUST follow the `useFeature` naming convention and live in `composables/`, returning typed data structures.
-- **FR-004**: Styling MUST layer through `public/css` (or component-scoped PostCSS) without bypassing the reset/defaults/utils/overrides order.
+- **FR-003**: Composables MUST follow the `useFeature` naming convention and live in `src/composables/`, returning typed data structures.
+- **FR-004**: Styling MUST layer through `src/public/css` (or component-scoped PostCSS) without bypassing the reset/defaults/utils/overrides order.
 - **FR-005**: Feature MUST include Vitest coverage validating stores/composables and pass `npm run build && npm run preview`.
 
 *Example of marking unclear requirements:*
@@ -103,5 +103,5 @@
 
 - **SC-001**: `npm run build` completes without regressions and Lighthouse LCP stays < 2.5s on Fast 3G for affected routes.
 - **SC-002**: `npx vitest run --coverage` reports ≥ 80% coverage for new stores/composables.
-- **SC-003**: Content editors can update relevant copy in `content/` without code changes.
+- **SC-003**: Content editors can update relevant copy in `src/content/` without code changes.
 - **SC-004**: No unapproved bundle growth > 50 kB gzip compared to previous release (`npm run build --analyze` when applicable).
