@@ -53,10 +53,21 @@ A maintainer reviews optional directories/files (e.g., `.nuxt/`, `.output/`, `di
 ### Edge Cases
 
 - Ensure Nuxt auto-import scanning still discovers components/composables after path change (`src/components`, `src/composables`).
-- Verify that static assets in `src/public/` deploy correctly (Netlify/Vercel expects root `public/`).
+- Verify that static assets in `src/public/` deploy correctly on both Vercel and Netlify despite the relocated path.
 - Confirm that relative content links within Markdown and `<img>` references remain valid after path updates.
 - Validate that aliases defined in `tsconfig.json`, `nuxt.config.ts`, and `vitest.config` (if present) point to `src/`.
 - Handle IDE and tooling caches (e.g., Volar, ESLint) that may have hardcoded root paths.
+
+## Clarifications
+
+### Session 2025-10-20
+- Q: For which deployment environment must we explicitly verify static asset serving from the relocated `src/public/` directory? → A: Both Vercel and Netlify require validation
+
+- Q: Should the generated `specs/` directory remain at the repository root or move under `src/` as part of this effort? → A: Keep `specs/` at the repository root with other governance docs
+
+- Q: Where should `package.json`, `package-lock.json`, and `.env` reside after the migration? → A: Keep all three at the repository root
+
+- Q: Post-migration, where should Nuxt build artifacts (`.nuxt`, `.output`, `dist`) live? → A: Keep them at the repository root (Nuxt defaults)
 
 ## Requirements *(mandatory)*
 
@@ -66,14 +77,14 @@ A maintainer reviews optional directories/files (e.g., `.nuxt/`, `.output/`, `di
 - **FR-002**: Update configuration references (Nuxt aliases, `tsconfig.json`, ESLint, Vitest, PostCSS, content module, Vite) so build/dev/test commands resolve modules from `src/`.
 - **FR-003**: Ensure project commands (`npm run dev`, `npm run build`, `npm run preview`, `npm run generate`, `npx vitest run --coverage`) succeed after migration with no manual environment tweaks.
 - **FR-004**: Revise documentation (README.md, AGENTS.md, CLAUDE.md, constitution-linked templates) to reflect the new source layout, noting explicitly that `_process/`, `.claude`, `.codex`, `.cursor`, `.gemini`, `.specify`, `AGENTS.md`, `CLAUDE.md`, `README.md`, and `specs/` remain at the repository root.
-- **FR-005**: Produce a decision matrix for optional directories/files (.nuxt, .data, .output, dist, node_modules, .env, package.json, package-lock.json, .gitattributes, .gitignore) stating where they live post-migration and any required configuration follow-up.
+- **FR-005**: Produce a decision matrix for optional directories/files (.nuxt, .data, .output, dist, node_modules, .gitattributes, .gitignore) stating where they live post-migration and any required configuration follow-up, explicitly noting that `package.json`, `package-lock.json`, and `.env` remain at the repository root.
 - **FR-006**: Validate that content-driven features (`@nuxt/content`, assets under `public/`, server routes) remain addressable via existing URLs, including previews and production builds.
 - **FR-007**: Provide rollback instructions (or automated script) enabling maintainers to restore the previous layout if blockers emerge.
 
 *Example of marking unclear requirements:*
 
-- **FR-008**: Decision on deploying `public/` from `src/public/` [NEEDS CLARIFICATION: confirm hosting provider expectations].
-- **FR-009**: CI pipeline path updates [NEEDS CLARIFICATION: identify all configured workflows].
+- **FR-008**: Static assets MUST deploy correctly on both Vercel and Netlify after relocating to `src/public/`, using the existing `npm run build` workflow and captured preview evidence.
+- **FR-009**: Audit all configured CI workflows (e.g., `.github/workflows/`) to ensure path references work with the `src/` layout, documenting any deferred pipeline updates.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -86,5 +97,5 @@ A maintainer reviews optional directories/files (e.g., `.nuxt/`, `.output/`, `di
 
 - **SC-001**: `npm run dev` and `npm run build` succeed from repository root with no path warnings after relocating sources to `src/`.
 - **SC-002**: `npx vitest run --coverage` reports ≥80% coverage for existing suites, proving test discovery still works.
-- **SC-003**: Documentation updates merged alongside migration accurately depict the new structure (verified by maintainer checklist).
+- **SC-003**: Documentation updates merged alongside migration accurately depict the new structure (verified by maintainer checklist) and confirm static asset delivery on both Vercel and Netlify.
 - **SC-004**: Optional directory disposition documented, and CI/CD (if configured) completes without referencing obsolete root paths.
