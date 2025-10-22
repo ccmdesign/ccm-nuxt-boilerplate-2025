@@ -10,24 +10,9 @@ export default defineContentConfig({
         published: z.boolean().default(true)
       })
     }),
-    casestudies: defineCollection({
+    docs: defineCollection({
       type: 'page',
-      source: 'case-studies/*.md',
-      schema: z.object({
-        published: z.boolean().default(true)
-      })
-    }),
-    services: defineCollection({
-      type: 'page',
-      source: 'services/*.md',
-      schema: z.object({
-        // Adding a basic schema for services as well
-        status: z.string().optional()
-      })
-    }),
-    uilibrary: defineCollection({
-      type: 'page',
-      source: 'ui-library/**/*.md',
+      source: 'docs/**/*.md',
       schema: z.object({
         published: z.boolean().default(true),
         title: z.string().optional(),
