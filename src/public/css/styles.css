@@ -13,7 +13,6 @@
 @import 'tokens/primitive-colors-shades-and-tints.css';
 @import 'tokens/primitive-spacing.css';
 @import 'tokens/primitive-misc.css';
-
 @import 'tokens/semantic-colors.css';
 @import 'tokens/semantic-colors-shades-and-tints.css';
 @import 'tokens/semantic-spacing.css';
@@ -21,7 +20,6 @@
 
 /* Themes Layer (Optional - customize theme colors, layout, typography) */
 @import 'themes/theme.css';
-
 @import "components/prose.css";
 
 /* Utils Layer */
@@ -29,7 +27,6 @@
 @import "utils/color-utils-color.css";
 @import "utils/color-utils-border-color.css";
 @import "utils/space-utils.css";
-
 @import "utils/utils.css";
 
 /* Development Styles */

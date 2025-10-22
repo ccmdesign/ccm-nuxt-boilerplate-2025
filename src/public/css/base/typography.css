@@ -34,26 +34,31 @@
     font-size: var(--size-4);
     font-weight: 600;
   }
+
   h2,
   .h2 {
     font-size: var(--size-2);
     font-weight: 500;
   }
+
   h3,
   .h3 {
     font-size: var(--size-1);
     font-weight: 500;
   }
+
   h4,
   .h4 {
     font-size: var(--size-0);
     font-weight: 500;
   }
+
   h5,
   .h5 {
     font-size: var(--size-0);
     font-weight: 500;
   }
+
   h6,
   .h6 {
     font-size: var(--size--1);
@@ -72,6 +77,10 @@
 
   a:not([class]):hover {
     text-decoration: underline;
+  }
+
+  a:not([class]):visited {
+    color: var(--link-color-visited, #666);
   }
 
   ul:not([class]),
