@@ -18,9 +18,9 @@
 
   <ccm-section>
     <div class="grid" data-gap="s" data-min-width="l">
-      <ccm-card v-for="post in blogPosts" :key="post._path">
+      <ccm-card v-for="post in blogPosts" :key="post.path" :to="post.path">
           <h4>{{ post.meta.brow }}</h4>
-          <h3>{{ post.title || post._path }}</h3>
+          <h3>{{ post.title || post.path }}</h3>
           <p>{{ post.meta.tagline }}</p>
         </ccm-card>
     </div>

@@ -14,9 +14,9 @@
             </div>
           </template>
         </ccm-card>
-        <ccm-button to="/blog" variant="primary" color="primary">View all blog posts</ccm-button>
       </div>
       <p v-else>No blog posts found</p>
+      <ccm-button to="/blog" variant="primary" color="primary">View all blog posts</ccm-button>
     </div>
 
   </ccm-section>

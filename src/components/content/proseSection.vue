@@ -29,7 +29,7 @@ defineProps({
   },
   foregroundColor: {
     type: String,
-    default: 'color-base'
+    default: '--color-base'
   },
   fullWidth: {
     type: Boolean,
@@ -59,6 +59,6 @@ defineProps({
 }
 
 .prose-section:nth-child(even) {
-  background-color: var(--base-color-02-tint);
+  background-color: var(--color-base-tint-02);
 }
 </style>
