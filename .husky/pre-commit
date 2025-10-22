@@ -1,0 +1,14 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+echo ""
+
+# Check CSS files for token violations
+echo "📋 Checking CSS for token violations..."
+npx stylelint "src/**/*.{css,scss}" --max-warnings 5 || {
+    echo "⚠️  Stylelint warnings found. Please fix CSS issues."
+    exit 1
+}
+
+echo "✅ Pre-commit checks passed!"

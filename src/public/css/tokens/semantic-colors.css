@@ -1,13 +1,35 @@
 @layer tokens {
+/*
+ * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
+ * This file is part of the design token system.
+ * Before making any changes, please review the token documentation at:
+ * src/content/docs/tokens/
+ *
+ * Key docs:
+ * - architecture.md: Token system structure and principles
+ * - maintenance.md: How to safely add, modify, or remove tokens
+ * - guide.md: Usage guidelines and best practices
+ *
+ * This applies to both human developers and AI assistants.
+ */
+
   /* Semantic Color Tokens */
 
   :root {
+    /* Brand Colors */
+    --color-primary: var(--color-blue);
+    --color-secondary: var(--color-green);
+    --color-tertiary: var(--color-yellow);
+    --color-accent: var(--color-navy);
+
+    /* Text & Neutral Colors */
     --color-dark: var(--color-base);
     --color-light: var(--color-base-tint-02);
-
     --color-text: var(--color-base);
     --color-link: var(--color-blue);
+    --color-link-visited: var(--color-navy);
 
+    /* UI Feedback Colors */
     --color-success: var(--color-green);
     --color-fail: var(--color-red);
     --color-warning: var(--color-yellow);

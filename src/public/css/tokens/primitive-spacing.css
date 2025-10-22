@@ -1,4 +1,18 @@
 @layer tokens {
+/*
+ * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
+ * This file is part of the design token system.
+ * Before making any changes, please review the token documentation at:
+ * src/content/docs/tokens/
+ *
+ * Key docs:
+ * - architecture.md: Token system structure and principles
+ * - maintenance.md: How to safely add, modify, or remove tokens
+ * - guide.md: Usage guidelines and best practices
+ *
+ * This applies to both human developers and AI assistants.
+ */
+
 /* @link https://utopia.fyi/type/calculator?c=320,12,1.125,1248,18,1.2,5,2,&s=0.75|0.5|3,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
 
 :root {
