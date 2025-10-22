@@ -17,13 +17,11 @@ hero:
 
 #### Props
 
-- **to**: String | optional — when present, renders as `NuxtLink` and sets `aria-describedby` to CTA id
-- **title**: String | optional — used to generate stable CTA id
+- **to**: String | optional — destination URL for the card link
+- **title**: String | optional — used for `aria-label` and to generate stable CTA id
 - **image**: String | optional — image URL
-- **imageAlt**: String | optional — alt text, empty string allowed for decorative
 - **size**: String | default `l` — controls spacing via `--space-{size}`
 - **backgroundColor**: String | default `color-primary-tint-20` — token name (without `var(-- )` wrapper)
-- **ctaText**: String | default `Read more` — text for visually-hidden CTA
 
 #### Internal variables (CSS Custom Properties)
 
@@ -37,30 +35,41 @@ Set at root `.ccm-card` and overridden via inline style bindings or external CSS
 - `--_card-border-style` — default `solid`
 - `--_card-color` — default `var(--color-primary-tint-80)`
 
+#### Slots
+
+- **`default`**: Main card content (typically heading and description)
+- **`image`**: Custom image slot; defaults to `<img>` element using `image` prop
+- **`action`**: CTA text for the card; defaults to empty but used for `aria-describedby`
+
 #### Markup
 
-Root element is `div` or `NuxtLink` depending on `to` prop. The image slot comes second in DOM but can be ordered visually with CSS.
+Root element is always a `<nuxt-link>`. The image slot comes first in the slot definition but is visually ordered via CSS.
 
 ```html
-<component
-  :is="isLink ? 'NuxtLink' : 'div'"
+<nuxt-link
   class="ccm-card"
-  v-bind="wrapperAttrs"
+  :to="to"
+  :aria-label="title"
+  :aria-describedby="ctaId"
+  :image="image"
   :style="{
     '--_card-padding': `var(--space-${size})`,
     '--_card-background-color': `var(--${backgroundColor})`
   }"
 >
+  <slot name="image">
+    <img class="ccm-card__image" v-if="image" :src="image" :alt="title" />
+    <div v-else class="ccm-card__image"></div>
+  </slot>
+
   <div class="ccm-card__text">
     <slot />
-    <span v-if="isLink" :id="ctaId" class="visually-hidden" aria-hidden="true">{{ ctaText }}</span>
   </div>
 
-  <slot name="image">
-    <img class="ccm-card__image" v-if="image" :src="image" :alt="imageAlt || ''" />
-    <div v-else class="ccm-card__image" aria-hidden="true"></div>
-  </slot>
-</component>
+  <span class="ccm-card__action" aria-hidden="true" :id="ctaId">
+    <slot name="action">{{ action }}</slot>
+  </span>
+</nuxt-link>
 ```
 
 #### Styling hooks
@@ -70,28 +79,40 @@ Root element is `div` or `NuxtLink` depending on `to` prop. The image slot comes
   display: flex;
   flex-direction: column;
   border: var(--_card-border-width) var(--_card-border-style) var(--_card-color);
-  border-radius: var(--_card-border-radius);
+  overflow: hidden;
   gap: var(--_card-gap);
   text-decoration: none;
   color: var(--_card-color);
+  border-radius: var(--_card-border-radius);
 }
 
-.ccm-card__text { padding: 0 var(--_card-padding) var(--_card-padding); }
+.ccm-card * {
+  cursor: pointer;
+}
+
+.ccm-card__text {
+  flex: 1;
+  padding: 0 var(--_card-padding) var(--_card-padding);
+}
+
 .ccm-card__image {
-  order: -1;
   padding: var(--_card-padding);
   background-color: var(--_card-background-color);
   width: 100%;
   aspect-ratio: 16/9;
-  border-radius: var(--_card-border-radius);
+}
+
+.ccm-card__action {
+  padding: var(--_card-padding);
 }
 ```
 
 #### Accessibility
 
-- Uses visually hidden CTA text announced via `aria-describedby` on the link wrapper when `to` is provided
-- Decorative images supported via empty `alt` string
-- Entire card is a link when `to` exists; otherwise, non-interactive container
+- Uses `aria-label` set from the `title` prop for the card link
+- Uses `aria-describedby` to reference the CTA text in the `action` slot
+- Image alt text is automatically set from the `title` prop
+- Entire card is an interactive link element
 
 #### Theming patterns
 
@@ -103,19 +124,36 @@ Root element is `div` or `NuxtLink` depending on `to` prop. The image slot comes
 
 #### Examples
 
+**Basic Card with Image Prop**
 ```html
 <ccm-card
   to="/blog/my-post"
   title="My Post"
+  image="/cover.jpg"
   size="m"
-  backgroundColor="surface-muted"
+  backgroundColor="color-neutral-tint-90"
 >
-  <template #default>
-    <h3>My Post</h3>
-    <p>Short description…</p>
-  </template>
+  <h3>My Post</h3>
+  <p>Short description of the post…</p>
+</ccm-card>
+```
+
+**Card with Custom Image Slot**
+```html
+<ccm-card
+  to="/blog/my-post"
+  title="My Post"
+  size="l"
+>
+  <h3>My Post</h3>
+  <p>Short description…</p>
+
   <template #image>
-    <img src="/cover.jpg" alt="" />
+    <img src="/cover.jpg" alt="Custom alt text" />
+  </template>
+
+  <template #action>
+    Read more →
   </template>
 </ccm-card>
 ```

@@ -23,14 +23,14 @@ hero:
 - **backgroundColor**: `String` | default `''` — Sets the background color. Pass a token name like `color-primary-tint-20`.
 - **size**: `String` | default `l` — Primarily intended for controlling spacing, though not fully implemented for padding in the current version.
 - **hideTop**: `Boolean` | default `false` — Hides the `top` slot, which contains the `ccmTopbar` by default.
-- **hideBottom**: `Boolean` | default `true` — Hides the `footer` slot.
+- **hideBottom**: `Boolean` | default `true` — Hides the `bottom` slot.
 - **variant**: `String` | default `default` — A string that can be used to apply different styles. The `minimal` variant removes the `aspect-ratio`.
 
 #### Slots
 
 - **`top`**: For content at the very top of the hero (e.g., navigation). Defaults to `<ccm-topbar>`.
 - **`default`**: The main content of the hero. Defaults to an `hgroup` with `brow`, `title`, and `tagline`.
-- **`footer`**: For content at the bottom of the hero. Hidden by default.
+- **`bottom`**: For content at the bottom of the hero. Hidden by default.
 
 #### Internal variables (CSS Custom Properties)
 
@@ -59,7 +59,7 @@ hero:
   </div>
   
   <div class="ccm-hero__bottom | center">
-    <slot name="footer" />
+    <slot name="bottom" />
   </div>
 </header>
 ```
