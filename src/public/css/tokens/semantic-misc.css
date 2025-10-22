@@ -9,6 +9,6 @@
     --shadow-soft: 0 10px 30px rgba(22, 28, 45, 0.08);
     --shadow-strong: 0 20px 60px rgba(17, 24, 39, 0.16);
 
-    --outline-focus: 0 0 0 3px color-mix(in srgb, var(--color-primary) 45%, transparent);
+    --outline-focus: 0 0 0 3px color-mix(in srgb, var(--color-blue) 45%, transparent);
   }
 }

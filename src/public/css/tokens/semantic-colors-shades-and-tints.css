@@ -105,6 +105,7 @@
   --color-info-tint-11: color-mix(in srgb, var(--color-info) 11%, white 89%);
   --color-info-tint-10: color-mix(in srgb, var(--color-info) 10%, white 90%);
   --color-info-tint-05: color-mix(in srgb, var(--color-info) 5%, white 95%);
+  --color-info-tint-02: color-mix(in srgb, var(--color-info) 2%, white 98%);
 }
 
 /* Color Mix | Shade */
@@ -281,7 +282,7 @@
   --color-secondary-alpha-80: hsla(var(--hsl-secondary), 0.8);
   --color-secondary-alpha-85: hsla(var(--hsl-secondary), 0.85);
   --color-secondary-alpha-90: hsla(var(--hsl-secondary), 0.9);
-  --color-secondary-alpha-95: hsla(var(--hsl-secondary), 0.9);
+  --color-secondary-alpha-95: hsla(var(--hsl-secondary), 0.95);
 
   --color-accent-alpha-05: hsla(var(--hsl-accent), 0.05);
   --color-accent-alpha-10: hsla(var(--hsl-accent), 0.1);
@@ -303,7 +304,7 @@
   --color-accent-alpha-80: hsla(var(--hsl-accent), 0.8);
   --color-accent-alpha-85: hsla(var(--hsl-accent), 0.85);
   --color-accent-alpha-90: hsla(var(--hsl-accent), 0.9);
-  --color-accent-alpha-95: hsla(var(--accent-hsl), 0.95);
+  --color-accent-alpha-95: hsla(var(--hsl-accent), 0.95);
 }
 
 /* Named tint/shade aliases (Material-style) */

@@ -19,10 +19,8 @@
 @import 'tokens/semantic-spacing.css';
 @import 'tokens/semantic-misc.css';
 
-@import 'themes/default/misc.css';
-@import 'themes/default/colors.css';
-@import 'themes/default/typography.css';
-
+/* Themes Layer (Optional - customize theme colors, layout, typography) */
+@import 'themes/theme.css';
 
 @import "components/prose.css";
 
