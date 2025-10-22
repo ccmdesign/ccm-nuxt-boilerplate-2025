@@ -1,15 +1,6 @@
 @layer tokens {
-  /* Semantic spacing scales built on top of primitive clamp values */
+  
   :root {
-    --spacing-stack-tight: var(--space-xs);
-    --spacing-stack-default: var(--space-s);
-    --spacing-stack-comfortable: var(--space-m);
-    --spacing-stack-generous: var(--space-l);
-
-    --spacing-inline-tight: var(--space-2xs);
-    --spacing-inline-default: var(--space-xs);
-    --spacing-inline-comfortable: var(--space-s);
-
-    --spacing-grid-gap: var(--space-m);
+    
   }
 }
