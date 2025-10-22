@@ -1,15 +1,13 @@
 <template>
   <component
     :is="componentTag"
+    v-bind="componentProps"
     class="button"
     :style="cssVars"
-    :to="to"
-    :href="href"
-    :disabled="disabled"
     :aria-label="computedAriaLabel"
     :aria-pressed="computedAriaPressed"
     :aria-expanded="computedAriaExpanded"
-    v-bind="$attrs"
+    :aria-disabled="disabled || null"
     :variant="variant"
     :color="color"
     :size="size"
@@ -46,6 +44,19 @@ const componentTag = computed(() => {
   if (props.to) return resolveComponent('NuxtLink')
   if (props.href) return 'a'
   return props.is
+})
+
+const componentProps = computed(() => {
+  if (props.to) {
+    return { to: props.to }
+  }
+
+  if (props.href) {
+    return { href: props.href }
+  }
+
+  // button or custom element
+  return { disabled: props.disabled }
 })
 
 const cssVars = computed(() => ({
@@ -128,7 +139,8 @@ const computedAriaExpanded = computed(() => {
   outline-offset: 2px;
 }
 
-.button[disabled] {
+.button[disabled],
+.button[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
@@ -147,7 +159,8 @@ const computedAriaExpanded = computed(() => {
 
   color: var(--_button-color);
   background-color: var(--_button-background-color);
-  padding-block: var(--_button-padding-block);
+  padding-block-start: var(--_button-padding-block-start);
+  padding-block-end: var(--_button-padding-block-end);
   padding-inline: var(--_button-padding-inline);
   border-radius: var(--_button-border-radius, 8px);
   font-family: var(--_button-font-family);
@@ -170,26 +183,30 @@ const computedAriaExpanded = computed(() => {
 /* Button size */
 .button[size='s'] {
   --_button-font-size: var(--size--1);
-  --_button-padding-block: calc(var(--space-3xs) - 1px) calc(var(--space-3xs) + 1px);
+  --_button-padding-block-start: calc(var(--space-3xs) - 1px);
+  --_button-padding-block-end: calc(var(--space-3xs) + 1px);
   --_button-padding-inline: var(--space-2xs);
 }
 
 .button[size='m'],
 .button {
   --_button-font-size: var(--size-0);
-  --_button-padding-block: calc(var(--space-xs) - 1px) calc(var(--space-xs) + 1px);
+  --_button-padding-block-start: calc(var(--space-xs) - 1px);
+  --_button-padding-block-end: calc(var(--space-xs) + 1px);
   --_button-padding-inline: var(--space-s);
 }
 
 .button[size='l'] {
   --_button-font-size: var(--size-1);
-  --_button-padding-block: calc(var(--space-s) - 2px) calc(var(--space-s) + 2px);
+  --_button-padding-block-start: calc(var(--space-s) - 2px);
+  --_button-padding-block-end: calc(var(--space-s) + 2px);
   --_button-padding-inline: var(--space-m);
 }
 
 .button[size='xl'] {
   --_button-font-size: var(--size-2);
-  --_button-padding-block: calc(var(--space-m) - 3px) calc(var(--space-m) + 3px);
+  --_button-padding-block-start: calc(var(--space-m) - 3px);
+  --_button-padding-block-end: calc(var(--space-m) + 3px);
   --_button-padding-inline: var(--space-l);
 }
 
