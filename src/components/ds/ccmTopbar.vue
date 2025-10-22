@@ -20,7 +20,14 @@
 <style scoped>
 .topbar__title {
   padding-block: var(--space-xs);
-  * { text-decoration: none; }
+  * { 
+    text-decoration: none; 
+    color: var(--link-color);
+  }
+
+  &:visited {
+    color: var(--link-color-visited);
+  }
 }
 
 .menu__item {

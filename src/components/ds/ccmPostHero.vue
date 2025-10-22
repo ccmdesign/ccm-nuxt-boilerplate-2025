@@ -57,7 +57,7 @@ defineProps({
 }
 
 .ccm-post-hero {
-  background-color: var(--primary-color);
+  background-color: var(--color-primary);
   padding-block: var(--space-xl);
 }
 

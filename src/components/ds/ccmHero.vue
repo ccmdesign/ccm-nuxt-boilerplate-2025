@@ -84,7 +84,7 @@ defineProps({
   display: flex;
   flex-direction: column;
 
-  * { width: 100%; }
+  .ccm-hero__main { width: 100%; }
 }
 
 .ccm-hero__main {
