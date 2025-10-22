@@ -1,4 +1,4 @@
-# CLAUDE.md
+# CLAUDE.md (Revised)
 
 Guidance for Claude Code when collaborating on this repository.
 
@@ -6,58 +6,126 @@ Guidance for Claude Code when collaborating on this repository.
 - **Framework**: Nuxt 3.16 (Vue 3.5, SSR enabled)
 - **Source Root**: All application code lives in `src/`
 - **Content System**: `@nuxt/content` driving Markdown collections under `src/content/`
-- **Styling**: Layered CSS served from `src/public/css/styles.css` (each imported file wraps declarations in `@layer`)
+- **Styling**: CUBE CSS methodology with layered CSS served from `src/public/css/styles.css`
 - **Testing**: Vitest via `@nuxt/test-utils`
 
 ## Essential Commands
-```
-npm install             # install dependencies
-npm run postinstall     # regenerate .nuxt types (nuxt prepare)
-npm run dev             # start HMR dev server (Nuxt chooses a free port)
-npm run build           # build production bundle into .output/
-npm run preview         # serve latest build via node .output/server/index.mjs
-npx vitest run --coverage   # run test suite with coverage (requires @vitest/coverage-v8)
-npx eslint src --ext .ts,.vue  # lint application code
+```bash
+npm install                      # install dependencies
+npm run postinstall              # regenerate .nuxt types (nuxt prepare)
+npm run dev                      # start HMR dev server (Nuxt chooses a free port)
+npm run build                    # build production bundle into .output/
+npm run preview                  # serve latest build via node .output/server/index.mjs
+npm run validate:tokens          # validate design token consistency
+npm run validate:tokens:fix      # auto-fix token issues where possible
+npm run lint:css                 # lint CSS/Vue files with stylelint
+npm run lint:css:fix             # auto-fix CSS lint issues
+npx vitest run                   # run test suite
+npx vitest run --coverage        # run tests with coverage (requires @vitest/coverage-v8)
+npx eslint src --ext .ts,.vue    # lint application code
 ```
 
 ## Directory Overview
 - `src/pages/`: File-based routes; keep orchestration only, delegate UI to components
 - `src/layouts/`: Shell layouts that wrap page content
-- `src/components/ds/`: Design system components prefixed `ccm`
-- `src/components/content/`: Content primitives (CTA signup, prose helpers, callouts)
-- `src/composables/`: Composition utilities (`useContentItem`, `useContentStream`, etc.)
-- `src/content/`: Markdown sources (`blog/`, `ui-library/`, etc.) defined via `content.config.ts`
-- `src/public/`: Static assets + layered CSS (`styles.css` and imported tokens/themes/utils)
+- `src/components/ds/`: Design system components prefixed `ccm` (ccmButton, ccmCard, etc.)
+- `src/components/content/`: Content primitives (ctaSignup, proseSection, Callout, etc.)
+- `src/composables/`: Composition utilities (`useContentItem`, `useContentStream`, `useSlugify`)
+- `src/content/`: Markdown sources with two collections:
+  - `blog/`: Blog posts
+  - `docs/`: Documentation (including component specs)
+- `src/public/`: Static assets + layered CSS directory structure
 - `src/server/`: Nitro API routes (e.g., `api/contact.post.ts`)
-- `src/tests/`: Vitest specs mirroring the source tree
-- `specs/`: Implementation plans, tasks, research (remains at repo root)
-- `.nuxt/`, `.output/`, `dist/`: Generated artefacts kept at root (ignored)
+- `src/tests/`: Vitest specs organized by feature (`config/`, `tokens/`)
+- `_process/`: Planning, specs, and project management
+  - `_process/spec-drafts/`: Active specification documents
+  - `_process/_archives/`: Historical documentation
+  - `_process/_templates/`: Spec templates
+- `.nuxt/`, `.output/`, `dist/`: Generated artefacts (ignored by git)
 
 ## Configuration Notes
-- `src/nuxt.config.ts` sets `rootDir`/`srcDir`, registers global CSS, PostCSS plugins, and component auto-imports.
-- PostCSS plugins (`postcss-import`, `postcss-preset-env`) are defined via the `postcss` section in `src/nuxt.config.ts`; there is no standalone `postcss.config.js`.
-- `content.config.ts` resolves Markdown collections from `src/content/` using absolute paths.
-- ESLint config lives at the repository root (`eslint.config.mjs`) and expects `tsconfig.json` with `baseUrl = "./src"`.
+- `src/nuxt.config.ts` sets `rootDir`/`srcDir`, registers global CSS, PostCSS plugins, and component auto-imports
+- PostCSS plugins (`postcss-import`, `postcss-preset-env`) are defined in the `postcss` section of `src/nuxt.config.ts`; no standalone `postcss.config.js`
+- `content.config.ts` (at repo root) defines collections using absolute paths to `src/content/`
+  - **Note**: config defines collections for `casestudies`, `services`, and `uilibrary` but these directories don't currently exist
+- ESLint config lives at repo root (`eslint.config.mjs`) with `tsconfig.json` setting `baseUrl = "./src"`
 
-## Styling Layers
-- `styles.css` declares `@layer reset, defaults, tokens, themes, components, utils, overrides;`
-- Each imported file (e.g., `base/reset.css`, `tokens/*.css`, `themes/default/*.css`, utilities) wraps its contents in the appropriate `@layer` block.
-- When adding new CSS modules, ensure they declare the target layer to maintain cascade ordering.
+## Styling Architecture (CUBE CSS)
+- `styles.css` declares layer ordering: `@layer reset, defaults, tokens, themes, components, utils, overrides;`
+- Each imported file wraps contents in appropriate `@layer` block to maintain cascade ordering
+- Token system:
+  - Primitive tokens: Base values (colors, spacing, fonts)
+  - Semantic tokens: Context-specific aliases referencing primitives
+  - Organized in `src/public/css/tokens/` directory
+- Use `npm run validate:tokens` to check token consistency
 
 ## Content Workflow
-- Collections (`blog`, `casestudies`, `services`, `uilibrary`) are defined in `content.config.ts` with schemas enforced via Zod.
-- Markdown files reside in `src/content/<collection>/` and provide frontmatter for UI metadata (title, brow, published flag, etc.).
-- Use `queryCollection('<name>')` in pages/composables to fetch filtered content.
+- Active collections: `blog` and `docs` (implicitly via file structure)
+- Configured collections in `content.config.ts`: blog, casestudies, services, uilibrary
+- Markdown files in `src/content/<collection>/` with frontmatter for metadata
+- Schemas enforced via Zod in `content.config.ts`
+- Query content using `queryCollection('<name>')` in pages/composables
 
 ## Testing Discipline
-- Keep specs under `src/tests/` mirroring the source path (e.g., `src/tests/config/srcDir.spec.ts`).
-- Coverage uses the V8 provider; remember to add specs when updating composables or runtime logic.
-- When adding new directories, ensure vitest configuration (if introduced) resolves the correct root (`src/`).
+- Tests live in `src/tests/` organized by feature area
+- Current test suites: `config/`, `tokens/`
+- Coverage provider: V8
+- Run tests with `npx vitest run` (no npm script shortcut)
+- Add specs when updating composables or runtime logic
+
+## Component Development Standards
+
+When creating or updating components in `src/components/ds/`:
+
+1. **ALWAYS review** [Component Standards](src/content/docs/components/component-standards.md) before starting
+2. **ALWAYS validate** against all 8 standards before completing
+3. Reference [Component Design Decisions](src/content/docs/components/component-design-decisions.md) for context
+4. For systematic migrations, consult `_process/spec-drafts/component-migration-checklist.md`
+
+**Non-negotiable requirements:**
+- All 8 standards MUST be met (CSS variable naming, style binding, design token integration, etc.)
+- No exceptions without documented justification
+- Review checklist at end of standards doc must pass
+
+**Key standard highlights:**
+- Use `--_ccm-{component}-{property}` pattern for CSS variables
+- Style binding via computed `cssVars` for props
+- Reference design tokens (semantic > primitive)
+- Provide `size`, `variant`, and `customColor` props where appropriate
+
+## Project Management
+- Active specs and planning docs: `_process/spec-drafts/`
+- Archived documentation: `_process/_archives/`
+- Spec templates: `_process/_templates/`
+- When expanding scope, document in relevant spec files under `_process/spec-drafts/`
 
 ## Checklist for Changes
-1. Update or create relevant specs in `src/tests/` before implementing significant logic.
-2. Run `npx vitest run --coverage` and `npx eslint src --ext .ts,.vue`.
-3. For migrations touching configuration or content, run `npm run build` followed by `npm run preview` to confirm production behaviour.
-4. Document changes or follow-up actions in `/specs/001-process-spec-drafts/tasks.md` when expanding the feature scope.
+1. Update or create relevant specs in `src/tests/` before implementing significant logic
+2. Run `npx vitest run --coverage` to verify tests pass with adequate coverage
+3. Run `npx eslint src --ext .ts,.vue` to catch linting issues
+4. Run `npm run lint:css` for CSS/style validation
+5. If touching tokens, run `npm run validate:tokens` to ensure consistency
+6. For production verification: `npm run build` followed by `npm run preview`
+7. Document architectural decisions or follow-up actions in `_process/spec-drafts/`
 
-Refer to `/specs/001-process-spec-drafts/quickstart.md` for onboarding details and rollback instructions.
+## Known Gaps
+- Content collections defined in `content.config.ts` (casestudies, services, uilibrary) have no corresponding directories in `src/content/`
+- Limited test coverage - only config and tokens suites exist currently
+
+---
+
+## Revision Summary
+
+**Date**: 2025-10-22
+
+**Key Issues Fixed:**
+1. ✅ Corrected directory references (`_process/` instead of `specs/`)
+2. ✅ Updated commands to reflect actual package.json scripts
+3. ✅ Clarified actual content structure vs. configured collections
+4. ✅ Added token validation commands (`validate:tokens`, `validate:tokens:fix`)
+5. ✅ Added CSS linting commands (`lint:css`, `lint:css:fix`)
+6. ✅ Removed references to non-existent quickstart file
+7. ✅ Added "Project Management" section for `_process/` directory
+8. ✅ Added "Known Gaps" section for transparency
+9. ✅ Updated component checklist reference to correct location
+10. ✅ Clarified actual collections vs configured collections

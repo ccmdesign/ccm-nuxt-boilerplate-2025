@@ -1,38 +1,129 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
-- All Nuxt application code lives under `src/`.
-  - `src/pages/` defines routes via Nuxt's file-based router; keep page logic lean and delegate UI into shared pieces under `src/components/`.
-  - `src/layouts/` centralizes frame-level templates, while `src/composables/` houses reusable composable logic (e.g. data fetching, stores) alongside Pinia stores configured in `src/plugins/`.
-  - `src/content/` stores Markdown and JSON powered by `@nuxt/content`; static assets and layered CSS live in `src/public/` (PostCSS plugins configured via `src/nuxt.config.ts`).
-  - Server endpoints belong in `src/server/api/`, TypeScript helpers collect in `src/utils/`, and Vitest specs mirror the tree in `src/tests/`.
-- Governance assets, specs, and tooling (`specs/`, `_process/`, `.specify/`, AGENTS.md, CLAUDE.md, README.md) remain at the repository root per the constitution.
-- Generated artefacts (`.nuxt/`, `.output/`, `dist/`) continue to reside at the root and are ignored.
+This document provides essential guidelines for AI agents and developers working on this Nuxt 3 project.
 
-## Build, Test, and Development Commands
-- `npm run dev` — launches the Nuxt development server (Nuxt auto-selects an available port) with HMR.
-- `npm run build` — creates a production bundle in `.output/` for deployment.
-- `npm run generate` — produces a static site in `dist/`, useful for edge/CDN hosting.
-- `npm run preview` — serves the latest build bundle locally via `node .output/server/index.mjs`.
-- `npx vitest run --coverage` — executes the Nuxt test suite with coverage (requires `@vitest/coverage-v8`).
-- `npx eslint src --ext .ts,.vue` — lint application code after migrations.
-- After dependency changes, run `npm install && npm run postinstall` to regenerate the Nuxt layer via `nuxt prepare`.
+## Project Structure
 
-## Coding Style & Naming Conventions
-- Follow the Nuxt ESLint preset (`eslint.config.mjs`), targeting 2-space indentation, semicolon-free scripts, and single quotes in `.ts`/`.vue` files; lint locally with `npx eslint src --ext .ts,.vue`.
-- Author Vue SFCs with `<script setup lang="ts">`; name components in PascalCase (`HeroBanner.vue`), composables in camelCase prefixed with `use` (`useContentFeed.ts`), and Pinia stores as `useXStore`.
-- Keep Nuxt page files lightweight; factor complex sections into subcomponents placed under `components/{feature}/`.
+All application code lives under `src/`:
 
-## Testing Guidelines
-- Prefer Vitest via `@nuxt/test-utils`; place specs in `src/tests/` using the `*.spec.ts` suffix and mirror the source directory (`src/tests/components/HeroBanner.spec.ts`).
-- Run `npx vitest` for watch mode during development and `npx vitest run --coverage` in CI, targeting meaningful coverage across stores, composables, and server routes.
-- Mock external services (Axios, Vimeo, YouTube) to keep the suite deterministic.
+```
+src/
+├── pages/          # File-based routing (keep lean, delegate to components)
+├── layouts/        # Frame-level templates
+├── components/
+│   ├── ds/         # Design system components (ccm-prefixed)
+│   └── content/    # Content-specific components
+├── composables/    # Reusable Vue composition functions
+├── content/        # Markdown collections (blog, docs)
+├── public/         # Static assets and layered CSS
+├── server/         # Nitro API endpoints
+├── utils/          # TypeScript utilities
+└── tests/          # Vitest test suites
 
-## Commit & Pull Request Guidelines
-- Match the existing history: short, imperative subjects under 65 characters (e.g. `Refine hero carousel timing`), optionally followed by a blank line and context.
-- Reference related issues in the body using `Closes #123` when applicable and include before/after screenshots for UI changes.
-- PRs should describe scope, testing performed (`npm run build`, `npx vitest run`), and highlight any new environment variables or migrations.
+Root-level:
+├── _process/       # Planning, specs, and project management
+├── CLAUDE.md       # Claude Code specific guidance
+├── AGENTS.md       # General agent guidelines
+└── .nuxt/          # Generated (gitignored)
+```
 
-## Environment & Configuration
-- Manage secrets through `.env`; never commit actual keys. Document required variables inside the PR description when adding new ones.
-- Core behavior is centralized in `nuxt.config.ts` and `content.config.ts`; keep feature toggles or runtime config updates in those files rather than ad-hoc constants.
+## Commands
+
+**Development:**
+```bash
+npm run dev         # Start dev server with HMR
+npm run build       # Production build → .output/
+npm run generate    # Static site generation → dist/
+npm run preview     # Serve production build
+npm run postinstall # Regenerate types (nuxt prepare)
+```
+
+**Quality Assurance:**
+```bash
+npx vitest run                   # Run test suite
+npx vitest run --coverage        # Run tests with coverage
+npx eslint src --ext .ts,.vue    # Lint TypeScript/Vue
+npm run lint:css                 # Lint CSS/Vue styles
+npm run lint:css:fix             # Auto-fix CSS issues
+npm run validate:tokens          # Check design token consistency
+npm run validate:tokens:fix      # Auto-fix token issues
+```
+
+## Coding Standards
+
+**Vue Components:**
+- Use `<script setup lang="ts">` composition API
+- Name components in PascalCase (`ccmButton.vue`)
+- Design system components use `ccm` prefix
+- Keep page components lean; delegate UI to `src/components/`
+
+**TypeScript:**
+- Use ESLint config at repository root (`eslint.config.mjs`)
+- 2-space indentation, no semicolons, single quotes
+- Name composables with `use` prefix (`useContentStream.ts`)
+- Utilities in camelCase (`formatDate.ts`)
+
+**CSS Architecture (CUBE CSS):**
+- Layer order: reset → defaults → tokens → themes → components → utils → overrides
+- Component variables: `--_ccm-{component}-{property}`
+- Reference semantic tokens over primitives
+- See [Component Standards](../../src/content/docs/components/component-standards.md)
+
+## Testing
+
+- Place specs in `src/tests/` mirroring source structure
+- Use `*.spec.ts` suffix
+- Run `npx vitest` in watch mode during development
+- Run `npx vitest run --coverage` for CI
+- Current coverage: config and token validation suites
+
+## Content Management
+
+Content powered by `@nuxt/content`:
+- Collections defined in `content.config.ts`
+- Active: `blog/` and `docs/`
+- Markdown with frontmatter schemas (Zod validated)
+- Query via `queryCollection('<name>')`
+
+## Commit Guidelines
+
+- Imperative mood, under 65 characters
+- Example: `Add token validation script`
+- Reference issues: `Closes #123`
+- Include screenshots for UI changes
+
+## Pull Requests
+
+**Required information:**
+- Scope and motivation
+- Testing performed (build, tests, linting)
+- Environment variables (if added)
+- Migration steps (if applicable)
+
+**Validation checklist:**
+1. `npx vitest run --coverage` passes
+2. `npx eslint src --ext .ts,.vue` passes
+3. `npm run lint:css` passes
+4. `npm run validate:tokens` passes (if touching tokens)
+5. `npm run build && npm run preview` works
+
+## Configuration
+
+- Nuxt config: `src/nuxt.config.ts` (sets srcDir, CSS, PostCSS)
+- Content config: `content.config.ts` (at root, defines collections)
+- ESLint: `eslint.config.mjs` (at root)
+- TypeScript: `tsconfig.json` (baseUrl = "./src")
+- PostCSS: Configured in `nuxt.config.ts` (no separate config file)
+
+## Environment Variables
+
+- Store secrets in `.env` (never commit)
+- Document new variables in PR descriptions
+- Use runtime config in `nuxt.config.ts` for feature flags
+
+## Project Management
+
+- Active specs: `_process/spec-drafts/`
+- Archives: `_process/_archives/`
+- Templates: `_process/_templates/`
+- Document architectural decisions in relevant spec files
