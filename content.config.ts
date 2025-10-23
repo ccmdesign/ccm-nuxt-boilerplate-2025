@@ -39,10 +39,10 @@ export default defineContentConfig({
         status: z.string().optional()
       })
     }),
-    uilibrary: defineCollection({
+    docs: defineCollection({
       type: 'page',
       source: {
-        include: 'ui-library/**/*.md',
+        include: 'docs/**/*.md',
         cwd: contentDir
       },
       schema: z.object({

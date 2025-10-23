@@ -351,6 +351,192 @@ const props = defineProps({
 
 ---
 
+## Standard 9: Graceful Degradation
+
+**Rule:** Slot fallbacks MUST provide functional defaults. NEVER show warnings or error messages when slots are empty.
+
+**Anti-pattern:**
+```vue
+// DON'T: Warning message as fallback
+<template>
+  <div class="component">
+    <slot>
+      <span class="warning">No content provided!</span>
+    </slot>
+  </div>
+</template>
+```
+
+**Correct pattern:**
+```vue
+// DO: Provide a sensible default that works
+<template>
+  <div class="component">
+    <slot>
+      <!-- Functional default -->
+      <input type="text" />
+    </slot>
+  </div>
+</template>
+```
+
+**Examples:**
+
+For form field components:
+```vue
+<slot v-bind="slotBindings">
+  <!-- Default to text input -->
+  <input
+    v-bind="slotBindings.inputProps"
+    type="text"
+  />
+</slot>
+```
+
+For card components with image slots:
+```vue
+<slot name="image">
+  <!-- Default to empty div with appropriate styling -->
+  <div class="card__image"></div>
+</slot>
+```
+
+For button components:
+```vue
+<slot>
+  <!-- Empty slot is acceptable if label prop exists -->
+  {{ label }}
+</slot>
+```
+
+**Rationale:**
+- Components should work out-of-the-box without configuration
+- Warnings/errors break visual design and user experience
+- Functional defaults enable rapid prototyping
+- Users can always override defaults with slot content
+- Aligns with progressive enhancement principles
+
+**Guidelines:**
+- Choose the most common/sensible default for the use case
+- Ensure default works with all component features (validation, sizing, etc.)
+- Default should be production-ready, not a placeholder
+- For optional slots (like icons), empty fallback is acceptable
+
+---
+
+## Standard 10: Slot Naming Convention
+
+**Rule:** When components provide layout slots, use **positional naming** over semantic naming.
+
+**Pattern:**
+```vue
+<template>
+  <div class="ccm-component">
+    <div class="ccm-component__top">
+      <slot name="top">
+        <!-- Default top content -->
+      </slot>
+    </div>
+
+    <div class="ccm-component__main">
+      <slot>
+        <!-- Default main content -->
+      </slot>
+    </div>
+
+    <div class="ccm-component__bottom">
+      <slot name="bottom">
+        <!-- Default bottom content -->
+      </slot>
+    </div>
+  </div>
+</template>
+```
+
+**Usage:**
+```vue
+<ccmComponent>
+  <template #top>
+    <nav>Navigation here</nav>
+  </template>
+
+  <!-- Default slot content -->
+  <h1>Main Content</h1>
+
+  <template #bottom>
+    <footer>Footer content</footer>
+  </template>
+</ccmComponent>
+```
+
+**Standard Positional Slots:**
+- `#top` - Upper/header area
+- `#default` - Primary content area (implicit, unnamed)
+- `#bottom` - Lower/footer area
+- `#left` / `#right` - For sidebars or split layouts (when needed)
+- `#aside` - For tangential content (when needed)
+
+**Anti-pattern:**
+```vue
+<!-- DON'T: Semantic slot names that limit flexibility -->
+<template #navigation>...</template>
+<template #metadata>...</template>
+<template #actions>...</template>
+```
+
+**Correct pattern:**
+```vue
+<!-- DO: Positional slots that work across variants -->
+<template #top>
+  <!-- Can be nav, breadcrumbs, metadata, etc. -->
+</template>
+```
+
+**Rationale:**
+- **Variant-agnostic:** Same slots work regardless of `variant` prop value
+- **Predictable:** Developers instantly know where content will render
+- **Flexible:** `#top` can contain navigation today, breadcrumbs tomorrow
+- **Consistent:** Same pattern across all container-style components
+- **Discoverable:** Easy to guess without reading documentation
+
+**Exception:** Use semantic slots ONLY when the slot has a specific, unchanging purpose across all variants and contexts:
+```vue
+<!-- Acceptable semantic slots -->
+<slot name="icon">...</slot>     <!-- Button/link icon -->
+<slot name="prefix">...</slot>   <!-- Input prefix -->
+<slot name="suffix">...</slot>   <!-- Input suffix -->
+```
+
+**Real-world Example:**
+```vue
+<!-- General hero usage -->
+<ccmHero>
+  <template #top>
+    <ccmTopbar />
+  </template>
+  <h1>Welcome</h1>
+</ccmHero>
+
+<!-- Blog post variant - same slots, different content -->
+<ccmHero variant="post">
+  <template #top>
+    <ccmTopbar />
+    <NuxtLink to="/blog">← Back</NuxtLink>
+  </template>
+
+  <hgroup>
+    <h1>{{ title }}</h1>
+    <p>{{ tagline }}</p>
+  </hgroup>
+
+  <template #bottom>
+    <ccmByLine :date="date" :author="author" />
+  </template>
+</ccmHero>
+```
+
+---
+
 ## Complete Component Template
 
 ```vue
@@ -442,7 +628,7 @@ These standards apply to:
 - ✅ All component updates and maintenance
 
 **Review Checklist:**
-When reviewing component code, verify ALL 8 standards are met:
+When reviewing component code, verify ALL 10 standards are met:
 1. [ ] CSS variables use `--_ccm-{component}-*` pattern
 2. [ ] Props map to CSS variables via `:style` binding
 3. [ ] `defineOptions({ inheritAttrs: ... })` is present
@@ -451,10 +637,13 @@ When reviewing component code, verify ALL 8 standards are met:
 6. [ ] Props are organized with category comments
 7. [ ] All props are used (no dead code)
 8. [ ] Defaults are production-ready (no placeholders)
+9. [ ] Slot fallbacks provide functional defaults (no warnings)
+10. [ ] Layout slots use positional naming (`#top`, `#bottom`)
 
 ---
 
-**Document Version:** 1.0
+**Document Version:** 1.2
 **Last Updated:** 2025-10-22
 **Status:** Canonical Reference
+**Changelog:** Added Standard 10 (Slot Naming Convention)
 **Related:** [Component Design Decisions](./component-design-decisions.md)

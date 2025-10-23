@@ -4,7 +4,7 @@
       <ContentRenderer v-if="doc" :value="doc" class="prose" />
       <div v-else>
         <h1>Document not found</h1>
-        <NuxtLink to="/ui-library">← Back to UI Library</NuxtLink>
+        <NuxtLink to="/docs">← Back to Documentation</NuxtLink>
       </div>
     </div>
   </ccm-section>
@@ -16,12 +16,12 @@ definePageMeta({
 })
 
 const route = useRoute()
-const { data: doc } = await useAsyncData(`uilib-${route.params.slug}`, () => {
-  return queryCollection('uilibrary').path(`/ui-library/${route.params.slug}`).first()
+const { data: doc } = await useAsyncData(`docs-${route.params.slug}`, () => {
+  return queryCollection('docs').path(`/docs/${route.params.slug}`).first()
 })
 
 useHead({
-  title: doc.value?.title || 'UI Library',
+  title: doc.value?.title || 'Documentation',
   meta: [
     { name: 'description', content: doc.value?.description || 'Component and utility documentation' }
   ]
@@ -30,7 +30,7 @@ useHead({
 const heroState = useState('hero', () => null)
 if (doc.value?.hero) {
   heroState.value = {
-    brow: doc.value.hero.brow || 'UI Library',
+    brow: doc.value.hero.brow || 'Documentation',
     title: doc.value.hero.title || doc.value.title,
     tagline: doc.value.hero.tagline || doc.value.description,
     backgroundColor: doc.value.hero.backgroundColor || 'transparent',
@@ -39,7 +39,7 @@ if (doc.value?.hero) {
   }
 } else {
   heroState.value = {
-    brow: 'UI Library',
+    brow: 'Documentation',
     title: doc.value?.title || 'Documentation',
     tagline: doc.value?.description,
     backgroundColor: 'transparent',
