@@ -60,7 +60,10 @@ export default defineContentConfig({
           })
           .optional(),
         order: z.number().optional(),
-        tags: z.array(z.string()).optional()
+        tags: z.array(z.string()).optional(),
+        status: z.enum(['To Do', 'Draft', 'MVP', 'Ready']).optional(),
+        priority: z.enum(['High', 'Normal', 'Low']).optional(),
+        category: z.string().optional()
       })
     })
   }

@@ -1,0 +1,18 @@
+---
+title: ccmByline
+description: Author attribution and metadata display.
+published: true
+status: Ready
+priority: Normal
+category: Utility
+hasDocs: false
+hero:
+  brow: Components
+  title: ccmByline
+  tagline: Author attribution component
+---
+### ccmByline.vue
+**File**: `components/ds/ccmByline.vue`
+**Purpose**: Author attribution and metadata display for articles and content.
+
+# NEEDS DOCUMENATION FILE

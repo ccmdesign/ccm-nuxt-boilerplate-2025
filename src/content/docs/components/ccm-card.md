@@ -2,7 +2,11 @@
 title: ccmCard.vue
 description: Accessible, themeable card/teaser for links and content previews.
 published: true
+status: Ready
+priority: High
+category: Content
 order: 21
+hasDocs: false
 hero:
   brow: Components
   title: ccmCard

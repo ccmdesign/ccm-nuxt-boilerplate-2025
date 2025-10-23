@@ -47,7 +47,6 @@ npx eslint src --ext .ts,.vue    # lint application code
 - `src/nuxt.config.ts` sets `rootDir`/`srcDir`, registers global CSS, PostCSS plugins, and component auto-imports
 - PostCSS plugins (`postcss-import`, `postcss-preset-env`) are defined in the `postcss` section of `src/nuxt.config.ts`; no standalone `postcss.config.js`
 - `content.config.ts` (at repo root) defines collections using absolute paths to `src/content/`
-  - **Note**: config defines collections for `casestudies`, `services`, and `uilibrary` but these directories don't currently exist
 - ESLint config lives at repo root (`eslint.config.mjs`) with `tsconfig.json` setting `baseUrl = "./src"`
 
 ## Styling Architecture (CUBE CSS)
@@ -77,9 +76,9 @@ npx eslint src --ext .ts,.vue    # lint application code
 
 When creating or updating components in `src/components/ds/`:
 
-1. **ALWAYS review** [Component Standards](src/content/docs/components/component-standards.md) before starting
+1. **ALWAYS review** [Component Standards](src/content/docs/guidelines/component-standards.md) before starting
 2. **ALWAYS validate** against all 8 standards before completing
-3. Reference [Component Design Decisions](src/content/docs/components/component-design-decisions.md) for context
+3. Reference [Component Design Decisions](src/content/docs/guidelines/component-design-decisions.md) for context
 4. For systematic migrations, consult `_process/spec-drafts/component-migration-checklist.md`
 
 **Non-negotiable requirements:**
@@ -106,7 +105,7 @@ When creating or updating components in `src/components/ds/`:
 4. Run `npm run lint:css` for CSS/style validation
 5. If touching tokens, run `npm run validate:tokens` to ensure consistency
 6. For production verification: `npm run build` followed by `npm run preview`
-7. Document architectural decisions or follow-up actions in `_process/spec-drafts/`
+7. Document architectural decisions or follow-up actions in `src/content/docs/guidelines/`
 
 ## Known Gaps
 - Content collections defined in `content.config.ts` (casestudies, services, uilibrary) have no corresponding directories in `src/content/`

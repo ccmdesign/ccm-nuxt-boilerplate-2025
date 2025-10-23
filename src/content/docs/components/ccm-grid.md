@@ -1,0 +1,16 @@
+---
+title: ccmGrid
+description: Responsive grid layout component using CSS Grid.
+published: true
+status: To Do
+priority: High
+category: Foundation
+hasDocs: false
+hero:
+  brow: Components
+  title: ccmGrid
+  tagline: Flexible grid layout system
+---
+### ccmGrid.vue
+**File**: `components/ds/ccmGrid.vue`
+**Purpose**: Responsive grid layout component using CSS Grid.
