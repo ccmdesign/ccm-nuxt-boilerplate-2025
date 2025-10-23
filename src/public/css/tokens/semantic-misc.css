@@ -25,4 +25,12 @@
     --link-color: var(--color-primary);
     --link-color-visited: var(--color-navy);
   }
+
+  /* Typography semantic tokens */
+  :root {
+    --font-family-base: var(--body-font);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+  }
 }

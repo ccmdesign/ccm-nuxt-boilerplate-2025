@@ -26,11 +26,13 @@
     --color-dark: var(--color-base);
     --color-light: var(--color-base-tint-02);
     --color-text: var(--color-base);
+    --color-neutral: var(--color-black);
     --color-link: var(--color-blue);
     --color-link-visited: var(--color-navy);
 
     /* UI Feedback Colors */
     --color-success: var(--color-green);
+    --color-error: var(--color-fail);
     --color-fail: var(--color-red);
     --color-warning: var(--color-yellow);
     --color-info: var(--color-navy);

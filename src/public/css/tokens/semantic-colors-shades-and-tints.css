@@ -113,6 +113,34 @@
   --color-info-tint-10: color-mix(in srgb, var(--color-info) 10%, white 90%);
   --color-info-tint-05: color-mix(in srgb, var(--color-info) 5%, white 95%);
   --color-info-tint-02: color-mix(in srgb, var(--color-info) 2%, white 98%);
+  --color-neutral-tint-98: color-mix(in srgb, var(--color-neutral) 98%, white 2%);
+  --color-neutral-tint-90: color-mix(in srgb, var(--color-neutral) 90%, white 10%);
+  --color-neutral-tint-80: color-mix(in srgb, var(--color-neutral) 80%, white 20%);
+  --color-neutral-tint-73: color-mix(in srgb, var(--color-neutral) 73%, white 27%);
+  --color-neutral-tint-70: color-mix(in srgb, var(--color-neutral) 70%, white 30%);
+  --color-neutral-tint-60: color-mix(in srgb, var(--color-neutral) 60%, white 40%);
+  --color-neutral-tint-50: color-mix(in srgb, var(--color-neutral) 50%, white 50%);
+  --color-neutral-tint-40: color-mix(in srgb, var(--color-neutral) 40%, white 60%);
+  --color-neutral-tint-30: color-mix(in srgb, var(--color-neutral) 30%, white 70%);
+  --color-neutral-tint-20: color-mix(in srgb, var(--color-neutral) 20%, white 80%);
+  --color-neutral-tint-11: color-mix(in srgb, var(--color-neutral) 11%, white 89%);
+  --color-neutral-tint-10: color-mix(in srgb, var(--color-neutral) 10%, white 90%);
+  --color-neutral-tint-05: color-mix(in srgb, var(--color-neutral) 5%, white 95%);
+  --color-neutral-tint-02: color-mix(in srgb, var(--color-neutral) 2%, white 98%);
+  --color-error-tint-98: color-mix(in srgb, var(--color-error) 98%, white 2%);
+  --color-error-tint-90: color-mix(in srgb, var(--color-error) 90%, white 10%);
+  --color-error-tint-80: color-mix(in srgb, var(--color-error) 80%, white 20%);
+  --color-error-tint-73: color-mix(in srgb, var(--color-error) 73%, white 27%);
+  --color-error-tint-70: color-mix(in srgb, var(--color-error) 70%, white 30%);
+  --color-error-tint-60: color-mix(in srgb, var(--color-error) 60%, white 40%);
+  --color-error-tint-50: color-mix(in srgb, var(--color-error) 50%, white 50%);
+  --color-error-tint-40: color-mix(in srgb, var(--color-error) 40%, white 60%);
+  --color-error-tint-30: color-mix(in srgb, var(--color-error) 30%, white 70%);
+  --color-error-tint-20: color-mix(in srgb, var(--color-error) 20%, white 80%);
+  --color-error-tint-11: color-mix(in srgb, var(--color-error) 11%, white 89%);
+  --color-error-tint-10: color-mix(in srgb, var(--color-error) 10%, white 90%);
+  --color-error-tint-05: color-mix(in srgb, var(--color-error) 5%, white 95%);
+  --color-error-tint-02: color-mix(in srgb, var(--color-error) 2%, white 98%);
 }
 
 /* Color Mix | Shade */
@@ -215,6 +243,34 @@
   --color-warning-shade-10: color-mix(in srgb, var(--color-warning) 10%, black 90%);
   --color-warning-shade-05: color-mix(in srgb, var(--color-warning) 5%, black 95%);
   --color-warning-shade-02: color-mix(in srgb, var(--color-warning) 2%, black 98%);
+  --color-neutral-shade-98: color-mix(in srgb, var(--color-neutral) 98%, black 2%);
+  --color-neutral-shade-90: color-mix(in srgb, var(--color-neutral) 90%, black 10%);
+  --color-neutral-shade-80: color-mix(in srgb, var(--color-neutral) 80%, black 20%);
+  --color-neutral-shade-73: color-mix(in srgb, var(--color-neutral) 73%, black 27%);
+  --color-neutral-shade-70: color-mix(in srgb, var(--color-neutral) 70%, black 30%);
+  --color-neutral-shade-60: color-mix(in srgb, var(--color-neutral) 60%, black 40%);
+  --color-neutral-shade-50: color-mix(in srgb, var(--color-neutral) 50%, black 50%);
+  --color-neutral-shade-40: color-mix(in srgb, var(--color-neutral) 40%, black 60%);
+  --color-neutral-shade-30: color-mix(in srgb, var(--color-neutral) 30%, black 70%);
+  --color-neutral-shade-20: color-mix(in srgb, var(--color-neutral) 20%, black 80%);
+  --color-neutral-shade-11: color-mix(in srgb, var(--color-neutral) 11%, black 89%);
+  --color-neutral-shade-10: color-mix(in srgb, var(--color-neutral) 10%, black 90%);
+  --color-neutral-shade-05: color-mix(in srgb, var(--color-neutral) 5%, black 95%);
+  --color-neutral-shade-02: color-mix(in srgb, var(--color-neutral) 2%, black 98%);
+  --color-error-shade-98: color-mix(in srgb, var(--color-error) 98%, black 2%);
+  --color-error-shade-90: color-mix(in srgb, var(--color-error) 90%, black 10%);
+  --color-error-shade-80: color-mix(in srgb, var(--color-error) 80%, black 20%);
+  --color-error-shade-73: color-mix(in srgb, var(--color-error) 73%, black 27%);
+  --color-error-shade-70: color-mix(in srgb, var(--color-error) 70%, black 30%);
+  --color-error-shade-60: color-mix(in srgb, var(--color-error) 60%, black 40%);
+  --color-error-shade-50: color-mix(in srgb, var(--color-error) 50%, black 50%);
+  --color-error-shade-40: color-mix(in srgb, var(--color-error) 40%, black 60%);
+  --color-error-shade-30: color-mix(in srgb, var(--color-error) 30%, black 70%);
+  --color-error-shade-20: color-mix(in srgb, var(--color-error) 20%, black 80%);
+  --color-error-shade-11: color-mix(in srgb, var(--color-error) 11%, black 89%);
+  --color-error-shade-10: color-mix(in srgb, var(--color-error) 10%, black 90%);
+  --color-error-shade-05: color-mix(in srgb, var(--color-error) 5%, black 95%);
+  --color-error-shade-02: color-mix(in srgb, var(--color-error) 2%, black 98%);
 }
 
 /* Color Variables - Alpha */
