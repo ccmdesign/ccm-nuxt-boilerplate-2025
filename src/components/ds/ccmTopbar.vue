@@ -3,7 +3,7 @@
     <h1 class="topbar__title | h3">
       <slot name="logo"><nuxt-link to="/">site name</nuxt-link></slot>
     </h1>
-    <nav class="margin-left:auto">
+    <nav role="navigation" class="margin-left:auto">
       <ul class="menu | cluster">
         <li><nuxt-link class="menu__item" to="/">Home</nuxt-link></li>
         <li><nuxt-link class="menu__item" to="/blog">Insights</nuxt-link></li>
@@ -14,12 +14,20 @@
 </template>
 
 <script setup>
-
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
 </script>
 
 <style scoped>
+
+.topbar {
+  width: 100%;
+}
+
 .topbar__title {
   padding-block: var(--space-xs);
+  
   * { 
     text-decoration: none; 
     color: var(--link-color);

@@ -8,7 +8,7 @@
       :tagline="hero.tagline"
       :background-color="hero.backgroundColor"
       :size="hero.size || 'l'"
-      :hide-topbar="hero.hideTopbar === true"
+      :hideTop="hero.hideTop === true"
     />
     <main class="layout-main">
       <slot />

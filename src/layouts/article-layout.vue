@@ -2,10 +2,9 @@
   <div class="layout">
     <slot name="hero">
       <ccm-hero
-        v-if="hero"
         class="layout-hero"
-        :background-color="hero.backgroundColor"
-        :size="hero.size"
+        background-color="color-primary-tint-20"
+        size="l"
       >
         <hgroup>
           <p><ccm-button is="NuxtLink" to="/blog">Back to Blog</ccm-button></p>
@@ -25,7 +24,7 @@
 <script setup>
 const route = useRoute()
 const heroState = useState('hero', () => null)
-const hero = computed(() => route.meta.hero || heroState.value)
+const hero = computed(() => route.meta.hero || heroState.value || {})
 </script>
 
 <style>
@@ -42,7 +41,6 @@ const hero = computed(() => route.meta.hero || heroState.value)
 
 .layout-hero {
   grid-area: hero;
-  background-color: #eee;
 }
 
 .layout-main {
@@ -51,7 +49,5 @@ const hero = computed(() => route.meta.hero || heroState.value)
 
 .layout-footer {
   grid-area: footer;
-  background-color: #eee;
-
 }
 </style>

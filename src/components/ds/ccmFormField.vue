@@ -1,0 +1,418 @@
+<template>
+  <div
+    class="ccm-form-field"
+    :style="cssVars"
+    :validation-state="validationState"
+    :size="size"
+    :label-position="labelPosition"
+  >
+    <!-- Label -->
+    <label
+      v-if="label && labelPosition !== 'hidden'"
+      :for="computedId"
+      :data-position="labelPosition"
+      class="ccm-form-field__label"
+    >
+      {{ label }}
+      <span v-if="required" class="ccm-form-field__required" aria-label="required">*</span>
+    </label>
+
+    <!-- Input wrapper with slot -->
+    <div class="ccm-form-field__input-wrapper">
+      <slot v-bind="slotBindings">
+        <!-- Fallback: Default text input for graceful degradation -->
+        <input
+          v-bind="slotBindings.inputProps"
+          type="text"
+        />
+      </slot>
+
+      <!-- Validation icon -->
+      <span
+        v-if="showValidationIcon && validationState !== 'default'"
+        class="ccm-form-field__icon"
+        :data-state="validationState"
+        aria-hidden="true"
+      >
+        <slot name="icon">
+          <template v-if="validationState === 'success'">✓</template>
+          <template v-else-if="validationState === 'error'">✕</template>
+          <template v-else-if="validationState === 'warning'">⚠</template>
+        </slot>
+      </span>
+    </div>
+
+    <!-- Help text -->
+    <span
+      v-if="helpText && validationState === 'default'"
+      :id="helpTextId"
+      class="ccm-form-field__help"
+    >
+      {{ helpText }}
+    </span>
+
+    <!-- Success message -->
+    <span
+      v-if="successMessage && validationState === 'success'"
+      :id="messageId"
+      class="ccm-form-field__message ccm-form-field__message--success"
+      role="status"
+    >
+      {{ successMessage }}
+    </span>
+
+    <!-- Error message -->
+    <span
+      v-if="errorMessage && validationState === 'error'"
+      :id="messageId"
+      class="ccm-form-field__message ccm-form-field__message--error"
+      role="alert"
+    >
+      {{ errorMessage }}
+    </span>
+
+    <!-- Warning message -->
+    <span
+      v-if="warningMessage && validationState === 'warning'"
+      :id="messageId"
+      class="ccm-form-field__message ccm-form-field__message--warning"
+      role="status"
+    >
+      {{ warningMessage }}
+    </span>
+  </div>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
+const props = defineProps({
+  // Structural props
+  id: { type: String, default: null },
+  labelPosition: { type: String, default: 'top' },
+
+  // Content props
+  label: { type: String, default: '' },
+  helpText: { type: String, default: '' },
+  errorMessage: { type: String, default: '' },
+  successMessage: { type: String, default: '' },
+  warningMessage: { type: String, default: '' },
+
+  // Visual props
+  size: { type: String, default: 'm' },
+  validationState: { type: String, default: 'default' },
+
+  // Behavior props
+  required: { type: Boolean, default: false },
+  showValidationIcon: { type: Boolean, default: true }
+})
+
+// Generate stable IDs
+const computedId = computed(() => {
+  if (props.id) return props.id
+  // Generate random ID as fallback
+  return `form-field-${Math.random().toString(36).substr(2, 9)}`
+})
+
+const helpTextId = computed(() => `${computedId.value}-help`)
+const messageId = computed(() => `${computedId.value}-message`)
+
+// Compute aria-describedby
+const computedAriaDescribedBy = computed(() => {
+  const ids = []
+
+  if (props.helpText && props.validationState === 'default') {
+    ids.push(helpTextId.value)
+  }
+
+  if (props.errorMessage && props.validationState === 'error') {
+    ids.push(messageId.value)
+  }
+
+  if (props.successMessage && props.validationState === 'success') {
+    ids.push(messageId.value)
+  }
+
+  if (props.warningMessage && props.validationState === 'warning') {
+    ids.push(messageId.value)
+  }
+
+  return ids.length > 0 ? ids.join(' ') : null
+})
+
+// Scoped slot bindings
+const slotBindings = computed(() => ({
+  inputProps: {
+    id: computedId.value,
+    'aria-describedby': computedAriaDescribedBy.value,
+    'aria-invalid': props.validationState === 'error' || null
+  },
+  labelProps: {
+    for: computedId.value
+  },
+  fieldState: {
+    validationState: props.validationState,
+    size: props.size,
+    hasError: props.validationState === 'error',
+    hasSuccess: props.validationState === 'success',
+    hasWarning: props.validationState === 'warning'
+  }
+}))
+
+// CSS variable bindings (Standard 2)
+const cssVars = computed(() => {
+  const sizeMap = {
+    s: { block: '2xs', inline: 'xs', fontSize: '-1' },
+    m: { block: 'xs', inline: 's', fontSize: '0' },
+    l: { block: 's', inline: 'm', fontSize: '1' },
+    xl: { block: 'm', inline: 'l', fontSize: '2' }
+  }
+
+  const size = sizeMap[props.size] || sizeMap.m
+
+  return {
+    '--_ccm-form-field-padding-block': `var(--space-${size.block})`,
+    '--_ccm-form-field-padding-inline': `var(--space-${size.inline})`,
+    '--_ccm-form-field-font-size': `var(--size-${size.fontSize})`
+  }
+})
+</script>
+
+<style scoped>
+.ccm-form-field {
+  /* Default CSS variable values */
+  --_ccm-form-field-padding-block: var(--space-xs);
+  --_ccm-form-field-padding-inline: var(--space-s);
+  --_ccm-form-field-gap: var(--space-2xs);
+
+  /* Typography */
+  --_ccm-form-field-font-family: var(--font-family-base);
+  --_ccm-form-field-font-size: var(--size-0);
+  --_ccm-form-field-font-weight: var(--font-weight-normal);
+  --_ccm-form-field-line-height: 1.5;
+
+  /* Label */
+  --_ccm-form-field-label-font-size: var(--size--1);
+  --_ccm-form-field-label-font-weight: var(--font-weight-semibold);
+  --_ccm-form-field-label-color: var(--color-base);
+  --_ccm-form-field-label-gap: var(--space-3xs);
+
+  /* Input */
+  --_ccm-form-field-background-color: var(--color-white);
+  --_ccm-form-field-color: var(--color-base);
+  --_ccm-form-field-border-width: 2px;
+  --_ccm-form-field-border-style: solid;
+  --_ccm-form-field-border-color: var(--color-base-tint-20);
+  --_ccm-form-field-border-radius: var(--border-radius-m);
+
+  /* Focus state */
+  --_ccm-form-field-focus-border-color: var(--color-primary);
+  --_ccm-form-field-focus-ring-width: 2px;
+  --_ccm-form-field-focus-ring-offset: 2px;
+  --_ccm-form-field-focus-ring-color: var(--color-primary);
+
+  /* Validation states */
+  --_ccm-form-field-success-color: var(--color-success);
+  --_ccm-form-field-error-color: var(--color-fail);
+  --_ccm-form-field-warning-color: var(--color-warning);
+
+  /* Helper text */
+  --_ccm-form-field-help-font-size: var(--size--2);
+  --_ccm-form-field-help-color: var(--color-base-tint-30);
+
+  /* Disabled state */
+  --_ccm-form-field-disabled-opacity: 0.5;
+  --_ccm-form-field-disabled-cursor: not-allowed;
+
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--_ccm-form-field-gap);
+  width: 100%;
+}
+
+/* Label */
+.ccm-form-field__label {
+  font-size: var(--_ccm-form-field-label-font-size);
+  font-weight: var(--_ccm-form-field-label-font-weight);
+  color: var(--_ccm-form-field-label-color);
+  display: flex;
+  align-items: center;
+  gap: var(--_ccm-form-field-label-gap);
+}
+
+.ccm-form-field__required {
+  color: var(--_ccm-form-field-error-color);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Label positions */
+.ccm-form-field[label-position='inline'] {
+  flex-direction: row;
+  align-items: center;
+}
+
+.ccm-form-field[label-position='inline'] .ccm-form-field__label {
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+.ccm-form-field[label-position='inline'] .ccm-form-field__input-wrapper {
+  flex: 1;
+}
+
+/* Label text alignment with text-based inputs */
+.ccm-form-field:has(
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"],
+  input[type="week"],
+  input:not([type]),
+  textarea,
+  select
+) .ccm-form-field__label {
+  padding-inline: var(--_ccm-form-field-padding-inline);
+}
+
+/* Input wrapper */
+.ccm-form-field__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Style any input, textarea, or select inside */
+.ccm-form-field__input-wrapper > :deep(input),
+.ccm-form-field__input-wrapper > :deep(textarea),
+.ccm-form-field__input-wrapper > :deep(select),
+.ccm-form-field__input-wrapper > :deep(select) {
+  width: 100%;
+  padding-block: var(--_ccm-form-field-padding-block);
+  padding-inline: var(--_ccm-form-field-padding-inline);
+  font-family: var(--_ccm-form-field-font-family);
+  font-size: var(--_ccm-form-field-font-size);
+  font-weight: var(--_ccm-form-field-font-weight);
+  line-height: var(--_ccm-form-field-line-height);
+  color: var(--_ccm-form-field-color);
+  background-color: var(--_ccm-form-field-background-color);
+  border: var(--_ccm-form-field-border-width) var(--_ccm-form-field-border-style) var(--_ccm-form-field-border-color);
+  border-radius: var(--_ccm-form-field-border-radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ccm-form-field__input-wrapper > :deep(textarea) {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Focus state */
+.ccm-form-field__input-wrapper > :deep(input):focus,
+.ccm-form-field__input-wrapper > :deep(textarea):focus,
+.ccm-form-field__input-wrapper > :deep(select):focus,
+.ccm-form-field__input-wrapper > :deep(select):focus {
+  outline: none;
+  border-color: var(--_ccm-form-field-focus-border-color);
+  box-shadow: 0 0 0 var(--_ccm-form-field-focus-ring-width)
+    color-mix(in srgb, var(--_ccm-form-field-focus-ring-color) 20%, transparent);
+}
+
+/* Disabled state */
+.ccm-form-field__input-wrapper > :deep(input):disabled,
+.ccm-form-field__input-wrapper > :deep(textarea):disabled,
+.ccm-form-field__input-wrapper > :deep(select):disabled,
+.ccm-form-field__input-wrapper > :deep(select):disabled {
+  opacity: var(--_ccm-form-field-disabled-opacity);
+  cursor: var(--_ccm-form-field-disabled-cursor);
+}
+
+/* Readonly state */
+.ccm-form-field__input-wrapper > :deep(input):read-only,
+.ccm-form-field__input-wrapper > :deep(textarea):read-only,
+.ccm-form-field__input-wrapper > :deep(select):read-only,
+.ccm-form-field__input-wrapper > :deep(select):read-only {
+  background-color: color-mix(in srgb, var(--color-base) 5%, transparent);
+  cursor: default;
+}
+
+/* Validation icon */
+.ccm-form-field__icon {
+  position: absolute;
+  right: var(--_ccm-form-field-padding-inline);
+  pointer-events: none;
+  font-size: var(--_ccm-form-field-font-size);
+  line-height: 1;
+}
+
+.ccm-form-field__icon[data-state='success'] {
+  color: var(--_ccm-form-field-success-color);
+}
+
+.ccm-form-field__icon[data-state='error'] {
+  color: var(--_ccm-form-field-error-color);
+}
+
+.ccm-form-field__icon[data-state='warning'] {
+  color: var(--_ccm-form-field-warning-color);
+}
+
+/* Help text */
+.ccm-form-field__help {
+  font-size: var(--_ccm-form-field-help-font-size);
+  color: var(--_ccm-form-field-help-color);
+  line-height: 1.4;
+}
+
+/* Messages */
+.ccm-form-field__message {
+  font-size: var(--_ccm-form-field-help-font-size);
+  line-height: 1.4;
+  font-weight: var(--font-weight-medium);
+}
+
+.ccm-form-field__message--success {
+  color: var(--_ccm-form-field-success-color);
+}
+
+.ccm-form-field__message--error {
+  color: var(--_ccm-form-field-error-color);
+}
+
+.ccm-form-field__message--warning {
+  color: var(--_ccm-form-field-warning-color);
+}
+
+/* Validation state borders */
+.ccm-form-field[validation-state='success'] .ccm-form-field__input-wrapper > :deep(input),
+.ccm-form-field[validation-state='success'] .ccm-form-field__input-wrapper > :deep(textarea),
+.ccm-form-field[validation-state='success'] .ccm-form-field__input-wrapper > :deep(select),
+.ccm-form-field[validation-state='success'] .ccm-form-field__input-wrapper > :deep(select) {
+  border-color: var(--_ccm-form-field-success-color);
+}
+
+.ccm-form-field[validation-state='error'] .ccm-form-field__input-wrapper > :deep(input),
+.ccm-form-field[validation-state='error'] .ccm-form-field__input-wrapper > :deep(textarea),
+.ccm-form-field[validation-state='error'] .ccm-form-field__input-wrapper > :deep(select),
+.ccm-form-field[validation-state='error'] .ccm-form-field__input-wrapper > :deep(select) {
+  border-color: var(--_ccm-form-field-error-color);
+}
+
+.ccm-form-field[validation-state='warning'] .ccm-form-field__input-wrapper > :deep(input),
+.ccm-form-field[validation-state='warning'] .ccm-form-field__input-wrapper > :deep(textarea),
+.ccm-form-field[validation-state='warning'] .ccm-form-field__input-wrapper > :deep(select),
+.ccm-form-field[validation-state='warning'] .ccm-form-field__input-wrapper > :deep(select) {
+  border-color: var(--_ccm-form-field-warning-color);
+}
+</style>

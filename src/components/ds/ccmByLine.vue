@@ -6,6 +6,9 @@
 </template>
 
 <script setup>
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
 </script>
 
 <style scoped>

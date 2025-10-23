@@ -1,5 +1,5 @@
 <template>
-  <footer class="ccm-footer" :background-color="backgroundColor" :size="size">
+  <footer class="ccm-footer" role="contentinfo" :size="size" :style="cssVars">
     <div class="ccm-footer-container | center">
       <h1>Footer</h1>
       <ccm-by-line />
@@ -8,8 +8,14 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 
-defineProps({
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
+const props = defineProps({
+  // Visual props
   backgroundColor: {
     type: String,
     default: 'transparent'
@@ -20,6 +26,15 @@ defineProps({
   }
 })
 
+const cssVars = computed(() => {
+  const vars = {}
+
+  if (props.backgroundColor && props.backgroundColor !== 'transparent') {
+    vars['--_ccm-footer-background-color'] = `var(--${props.backgroundColor})`
+  }
+
+  return vars
+})
 </script>
 
 <style scoped>

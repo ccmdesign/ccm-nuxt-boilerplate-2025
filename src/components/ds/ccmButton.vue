@@ -2,7 +2,7 @@
   <component
     :is="componentTag"
     v-bind="componentProps"
-    class="button"
+    class="ccm-button"
     :style="cssVars"
     :aria-label="computedAriaLabel"
     :aria-pressed="computedAriaPressed"
@@ -11,7 +11,6 @@
     :variant="variant"
     :color="color"
     :size="size"
-    :backgroundColor="backgroundColor"
   >
     <slot>{{ label }}</slot>
   </component>
@@ -20,14 +19,20 @@
 <script setup>
 import { computed, resolveComponent } from 'vue'
 
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
 const props = defineProps({
   // Structural props
   is: { type: String, default: 'button' },
   to: { type: [String, Object], default: null },
   href: { type: String, default: null },
 
+  // Content props
+  label: { type: String, default: '' },
+
   // Visual props
-  label: { type: String, default: 'Button' },
   size: { type: String, default: 'm' },
   color: { type: String, default: 'base' },
   backgroundColor: { type: String, default: 'transparent' },
@@ -37,6 +42,8 @@ const props = defineProps({
   ariaLabel: { type: String, default: null },
   isPressed: { type: Boolean, default: null },
   isExpanded: { type: Boolean, default: null },
+
+  // Behavior props
   disabled: { type: Boolean, default: false }
 })
 
@@ -59,12 +66,16 @@ const componentProps = computed(() => {
   return { disabled: props.disabled }
 })
 
-const cssVars = computed(() => ({
-  // '--_button-padding-block': `var(--space-${props.size})`,
-  // '--_button-padding-inline': `var(--space-${props.size})`,
-  // '--_button-color': `var(--color-${props.color})`,
-  // '--_button-background-color': `var(--${props.backgroundColor})`
-}))
+const cssVars = computed(() => {
+  const vars = {}
+
+  // Only override background-color if explicitly provided and not 'transparent'
+  if (props.backgroundColor && props.backgroundColor !== 'transparent') {
+    vars['--_ccm-button-background-color'] = `var(--${props.backgroundColor})`
+  }
+
+  return vars
+})
 
 // Resolve the final URL (href or to)
 const router = useRouter()
@@ -114,8 +125,8 @@ const computedAriaExpanded = computed(() => {
 })
 </script>
 
-<style>
-.button {
+<style scoped>
+.ccm-button {
   /* Structure */
   display: inline-block;
   zoom: 1;
@@ -130,147 +141,147 @@ const computedAriaExpanded = computed(() => {
   text-decoration: none;
   align-self: self-start;
   justify-self: flex-start;
-  border: var(--_button-border-width) var(--_button-border-style) var(--_button-border-color);
+  border: var(--_ccm-button-border-width) var(--_ccm-button-border-style) var(--_ccm-button-border-color);
   cursor: pointer;
 }
 
-.button:focus-visible {
+.ccm-button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-.button[disabled],
-.button[aria-disabled="true"] {
+.ccm-button[disabled],
+.ccm-button[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
 
-.button {
-  --_button-border-width: 2px;
-  --_button-border-style: solid;
-  --_button-border-color: transparent;
-  --_button-border-radius: 8px;
-  --_button-font-family: var(--font-family-base);
-  --_button-font-weight: var(--font-weight-bold);
-  --_button-font-size: 100%;
-  --_button-color: var(--_button-color);
-  --_button-background-color: var(--_button-background-color);
+.ccm-button {
+  --_ccm-button-border-width: 2px;
+  --_ccm-button-border-style: solid;
+  --_ccm-button-border-color: transparent;
+  --_ccm-button-border-radius: 8px;
+  --_ccm-button-font-family: var(--font-family-base);
+  --_ccm-button-font-weight: var(--font-weight-bold);
+  --_ccm-button-font-size: 100%;
+  --_ccm-button-color: var(--_ccm-button-color);
+  --_ccm-button-background-color: var(--_ccm-button-background-color);
 
-  color: var(--_button-color);
-  background-color: var(--_button-background-color);
-  padding-block-start: var(--_button-padding-block-start);
-  padding-block-end: var(--_button-padding-block-end);
-  padding-inline: var(--_button-padding-inline);
-  border-radius: var(--_button-border-radius, 8px);
-  font-family: var(--_button-font-family);
-  font-weight: var(--_button-font-weight);
-  font-size: var(--_button-font-size, 100%);
-  border-width: var(--_button-border-width);
-  border-style: var(--_button-border-style);
-  border-color: var(--_button-border-color);
+  color: var(--_ccm-button-color);
+  background-color: var(--_ccm-button-background-color);
+  padding-block-start: var(--_ccm-button-padding-block-start);
+  padding-block-end: var(--_ccm-button-padding-block-end);
+  padding-inline: var(--_ccm-button-padding-inline);
+  border-radius: var(--_ccm-button-border-radius, 8px);
+  font-family: var(--_ccm-button-font-family);
+  font-weight: var(--_ccm-button-font-weight);
+  font-size: var(--_ccm-button-font-size, 100%);
+  border-width: var(--_ccm-button-border-width);
+  border-style: var(--_ccm-button-border-style);
+  border-color: var(--_ccm-button-border-color);
 
   transition: all 0.2s ease-in-out;
 }
 
-.button:hover {
-  background-color: color-mix(in srgb, var(--_button-color) 90%, black 10%);
-  color: var(--_button-color);
+.ccm-button:hover {
+  background-color: color-mix(in srgb, var(--_ccm-button-color) 90%, black 10%);
+  color: var(--_ccm-button-color);
   border-color: transparent;
   transform: scale(1.05);
 }
 
 /* Button size */
-.button[size='s'] {
-  --_button-font-size: var(--size--1);
-  --_button-padding-block-start: calc(var(--space-3xs) - 1px);
-  --_button-padding-block-end: calc(var(--space-3xs) + 1px);
-  --_button-padding-inline: var(--space-2xs);
+.ccm-button[size='s'] {
+  --_ccm-button-font-size: var(--size--1);
+  --_ccm-button-padding-block-start: calc(var(--space-3xs) - 1px);
+  --_ccm-button-padding-block-end: calc(var(--space-3xs) + 1px);
+  --_ccm-button-padding-inline: var(--space-2xs);
 }
 
-.button[size='m'],
-.button {
-  --_button-font-size: var(--size-0);
-  --_button-padding-block-start: calc(var(--space-xs) - 1px);
-  --_button-padding-block-end: calc(var(--space-xs) + 1px);
-  --_button-padding-inline: var(--space-s);
+.ccm-button[size='m'],
+.ccm-button {
+  --_ccm-button-font-size: var(--size-0);
+  --_ccm-button-padding-block-start: calc(var(--space-xs) - 1px);
+  --_ccm-button-padding-block-end: calc(var(--space-xs) + 1px);
+  --_ccm-button-padding-inline: var(--space-s);
 }
 
-.button[size='l'] {
-  --_button-font-size: var(--size-1);
-  --_button-padding-block-start: calc(var(--space-s) - 2px);
-  --_button-padding-block-end: calc(var(--space-s) + 2px);
-  --_button-padding-inline: var(--space-m);
+.ccm-button[size='l'] {
+  --_ccm-button-font-size: var(--size-1);
+  --_ccm-button-padding-block-start: calc(var(--space-s) - 2px);
+  --_ccm-button-padding-block-end: calc(var(--space-s) + 2px);
+  --_ccm-button-padding-inline: var(--space-m);
 }
 
-.button[size='xl'] {
-  --_button-font-size: var(--size-2);
-  --_button-padding-block-start: calc(var(--space-m) - 3px);
-  --_button-padding-block-end: calc(var(--space-m) + 3px);
-  --_button-padding-inline: var(--space-l);
+.ccm-button[size='xl'] {
+  --_ccm-button-font-size: var(--size-2);
+  --_ccm-button-padding-block-start: calc(var(--space-m) - 3px);
+  --_ccm-button-padding-block-end: calc(var(--space-m) + 3px);
+  --_ccm-button-padding-inline: var(--space-l);
 }
 
 /* Variants */
-.button[variant='primary'] {
-  --_button-background-color: var(--_button-color);
+.ccm-button[variant='primary'] {
+  --_ccm-button-background-color: var(--_ccm-button-color);
   color: var(--color-white);
-  border-color: var(--_button-border-color);
+  border-color: var(--_ccm-button-border-color);
 }
 
-.button[data-variant='secondary'],
-.button[variant='secondary'] {
+.ccm-button[data-variant='secondary'],
+.ccm-button[variant='secondary'] {
   background-color: transparent;
-  color: var(--_button-color);
+  color: var(--_ccm-button-color);
   border-color: currentColor;
 }
 
-.button[variant='ghost'],
-.button[variant='link'] {
+.ccm-button[variant='ghost'],
+.ccm-button[variant='link'] {
   background-color: transparent;
-  color: var(--_button-color);
+  color: var(--_ccm-button-color);
   border-color: transparent;
 }
 
-.button[variant='ghost']:hover,
-.button[variant='link']:hover {
+.ccm-button[variant='ghost']:hover,
+.ccm-button[variant='link']:hover {
   text-decoration: underline;
 }
 
-/* .button[variant='ghost']:hover,
-.button[variant='link']:hover {
-  background-color: color-mix(in srgb, var(--_button-color) 10%, transparent);
-  color: var(--_button-color);
+/* .ccm-button[variant='ghost']:hover,
+.ccm-button[variant='link']:hover {
+  background-color: color-mix(in srgb, var(--_ccm-button-color) 10%, transparent);
+  color: var(--_ccm-button-color);
   border-color: transparent;
 } */
 
-.button[variant='unstyled'] { all: unset; }
+.ccm-button[variant='unstyled'] { all: unset; }
 
-.button[color='primary'] {
-  --_button-color: var(--color-primary);
+.ccm-button[color='primary'] {
+  --_ccm-button-color: var(--color-primary);
 }
-.button[color='secondary'] {
-  --_button-color: var(--color-secondary);
+.ccm-button[color='secondary'] {
+  --_ccm-button-color: var(--color-secondary);
 }
-.button[color='base'] {
-  --_button-color: var(--color-base);
+.ccm-button[color='base'] {
+  --_ccm-button-color: var(--color-base);
 }
-.button[color='accent'] {
-  --_button-color: var(--color-accent);
+.ccm-button[color='accent'] {
+  --_ccm-button-color: var(--color-accent);
 }
-.button[color='white'] {
-  --_button-color: var(--color-white);
+.ccm-button[color='white'] {
+  --_ccm-button-color: var(--color-white);
 }
-.button[color='success'] {
-  --_button-color: var(--color-success);
+.ccm-button[color='success'] {
+  --_ccm-button-color: var(--color-success);
 }
-.button[color='fail'] {
-  --_button-color: var(--color-fail);
+.ccm-button[color='fail'] {
+  --_ccm-button-color: var(--color-fail);
 }
-.button[color='warning'] {
-  --_button-color: var(--color-warning);
+.ccm-button[color='warning'] {
+  --_ccm-button-color: var(--color-warning);
 }
-.button[color='info'] {
-  --_button-color: var(--color-info);
+.ccm-button[color='info'] {
+  --_ccm-button-color: var(--color-info);
 }
 
 

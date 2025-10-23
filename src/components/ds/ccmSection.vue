@@ -1,13 +1,8 @@
 <template>
-  <section 
+  <section
     class="ccm-section"
-    :size="size"
     :full-width="fullWidth"
-    :background-color="backgroundColor"
-    :style="{
-      '--_ccm-section-background-color': `var(--${backgroundColor})`,
-      '--_ccm-section-padding-block': `var(--space-${size})`
-    }"
+    :style="cssVars"
     >
 
     <div :class="['ccm-section-container', { center: fullWidth === false }]">
@@ -17,7 +12,14 @@
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
+const props = defineProps({
+  // Visual props
   size: {
     type: String,
     default: 'l'
@@ -26,11 +28,18 @@ defineProps({
     type: String,
     default: 'transparent'
   },
+
+  // Behavior props
   fullWidth: {
     type: Boolean,
     default: false
   }
 })
+
+const cssVars = computed(() => ({
+  '--_ccm-section-background-color': `var(--${props.backgroundColor})`,
+  '--_ccm-section-padding-block': `var(--space-${props.size})`
+}))
 </script>
 
 <style scoped>
