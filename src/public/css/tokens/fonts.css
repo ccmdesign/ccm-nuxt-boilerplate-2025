@@ -3,54 +3,23 @@
 @import "https://use.typekit.net/tsd2tcy.css";
 
 
-@layer tokens {
 /*
- * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
- * This file is part of the design token system.
- * Before making any changes, please review the token documentation at:
- * src/content/docs/tokens/
+ * Font Loading & Utilities
  *
- * Key docs:
- * - architecture.md: Token system structure and principles
- * - maintenance.md: How to safely add, modify, or remove tokens
- * - guide.md: Usage guidelines and best practices
+ * This file handles:
+ * - External font imports (@import statements)
+ * - @font-face declarations for fallback fonts
  *
- * This applies to both human developers and AI assistants.
+ * Note: Typography tokens are defined in semantic-misc.css
+ * See: src/public/css/tokens/semantic-misc.css for:
+ *   - --font-family-display, --font-family-body, --font-family-icon
+ *   - --font-weight-normal, --font-weight-medium, --font-weight-semibold, --font-weight-bold
  */
 
-  :root {
-    --display-font: "Sentinel SSm A", "Sentinel SSm B", sans-serif;
-    --body-font: "trade-gothic-next", sans-serif;
-    --icon-font: "Material Symbols Outlined";
-  }
-  
-  :root {
-    --body-font-weight: 400;
-    --body-font-style: normal;
-    --font-family-icon: "Material Icons";
-  }
-  
-  /* fallback */
+  /* Material Icons Fallback */
   @font-face {
     font-family: 'Material Icons';
     font-style: normal;
     font-weight: 400;
     src: url("https://fonts.gstatic.com/s/materialicons/v139/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2") format('woff2');
   }
-  
-  .material-icons {
-    font-family: 'Material Icons';
-    font-weight: normal;
-    font-style: normal;
-    font-size: 24px;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-block;
-    white-space: nowrap;
-    overflow-wrap: normal;
-    direction: ltr;
-    font-feature-settings: 'liga';
-    -webkit-font-smoothing: antialiased;
-  } 
-}

@@ -1,4 +1,3 @@
-@layer utils {
 .border-color\:base-color,
 .border-color\:base-100-tint { border-color: var(--color-base) !important; }
 .border-color\:base-98-tint { border-color: var(--color-base-tint-98) !important; }
@@ -367,4 +366,3 @@
 .border-color\:info-10-shade { border-color: var(--color-info-shade-10) !important; }
 .border-color\:info-5-shade { border-color: var(--color-info-shade-05) !important; }
 .border-color\:info-2-shade { border-color: var(--color-info-shade-02) !important; }
-}

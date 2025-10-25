@@ -1,4 +1,3 @@
-@layer tokens {
 /*
  * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
  * This file is part of the design token system.
@@ -398,5 +397,4 @@
   --fail-color-super-light: var(--color-fail-tint-11);
   --fail-color-dark: var(--color-fail-shade-40);
   --fail-color-super-dark: var(--color-fail-shade-70);
-}
 }

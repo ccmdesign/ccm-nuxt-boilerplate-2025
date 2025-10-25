@@ -21,7 +21,6 @@
     - All color variables reference HSL only (tints/shades are auto-generated)
 */
 
-@layer themes {
   :root {
     /*
       COLOR CUSTOMIZATION
@@ -70,6 +69,12 @@
 
     /* Border radius for cards and panels (default: var(--border-radius-l)) */
     /* --theme-card-border-radius: var(--border-radius-l); */
+
+    /* Border width options (defaults: none=0, thin=1px, medium=2px, thick=4px) */
+    /* --border-width-none: 0; */
+    /* --border-width-thin: 1px; */
+    /* --border-width-medium: 2px; */
+    /* --border-width-thick: 4px; */
   }
 
   /*
@@ -80,9 +85,9 @@
 
   /* Customize body text appearance */
   /* body {
-    font-family: var(--body-font);
-    font-weight: var(--body-font-weight, 400);
-    font-style: var(--body-font-style, normal);
+    font-family: var(--font-family-body);
+    font-weight: var(--font-weight-normal);
+    font-style: normal;
     line-height: 1.6;
   } */
 
@@ -93,7 +98,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--display-font);
+    font-family: var(--font-family-display);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -105,4 +110,3 @@
     font-size: clamp(0.75rem, 0.68rem + 0.3vw, 0.875rem);
     font-weight: 500;
   } */
-}

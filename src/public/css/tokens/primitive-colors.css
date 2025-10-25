@@ -1,4 +1,3 @@
-@layer tokens {
 /*
  * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
  * This file is part of the design token system.
@@ -36,4 +35,3 @@
     --color-navy: hsl(var(--hsl-navy));
     --color-green: hsl(var(--hsl-green));
   }
-}

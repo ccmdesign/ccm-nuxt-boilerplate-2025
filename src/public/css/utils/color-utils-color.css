@@ -1,4 +1,3 @@
-@layer utils {
 .color\:base-color,
 .color\:base-100-tint { color: var(--color-base) !important; }
 .color\:base-98-tint { color: var(--color-base-tint-98) !important; }
@@ -367,4 +366,3 @@
 .color\:info-10-shade { color: var(--color-info-shade-10) !important; }
 .color\:info-5-shade { color: var(--color-info-shade-05) !important; }
 .color\:info-2-shade { color: var(--color-info-shade-02) !important; }
-}

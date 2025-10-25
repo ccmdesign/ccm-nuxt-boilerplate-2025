@@ -1,4 +1,3 @@
-@layer tokens {
 /*
  * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
  * This file is part of the design token system.
@@ -37,4 +36,3 @@
     --color-warning: var(--color-yellow);
     --color-info: var(--color-navy);
   }
-}

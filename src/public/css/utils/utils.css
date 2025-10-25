@@ -1,8 +1,7 @@
-@layer utils {
 [icon]::before,
 [data-icon]::before,
 .icon {
-  font-family: "Material Symbols Outlined";
+  font-family: "Material Symbols Outlined", sans-serif;
   font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 24;
 }
 
@@ -45,12 +44,12 @@
 .float\/:right { float: right; }
 
 .aux {
-  outline: 2px solid red;
+  outline: 2px solid #f00;
   background-color: rgb(255 0 0 / 10%);
 }
 
 .aux-card {
-  outline: 2px solid blue;
+  outline: 2px solid #00f;
   background-color: rgb(0 0 255 / 10%);
   padding: 1rem;
   border-radius: 0.5rem;
@@ -70,5 +69,4 @@
   /* display: grid; */
   grid-template-columns: subgrid;
   grid-column: inherit;
-}
 }

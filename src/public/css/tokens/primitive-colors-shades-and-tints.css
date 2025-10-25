@@ -1,4 +1,3 @@
-@layer tokens {
 /*
  * ⚠️ IMPORTANT - READ BEFORE EDITING ⚠️
  * This file is part of the design token system.
@@ -440,5 +439,4 @@
   --color-navy-super-light: var(--color-navy-tint-11);
   --color-navy-dark: var(--color-navy-shade-40);
   --color-navy-super-dark: var(--color-navy-shade-70);
-}
 }

@@ -1,6 +1,5 @@
-@layer utils {
 
-.background-color\:test {background-color: red;}
+.background-color\:test { background-color: #f00; }
 
 
 .background-color\:base-color,
@@ -372,4 +371,3 @@
 .background-color\:info-10-shade { background-color: var(--color-info-shade-10) !important; }
 .background-color\:info-5-shade { background-color: var(--color-info-shade-05) !important; }
 .background-color\:info-2-shade { background-color: var(--color-info-shade-02) !important; }
-}
