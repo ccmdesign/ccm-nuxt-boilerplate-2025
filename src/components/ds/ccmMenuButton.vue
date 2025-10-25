@@ -75,7 +75,7 @@ const emit = defineEmits(['open', 'close', 'select'])
 const isOpen = ref(props.defaultOpen)
 const buttonRef = ref(null)
 const containerRef = ref(null)
-const menuRef = ref(null)
+const _menuRef = ref(null)
 
 // Methods
 const open = () => {
@@ -104,7 +104,11 @@ const close = () => {
 }
 
 const toggle = () => {
-  isOpen.value ? close() : open()
+  if (isOpen.value) {
+    close()
+  } else {
+    open()
+  }
 }
 
 const handleSelect = (value) => {
@@ -248,7 +252,6 @@ const cssVars = computed(() => {
   display: inline-flex;
   align-items: center;
   border-radius: var(--radius-s);
-
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -294,15 +297,13 @@ const cssVars = computed(() => {
 .ccm-menu-button__menu-wrapper[data-placement="top-start"] {
   inset-block-end: 100%;
   inset-inline-start: 0;
-  margin-block-start: 0;
-  margin-block-end: var(--space-3xs);
+  margin-block: 0 var(--space-3xs);
 }
 
 .ccm-menu-button__menu-wrapper[data-placement="top-end"] {
   inset-block-end: 100%;
   inset-inline-end: 0;
-  margin-block-start: 0;
-  margin-block-end: var(--space-3xs);
+  margin-block: 0 var(--space-3xs);
 }
 
 /* Variant support */
@@ -315,7 +316,7 @@ const cssVars = computed(() => {
 .ccm-menu-button__trigger[variant="secondary"] {
   --_ccm-menu-button-bg: transparent;
   --_ccm-menu-button-text: var(--color-text);
-  --_ccm-menu-button-border: currentColor;
+  --_ccm-menu-button-border: currentcolor;
 }
 
 .ccm-menu-button__trigger[variant="ghost"] {

@@ -141,7 +141,6 @@ const cssVars = computed(() => ({
   /* Layout */
   display: flex;
   align-items: center;
-
   transition: background-color 0.15s ease;
 }
 
@@ -213,7 +212,7 @@ const cssVars = computed(() => ({
   display: block;
   width: 1rem;
   height: 1rem;
-  border: 2px solid currentColor;
+  border: 2px solid currentcolor;
   border-radius: var(--radius-2xs);
 }
 
@@ -223,7 +222,7 @@ const cssVars = computed(() => ({
 
 .ccm-menu-item[data-type="radio"][data-checked="true"] .ccm-menu-item__check::before,
 .ccm-menu-item[data-type="checkbox"][data-checked="true"] .ccm-menu-item__check::before {
-  background-color: currentColor;
-  border-color: currentColor;
+  background-color: currentcolor;
+  border-color: currentcolor;
 }
 </style>

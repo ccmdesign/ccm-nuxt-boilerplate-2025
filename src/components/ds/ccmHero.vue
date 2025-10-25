@@ -187,6 +187,7 @@ const cssVars = computed(() => {
    ============================================ */
 .ccm-hero[variant="full-screen"] {
   --_ccm-hero-aspect-ratio: auto;
+
   min-height: 100svh;
 }
 

@@ -219,15 +219,12 @@ const handleToggle = () => {
   gap: var(--_ccm-toggle-button-gap);
   padding-block: var(--_ccm-toggle-button-padding-block);
   padding-inline: var(--_ccm-toggle-button-padding-inline);
-
   font-size: var(--_ccm-toggle-button-font-size);
   font-weight: var(--_ccm-toggle-button-font-weight);
-
   background-color: var(--_ccm-toggle-button-background-color);
   color: var(--_ccm-toggle-button-text-color);
   border: 1px solid var(--_ccm-toggle-button-border-color);
   border-radius: var(--border-radius-m);
-
   cursor: pointer;
   transition: all var(--_ccm-toggle-button-transition-duration) var(--_ccm-toggle-button-transition-easing);
 }

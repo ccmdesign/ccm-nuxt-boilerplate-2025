@@ -134,13 +134,11 @@ const computedAriaExpanded = computed(() => {
   white-space: nowrap;
   vertical-align: middle;
   text-align: center;
-  cursor: pointer;
   -webkit-user-drag: none;
   user-select: none;
   box-sizing: border-box;
   text-decoration: none;
-  align-self: self-start;
-  justify-self: flex-start;
+  place-self: self-start flex-start;
   border: var(--_ccm-button-border-width) var(--_ccm-button-border-style) var(--_ccm-button-border-color);
   cursor: pointer;
 }
@@ -170,8 +168,7 @@ const computedAriaExpanded = computed(() => {
 
   color: var(--_ccm-button-color);
   background-color: var(--_ccm-button-background-color);
-  padding-block-start: var(--_ccm-button-padding-block-start);
-  padding-block-end: var(--_ccm-button-padding-block-end);
+  padding-block: var(--_ccm-button-padding-block-start) var(--_ccm-button-padding-block-end);
   padding-inline: var(--_ccm-button-padding-inline);
   border-radius: var(--_ccm-button-border-radius, 8px);
   font-family: var(--_ccm-button-font-family);
@@ -180,7 +177,6 @@ const computedAriaExpanded = computed(() => {
   border-width: var(--_ccm-button-border-width);
   border-style: var(--_ccm-button-border-style);
   border-color: var(--_ccm-button-border-color);
-
   transition: all 0.2s ease-in-out;
 }
 
@@ -224,6 +220,7 @@ const computedAriaExpanded = computed(() => {
 /* Variants */
 .ccm-button[variant='primary'] {
   --_ccm-button-background-color: var(--_ccm-button-color);
+
   color: var(--color-white);
   border-color: var(--_ccm-button-border-color);
 }
@@ -232,7 +229,7 @@ const computedAriaExpanded = computed(() => {
 .ccm-button[variant='secondary'] {
   background-color: transparent;
   color: var(--_ccm-button-color);
-  border-color: currentColor;
+  border-color: currentcolor;
 }
 
 .ccm-button[variant='ghost'],
@@ -259,27 +256,35 @@ const computedAriaExpanded = computed(() => {
 .ccm-button[color='primary'] {
   --_ccm-button-color: var(--color-primary);
 }
+
 .ccm-button[color='secondary'] {
   --_ccm-button-color: var(--color-secondary);
 }
+
 .ccm-button[color='base'] {
   --_ccm-button-color: var(--color-base);
 }
+
 .ccm-button[color='accent'] {
   --_ccm-button-color: var(--color-accent);
 }
+
 .ccm-button[color='white'] {
   --_ccm-button-color: var(--color-white);
 }
+
 .ccm-button[color='success'] {
   --_ccm-button-color: var(--color-success);
 }
+
 .ccm-button[color='fail'] {
   --_ccm-button-color: var(--color-fail);
 }
+
 .ccm-button[color='warning'] {
   --_ccm-button-color: var(--color-warning);
 }
+
 .ccm-button[color='info'] {
   --_ccm-button-color: var(--color-info);
 }
