@@ -1,11 +1,19 @@
 ---
 name: validating-components
-description: Audits components against all 10 Component Standards and design system best practices. Generates detailed compliance report with score and specific code fixes. Use when validating components, during code review, or migrating to new standards.
+description: Audits components against all 10 Component Standards and design system best practices. Generates detailed compliance report with score and specific code fixes. Use when validating components, during code review, after building, or migrating to new standards.
 ---
 
 # Validating Components
 
 Comprehensive audit of components against all design system standards.
+
+## When to Use
+
+- After building a component with building-components skill
+- During code review of existing components
+- Migrating components to new standards
+- User requests validation or audit
+- Suspicious behavior or bugs in component
 
 ## Quick Start
 
@@ -16,6 +24,7 @@ Comprehensive audit of components against all design system standards.
 2. Run applicable checks
 3. Generate detailed report with score
 4. Provide specific fixes with before/after examples
+5. Offer to apply fixes if user approves
 
 ## Validation Scope by Tier
 
