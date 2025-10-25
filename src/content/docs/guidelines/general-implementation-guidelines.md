@@ -1,3 +1,16 @@
+---
+title: General Implementation Guidelines
+description: Guidance for implementing features in this design system with minimal custom CSS.
+published: true
+status: Ready
+priority: High
+category: Guidelines
+hero:
+  brow: Guidelines
+  title: General Implementation Guidelines
+  tagline: Guidance for implementing features in this design system with minimal custom CSS
+---
+
 # General Implementation Guidelines
 
 Guidance for implementing features in this design system with minimal custom CSS.

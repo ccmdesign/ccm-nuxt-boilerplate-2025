@@ -2,8 +2,13 @@
 title: Component Documentation Blueprint
 description: LLM-optimized documentation structure for ccm design system components
 published: true
-status: canonical
+status: Ready
+priority: High
 category: Guidelines
+hero:
+  brow: Guidelines
+  title: Component Documentation Blueprint
+  tagline: LLM-optimized documentation structure for ccm components
 version: 1.0.0
 last_updated: 2025-10-23
 ---

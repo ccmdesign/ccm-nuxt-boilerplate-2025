@@ -2,8 +2,13 @@
 title: General Documentation Blueprint
 description: LLM-optimized documentation structure for all non-component documentation
 published: true
-status: canonical
+status: Ready
+priority: High
 category: Guidelines
+hero:
+  brow: Guidelines
+  title: General Documentation Blueprint
+  tagline: LLM-optimized documentation structure for all non-component documentation
 version: 1.0.0
 last_updated: 2025-10-23
 ---

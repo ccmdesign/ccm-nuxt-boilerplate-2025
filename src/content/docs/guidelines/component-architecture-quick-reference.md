@@ -1,3 +1,16 @@
+---
+title: Component Architecture Quick Reference
+description: Fast lookup guide for component development decisions.
+published: true
+status: Ready
+priority: High
+category: Guidelines
+hero:
+  brow: Guidelines
+  title: Component Architecture Quick Reference
+  tagline: Fast lookup guide for component development decisions
+---
+
 # Component Architecture - Quick Reference
 
 Fast lookup guide for component development decisions.

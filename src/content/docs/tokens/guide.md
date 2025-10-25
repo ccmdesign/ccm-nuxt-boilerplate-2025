@@ -2,6 +2,9 @@
 title: Token Usage Guide
 description: Learn how to use CSS tokens in your Vue components and stylesheets.
 published: true
+status: Ready
+priority: High
+category: Design Tokens
 order: 10
 hero:
   brow: Design Tokens

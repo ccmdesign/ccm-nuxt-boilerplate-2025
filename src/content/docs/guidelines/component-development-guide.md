@@ -1,3 +1,16 @@
+---
+title: Component Development Guide
+description: Comprehensive guidelines for creating and maintaining components in the ccm-nuxt-boilerplate design system.
+published: true
+status: Ready
+priority: High
+category: Guidelines
+hero:
+  brow: Guidelines
+  title: Component Development Guide
+  tagline: Comprehensive guidelines for creating and maintaining components
+---
+
 # Component Development Guide
 
 Comprehensive guidelines for creating and maintaining components in the ccm-nuxt-boilerplate design system.

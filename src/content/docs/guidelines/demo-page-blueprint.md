@@ -2,8 +2,13 @@
 title: Demo Page Blueprint
 description: Standardized structure for interactive component demonstration pages using demo layout
 published: true
-status: canonical
+status: Ready
+priority: High
 category: Guidelines
+hero:
+  brow: Guidelines
+  title: Demo Page Blueprint
+  tagline: Standardized structure for interactive component demonstration pages
 version: 2.0.0
 last_updated: 2025-10-24
 ---
@@ -847,6 +852,59 @@ demo_url: /docs/buttons  # Simple, user-friendly URL
 ---
 
 ## Best Practices
+
+### 0. Interdependent Components - CRITICAL
+
+**⚠️ IMPORTANT**: When creating demo pages for components that require multiple interdependent child components (parent + children pattern), the demo page MUST demonstrate all components working together.
+
+**Common patterns**:
+- **Tabs**: ccmTabs (parent) + ccmTab + ccmTabPanel (children)
+- **Accordion**: ccmAccordion (parent) + ccmAccordionItem (children)
+- **Menu**: ccmMenu (parent) + ccmMenuItem + ccmMenuButton (children)
+- **Button Group**: ccmButtonGroup (parent) + buttons (children)
+
+**Requirements**:
+✅ **DO**: Show complete, working examples with parent + all children
+```vue
+<ccmSection>
+  <div class="stack">
+    <h2>Basic Usage</h2>
+    <!-- Complete example showing ALL interdependent components -->
+    <ccmTabs aria-label="Example tabs">
+      <template #tabs>
+        <ccmTab label="Tab 1" />
+        <ccmTab label="Tab 2" />
+        <ccmTab label="Tab 3" />
+      </template>
+
+      <template #panels>
+        <ccmTabPanel><p>Panel 1 content</p></ccmTabPanel>
+        <ccmTabPanel><p>Panel 2 content</p></ccmTabPanel>
+        <ccmTabPanel><p>Panel 3 content</p></ccmTabPanel>
+      </template>
+    </ccmTabs>
+  </div>
+</ccmSection>
+```
+
+❌ **DON'T**: Show parent component in isolation without children
+```vue
+<!-- WRONG - doesn't show how components work together -->
+<ccmTabs variant="pills" size="l" />
+```
+
+**Why this matters**:
+- Users need to see how components compose
+- Styling issues often only appear when components work together
+- The demo page is the first place to visually verify the complete component system
+- Documentation needs real, working examples to be useful
+
+**When creating interdependent components**:
+1. Create ALL child components first (or at same time)
+2. Build demo page showing them working together
+3. Verify visual styling and interactions in the browser
+4. Fix any styling/integration issues before documenting
+5. Use demo page as proof that the system works
 
 ### 1. Use Realistic Data
 

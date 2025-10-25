@@ -2,8 +2,8 @@
 title: ccmButtonGroup
 description: Groups related buttons visually and functionally with multiple patterns
 published: false
-status: draft
-priority: medium
+status: Draft
+priority: Normal
 category: Foundation
 version: 0.1.0
 last_updated: 2025-10-24

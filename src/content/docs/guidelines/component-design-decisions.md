@@ -1,3 +1,16 @@
+---
+title: Component Design Decisions
+description: Documentation of architectural decisions and patterns for the Design System components.
+published: true
+status: Ready
+priority: High
+category: Guidelines
+hero:
+  brow: Guidelines
+  title: Component Design Decisions
+  tagline: Architectural decisions and patterns for the Design System
+---
+
 # Component Design Decisions
 
 Documentation of architectural decisions and patterns for the Design System components (`src/components/ds/`).

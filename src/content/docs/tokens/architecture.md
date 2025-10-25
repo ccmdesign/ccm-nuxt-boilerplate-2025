@@ -2,6 +2,9 @@
 title: Token System Architecture
 description: Complete technical reference for the CSS token system design and architecture.
 published: true
+status: Ready
+priority: High
+category: Design Tokens
 order: 30
 hero:
   brow: Design Tokens

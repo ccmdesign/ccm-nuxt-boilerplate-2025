@@ -2,6 +2,9 @@
 title: Token Reference
 description: Complete reference of all available CSS design tokens.
 published: true
+status: Ready
+priority: High
+category: Design Tokens
 order: 20
 hero:
   brow: Design Tokens

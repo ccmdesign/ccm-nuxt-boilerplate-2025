@@ -2,6 +2,9 @@
 title: Token Maintenance Runbook
 description: Quick reference guide for maintaining and troubleshooting the CSS token system.
 published: true
+status: Ready
+priority: Normal
+category: Design Tokens
 order: 40
 hero:
   brow: Design Tokens

@@ -2,6 +2,9 @@
 title: ccmHero.vue
 description: A flexible, themeable hero component for page headers.
 published: true
+status: Ready
+priority: High
+category: Layout
 order: 15
 hasDocs: false
 hero:

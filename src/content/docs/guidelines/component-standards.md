@@ -1,3 +1,16 @@
+---
+title: Design System Component Standards
+description: Canonical standards for all components in src/components/ds/.
+published: true
+status: Ready
+priority: High
+category: Guidelines
+hero:
+  brow: Guidelines
+  title: Component Standards
+  tagline: Canonical standards for all components in src/components/ds/
+---
+
 # Design System Component Standards
 
 Canonical standards for all components in `src/components/ds/`. These rules MUST be followed for all new components and existing components MUST be migrated to comply.

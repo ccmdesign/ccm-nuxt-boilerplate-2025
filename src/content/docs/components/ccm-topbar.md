@@ -2,8 +2,10 @@
 title: ccmTopbar.vue
 description: A simple, responsive top bar component for site navigation.
 published: true
-order: 5
 status: Draft
+priority: High
+category: Navigation
+order: 5
 hasDocs: false
 hero:
   brow: Components

@@ -2,6 +2,9 @@
 title: Every Layout Utilities
 description: Stack, Cluster, Center, Grid, Reel patterns with token-driven spacing.
 published: true
+status: Ready
+priority: High
+category: Utilities
 order: 11
 hero:
   brow: Utilities
