@@ -114,6 +114,25 @@ When creating or updating components in `src/components/ds/`:
 - Reference design tokens (semantic > primitive)
 - Provide `size`, `variant`, and `customColor` props where appropriate
 
+### CRITICAL: Interdependent Components
+
+**⚠️ IMPORTANT**: When creating components that require multiple interdependent parts (parent + children), the demo page MUST show all components working together:
+
+**Examples of interdependent components:**
+- **Tabs**: ccmTabs + ccmTab + ccmTabPanel
+- **Accordion**: ccmAccordion + ccmAccordionItem
+- **Menu**: ccmMenu + ccmMenuItem + ccmMenuButton
+- **Button Group**: ccmButtonGroup + buttons
+
+**Requirements:**
+1. Create ALL child components together with parent
+2. Build demo page showing them working together
+3. Visually verify styling and interactions in browser
+4. Fix integration issues before finalizing documentation
+5. Demo page must include complete, realistic examples (not isolated components)
+
+**See**: [Demo Page Blueprint - Interdependent Components](src/content/docs/guidelines/demo-page-blueprint.md#0-interdependent-components---critical) for detailed guidance
+
 ## Project Management
 - Active specs and planning docs: `_process/spec-drafts/`
 - Archived documentation: `_process/_archives/`
