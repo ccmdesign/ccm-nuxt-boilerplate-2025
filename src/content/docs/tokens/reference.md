@@ -179,43 +179,28 @@ Apply spacing with utility classes:
 
 ## Typography Tokens
 
-**Usage:** `var(--font-*)` or utility classes
+**Usage:** `var(--font-family-*)` and `var(--font-weight-*)`
+
+**Location:** Defined in [semantic-misc.css](src/public/css/tokens/semantic-misc.css)
 
 ### Font Families
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--font-family-base` | System font stack | Body text, default |
-| `--font-family-mono` | Monospace stack | Code, pre-formatted text |
+| `--font-family-display` | "Sentinel SSm A", "Sentinel SSm B", sans-serif | Headings, hero text |
+| `--font-family-body` | "trade-gothic-next", sans-serif | Body text, paragraphs, components |
+| `--font-family-icon` | "Material Icons" | Icon font |
 
-### Font Sizes
-
-Available through `--size-*` tokens (e.g., `--size--1`, `--size-0`, `--size-1`, etc.)
-
-| Level | Relative Size |
-|-------|---------------|
-| `--size--2` | Smallest (9px equivalent) |
-| `--size--1` | Extra small (11px equivalent) |
-| `--size-0` | Small (14px equivalent, default) |
-| `--size-1` | Medium (18px equivalent) |
-| `--size-2` | Large (24px equivalent) |
-| `--size-3` | Extra large (32px equivalent) |
-| `--size-4` | Huge (48px equivalent) |
+**Note:** Font loading (@import statements and @font-face) is handled in [fonts.css](src/public/css/tokens/fonts.css)
 
 ### Font Weights
 
 | Token | Weight | Usage |
 |-------|--------|-------|
-| `--font-weight-normal` | 400 | Body text |
-| `--font-weight-bold` | 700 | Headings, emphasis |
-
-### Line Heights
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--line-height-tight` | 1.2 | Headings |
-| `--line-height-normal` | 1.5 | Body text |
-| `--line-height-loose` | 1.8 | Reading-heavy content |
+| `--font-weight-normal` | 400 | Normal text, body copy |
+| `--font-weight-medium` | 500 | Medium emphasis, subheadings |
+| `--font-weight-semibold` | 600 | Semi-bold emphasis |
+| `--font-weight-bold` | 700 | Strong emphasis, headings |
 
 ---
 

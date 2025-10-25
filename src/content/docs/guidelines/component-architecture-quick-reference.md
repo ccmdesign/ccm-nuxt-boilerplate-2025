@@ -362,6 +362,95 @@ src/components/content/
 
 ---
 
+## Component Composition & Reuse
+
+### Principle: Build With, Not From Scratch
+
+Before creating a new component, explore **composing existing components** with CSS variable manipulation.
+
+### Pattern
+
+```vue
+<template>
+  <ccmCard :style="customCardStyles">
+    <ccmButton :style="customButtonStyles">
+      Submit
+    </ccmButton>
+  </ccmCard>
+</template>
+
+<script setup>
+const customCardStyles = {
+  '--_ccm-card-padding': 'var(--space-xl)',
+  '--_ccm-card-border-radius': '0'
+}
+
+const customButtonStyles = {
+  '--_ccm-button-padding-inline': 'var(--space-2xl)'
+}
+</script>
+```
+
+### When to Compose vs Create
+
+**✅ Compose when:**
+- Desired functionality is 80%+ achievable with existing components
+- Only visual/spacing tweaks needed (fewer than 5-6 variable overrides)
+- Customizations are context-specific (not reusable)
+
+**🔨 Create new component when:**
+- No existing component provides base functionality
+- Pattern will be reused across multiple contexts
+- Complex business logic or state management required
+
+### Guidelines
+
+**✅ DO:**
+- Use internal variables for fine-tuning visual presentation
+- Document why customizations are needed
+- Prefer existing component props when available
+
+**❌ DON'T:**
+- Override every CSS variable (defeats encapsulation)
+- Use when a prop exists for the same purpose
+- Create brittle dependencies on internal variable names
+
+### Common Internal Variables
+
+```css
+/* Discover with: grep -r "--_ccm-button" src/components/ds/ccmButton.vue */
+--_ccm-{component}-padding[-block|-inline]
+--_ccm-{component}-background-color
+--_ccm-{component}-color
+--_ccm-{component}-border-radius
+--_ccm-{component}-border[-width|-color|-style]
+--_ccm-{component}-gap
+--_ccm-{component}-font-size
+```
+
+### Progressive Enhancement
+
+```vue
+<!-- Start simple -->
+<ccmCard :content="content" />
+
+<!-- Add minimal customization as needed -->
+<ccmCard
+  :content="content"
+  :style="{ '--_ccm-card-padding': 'var(--space-xl)' }"
+/>
+
+<!-- Extract computed styles when pattern emerges -->
+<ccmCard :content="content" :style="computedStyles" />
+
+<!-- Extract to wrapper when pattern stabilizes -->
+<projectCard :content="content" />
+```
+
+**See:** [Component Development Guide - Component Composition & Reuse](./component-development-guide.md#component-composition--reuse) for detailed patterns
+
+---
+
 ## Related Documentation
 
 - [Component Development Guide](./component-development-guide.md) - Full comprehensive guide
@@ -370,5 +459,5 @@ src/components/content/
 
 ---
 
-**Last Updated:** 2025-10-22
-**Version:** 1.0
+**Last Updated:** 2025-10-24
+**Version:** 1.1

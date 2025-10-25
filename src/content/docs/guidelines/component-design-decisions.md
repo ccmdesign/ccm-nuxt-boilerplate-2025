@@ -151,6 +151,143 @@ const cssVars = computed(() => ({
 
 ---
 
+### DD-002: CSS Variable Manipulation as Composition Strategy
+
+**Date:** 2025-10-24
+**Status:** Accepted
+**Context:** Component reuse and composition patterns
+
+#### Problem
+
+Design systems often face tension between two approaches:
+
+**Approach A: Minimal components + many wrappers**
+- Pros: Each use case has dedicated component
+- Cons: Proliferation of similar components, maintenance burden, inconsistency
+
+**Approach B: Feature-rich components**
+- Pros: One component handles many use cases
+- Cons: Prop bloat, complex APIs, tight coupling
+
+Both approaches have significant drawbacks. We need a middle path that enables flexible composition without requiring a wrapper component for every variation.
+
+#### Decision
+
+Leverage the CSS variable architecture to enable **composition through variable manipulation**. Internal CSS variables (prefixed with `_`) are designed to be manipulable from parent components for composition purposes.
+
+**Pattern:**
+```vue
+<template>
+  <ccmCard :style="cardCustomization">
+    <ccmButton :style="buttonCustomization">
+      Submit
+    </ccmButton>
+  </ccmCard>
+</template>
+
+<script setup>
+const cardCustomization = {
+  '--_ccm-card-padding': 'var(--space-xl)',
+  '--_ccm-card-border-radius': '0'
+}
+
+const buttonCustomization = {
+  '--_ccm-button-padding-inline': 'var(--space-2xl)'
+}
+</script>
+```
+
+#### Rationale
+
+1. **Flexible Composition**: Enables fine-tuned customization without creating wrapper components for one-off use cases
+2. **Leverages CSS Cascade**: Works with the natural CSS cascade rather than against it
+3. **Explicit Customization**: Style objects make customizations visible and auditable
+4. **Maintains Encapsulation**: Components still control their internal structure and behavior
+5. **Progressive Enhancement**: Start with DS components directly, add customizations only when needed
+6. **Common Sense Boundary**: Self-limiting pattern - if you need more than 5-6 variable overrides, create a proper component
+
+#### Guidelines
+
+**When to use:**
+- ✅ Creating composite components with context-specific styling
+- ✅ Building page-specific compositions (landing pages, feature sections)
+- ✅ One-off variations that don't warrant dedicated components
+- ✅ Adjusting child component appearance within specific contexts
+
+**When NOT to use:**
+- ❌ When a component prop exists for the same purpose (prefer props)
+- ❌ When overriding more than 5-6 variables (create wrapper instead)
+- ❌ When the pattern will be reused across multiple contexts (create wrapper)
+- ❌ As a workaround for missing component features (add the feature or create proper component)
+
+#### Consequences
+
+**Positive:**
+- Reduces need for wrapper components in many cases
+- Enables rapid iteration and prototyping
+- Maintains design system consistency (still using DS components)
+- Clear, explicit customization in code
+- Leverages existing CSS architecture
+
+**Negative:**
+- Requires awareness of available internal CSS variables
+- Can be misused to create brittle, tightly-coupled code
+- May tempt developers to over-customize instead of abstracting patterns
+
+**Neutral:**
+- Developers must use common sense to balance composition vs abstraction
+- Component documentation should list available internal variables
+- Requires discipline to extract patterns to proper components when appropriate
+
+#### Examples
+
+**Good usage:**
+```vue
+<!-- Landing page hero with custom spacing -->
+<ccmSection :style="{ '--_ccm-section-padding-block': 'var(--space-4xl)' }">
+  <ccmHero size="2xl">...</ccmHero>
+</ccmSection>
+```
+
+**Borderline usage:**
+```vue
+<!-- Many customizations - consider wrapper -->
+<ccmCard :style="{
+  '--_ccm-card-padding': 'var(--space-2xl)',
+  '--_ccm-card-border-radius': 'var(--border-radius-xl)',
+  '--_ccm-card-background-color': 'var(--surface-emphasis)',
+  '--_ccm-card-box-shadow': 'var(--shadow-lg)',
+  '--_ccm-card-border': '2px solid var(--color-accent)'
+}">
+```
+*Note: 5+ customizations suggests this pattern should be extracted to a wrapper component*
+
+**Anti-pattern:**
+```vue
+<!-- DON'T: Overriding prop-controllable values -->
+<ccmButton
+  size="m"
+  :style="{ '--_ccm-button-padding-block': 'var(--space-xl)' }"
+/>
+<!-- Instead: Use size="xl" prop -->
+```
+
+#### Progressive Enhancement Path
+
+1. **Phase 1**: Use DS components directly
+2. **Phase 2**: Add inline `:style` customization as needed
+3. **Phase 3**: Extract to computed when logic emerges
+4. **Phase 4**: Extract to wrapper component when pattern stabilizes
+
+This progression allows organic evolution from simple to complex without premature abstraction.
+
+#### Related Standards
+
+- Standard 1 (CSS Variable Naming): Defines the `--_ccm-*` pattern
+- See [Component Development Guide - Component Composition & Reuse](./component-development-guide.md#component-composition--reuse) for implementation patterns
+
+---
+
 ## Open Questions
 
 1. Should we create a VSCode snippet for the standard component structure?

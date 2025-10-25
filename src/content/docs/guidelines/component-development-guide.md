@@ -748,6 +748,362 @@ const processedData = computed(() => {
 
 ---
 
+## Component Composition & Reuse
+
+### Philosophy: Build With, Not From Scratch
+
+**Core Principle:** Before creating a new component, explore composing existing components with strategic customization.
+
+The design system's CSS variable architecture enables a powerful composition strategy: you can fine-tune child components by manipulating their internal variables (`--_ccm-*`) from parent components without creating wrapper components for every use case.
+
+### When to Compose vs Create
+
+**✅ Compose existing components when:**
+- The desired functionality is 80%+ achievable with existing components
+- Only visual/spacing tweaks are needed
+- The composition creates a meaningful higher-level pattern
+- The customizations are context-specific (not reusable)
+
+**🔨 Create new component when:**
+- No existing component provides the base functionality
+- The pattern will be reused across multiple contexts
+- Business logic or complex state management is required
+- The composition would be overly complex or fragile
+
+### Composition Pattern: CSS Variable Manipulation
+
+**Pattern:**
+```vue
+<template>
+  <section class="feature-callout">
+    <ccmCard :style="cardStyles">
+      <template #top>
+        <ccmIcon :style="iconStyles" name="star" />
+      </template>
+
+      <h3>{{ title }}</h3>
+      <p>{{ description }}</p>
+
+      <template #bottom>
+        <ccmButton :style="buttonStyles" variant="primary">
+          {{ ctaText }}
+        </ccmButton>
+      </template>
+    </ccmCard>
+  </section>
+</template>
+
+<script setup>
+const props = defineProps({
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  ctaText: { type: String, default: 'Learn More' }
+})
+
+// Customize child components via internal CSS variables
+const cardStyles = {
+  '--_ccm-card-padding': 'var(--space-2xl)',
+  '--_ccm-card-border-radius': 'var(--border-radius-xl)',
+  '--_ccm-card-background-color': 'var(--surface-emphasis)'
+}
+
+const iconStyles = {
+  '--_ccm-icon-size': 'var(--space-2xl)',
+  '--_ccm-icon-color': 'var(--color-accent)'
+}
+
+const buttonStyles = {
+  '--_ccm-button-padding-inline': 'var(--space-xl)',
+  '--_ccm-button-font-weight': 'var(--font-weight-bold)'
+}
+</script>
+```
+
+**Why this works:**
+- ✅ No wrapper components needed for one-off compositions
+- ✅ Leverages existing, tested components
+- ✅ Maintains consistency with design system
+- ✅ Easy to adjust and iterate
+- ✅ Clear and explicit customization
+
+### Guidelines for Variable Manipulation
+
+**✅ DO:**
+- Use internal variables for fine-tuning visual presentation
+- Keep customizations relevant to the specific context
+- Document why customizations are needed (comment in code)
+- Prefer existing component props when available
+- Test across different viewports/themes
+
+**❌ DON'T:**
+- Override every single CSS variable (defeats encapsulation)
+- Use when a prop exists for the same purpose (e.g., don't override `--_ccm-button-padding-block` when `size` prop exists)
+- Create brittle dependencies on internal variable names
+- Use as a hack to work around missing features (create a proper component instead)
+
+### Examples
+
+#### Example 1: Composing a Hero Section
+
+**Context:** Landing page hero with custom spacing and emphasis
+
+```vue
+<template>
+  <section class="landing-hero">
+    <ccmSection :style="sectionStyles">
+      <ccmHero :style="heroStyles" size="2xl">
+        <template #top>
+          <ccmTopbar :style="topbarStyles" />
+        </template>
+
+        <hgroup>
+          <h1>{{ title }}</h1>
+          <p>{{ tagline }}</p>
+        </hgroup>
+
+        <template #bottom>
+          <div class="cluster">
+            <ccmButton
+              :style="primaryButtonStyles"
+              variant="primary"
+              size="xl"
+            >
+              {{ primaryCta }}
+            </ccmButton>
+            <ccmButton
+              :style="secondaryButtonStyles"
+              variant="secondary"
+              size="xl"
+            >
+              {{ secondaryCta }}
+            </ccmButton>
+          </div>
+        </template>
+      </ccmHero>
+    </ccmSection>
+  </section>
+</template>
+
+<script setup>
+// Landing page needs extra vertical spacing
+const sectionStyles = {
+  '--_ccm-section-padding-block': 'var(--space-4xl)'
+}
+
+// Hero needs custom background treatment
+const heroStyles = {
+  '--_ccm-hero-background-color': 'var(--surface-brand)',
+  '--_ccm-hero-color': 'var(--color-on-brand)'
+}
+
+// Topbar should blend into hero
+const topbarStyles = {
+  '--_ccm-topbar-background-color': 'transparent',
+  '--_ccm-topbar-border-bottom': 'none'
+}
+
+// Primary CTA gets extra emphasis
+const primaryButtonStyles = {
+  '--_ccm-button-padding-inline': 'var(--space-2xl)',
+  '--_ccm-button-box-shadow': 'var(--shadow-lg)'
+}
+
+// Secondary CTA is more subtle
+const secondaryButtonStyles = {
+  '--_ccm-button-background-color': 'transparent',
+  '--_ccm-button-border': '2px solid currentColor'
+}
+</script>
+```
+
+**Key decisions:**
+- Composes 4 existing DS components (ccmSection, ccmHero, ccmTopbar, ccmButton)
+- Each component is tweaked for landing page context
+- No new components created for one-off usage
+- All customizations are contextual and documented
+
+#### Example 2: Composing a Feature Card Grid
+
+**Context:** Product features section with custom card treatment
+
+```vue
+<template>
+  <section class="features-section">
+    <ccmSection :style="sectionStyles" variant="contained">
+      <div class="stack" style="--stack-gap: var(--space-xl);">
+        <hgroup>
+          <h2>{{ heading }}</h2>
+          <p>{{ subheading }}</p>
+        </hgroup>
+
+        <div class="grid" :style="gridStyles">
+          <ccmCard
+            v-for="feature in features"
+            :key="feature.id"
+            :style="featureCardStyles"
+            :content="feature"
+          >
+            <template #image>
+              <ccmIcon
+                :style="iconStyles(feature.iconColor)"
+                :name="feature.icon"
+              />
+            </template>
+          </ccmCard>
+        </div>
+      </div>
+    </ccmSection>
+  </section>
+</template>
+
+<script setup>
+const props = defineProps({
+  heading: { type: String, required: true },
+  subheading: { type: String, required: true },
+  features: { type: Array, required: true }
+})
+
+// Section needs subtle background
+const sectionStyles = {
+  '--_ccm-section-background-color': 'var(--surface-subtle)'
+}
+
+// Grid should be responsive
+const gridStyles = {
+  '--grid-min': '280px',
+  '--grid-gap': 'var(--space-l)'
+}
+
+// Feature cards get custom styling
+const featureCardStyles = {
+  '--_ccm-card-padding': 'var(--space-xl)',
+  '--_ccm-card-border-radius': 'var(--border-radius-l)',
+  '--_ccm-card-background-color': 'var(--surface-base)',
+  '--_ccm-card-box-shadow': 'var(--shadow-md)'
+}
+
+// Icons are color-coded per feature
+const iconStyles = (color) => ({
+  '--_ccm-icon-size': 'var(--space-2xl)',
+  '--_ccm-icon-color': `var(--${color})`
+})
+</script>
+```
+
+**Key decisions:**
+- Uses layout utilities (stack, grid) + DS components
+- Dynamic icon styling based on feature data
+- Cards are customized but still leverage ccmCard's features
+- Clean separation of concerns: data vs presentation
+
+#### Example 3: When NOT to Compose
+
+**Context:** Complex form with validation, state management, and custom interactions
+
+```vue
+<!-- ❌ DON'T: Over-compose for complex requirements -->
+<template>
+  <ccmCard :style="cardStyles">
+    <!-- Trying to force ccmCard to be a form container -->
+    <form @submit.prevent="handleSubmit">
+      <!-- 20+ customization styles -->
+      <!-- Complex validation logic -->
+      <!-- State management -->
+      <!-- Custom error displays -->
+    </form>
+  </ccmCard>
+</template>
+
+<!-- ✅ DO: Create a dedicated component -->
+<template>
+  <form class="complex-form" @submit.prevent="handleSubmit">
+    <!-- Form-specific structure -->
+    <!-- Can still compose ccmButton, ccmInput, etc. inside -->
+  </form>
+</template>
+```
+
+**When composition breaks down:**
+- More than 5-6 CSS variable overrides needed
+- Complex conditional logic based on component internals
+- Fighting against the component's natural structure
+- Would need to duplicate significant component logic
+
+### Composition Checklist
+
+Before composing with CSS variable manipulation:
+
+- [ ] Have I checked if existing component props solve my need?
+- [ ] Are the customizations contextually relevant (not universal)?
+- [ ] Am I overriding fewer than 5-6 internal variables per component?
+- [ ] Does the composition create a clear, understandable pattern?
+- [ ] Have I documented why customizations are needed?
+- [ ] Would this pattern be reused? (If yes, consider wrapper component)
+- [ ] Am I respecting the component's intended structure?
+
+### Discovering Internal Variables
+
+**How to find available internal CSS variables:**
+
+1. **Read the component source:**
+   ```bash
+   # Find all internal variables in a component
+   grep -r "--_ccm-button" src/components/ds/ccmButton.vue
+   ```
+
+2. **Check component documentation:**
+   - Each DS component doc should list available internal variables
+   - See [Component Documentation Blueprint](./component-documentation-blueprint.md)
+
+3. **Inspect in DevTools:**
+   - Use browser DevTools to inspect computed CSS variables
+   - Look for `--_ccm-*` variables in the Styles panel
+
+4. **Common patterns across components:**
+   - `--_ccm-{component}-padding[-block|-inline]`
+   - `--_ccm-{component}-background-color`
+   - `--_ccm-{component}-color`
+   - `--_ccm-{component}-border-radius`
+   - `--_ccm-{component}-border[-width|-color|-style]`
+   - `--_ccm-{component}-gap`
+   - `--_ccm-{component}-font-size`
+
+### Progressive Enhancement Pattern
+
+**Start simple, enhance as needed:**
+
+```vue
+<!-- Phase 1: Use DS components directly -->
+<template>
+  <ccmCard :content="content" />
+</template>
+
+<!-- Phase 2: Add minimal customization -->
+<template>
+  <ccmCard
+    :content="content"
+    :style="{ '--_ccm-card-padding': 'var(--space-xl)' }"
+  />
+</template>
+
+<!-- Phase 3: Extract computed styles as pattern emerges -->
+<script setup>
+const cardStyles = computed(() => ({
+  '--_ccm-card-padding': isLargeViewport.value ? 'var(--space-2xl)' : 'var(--space-xl)',
+  '--_ccm-card-border-radius': props.variant === 'minimal' ? '0' : 'var(--border-radius-l)'
+}))
+</script>
+
+<template>
+  <ccmCard :content="content" :style="cardStyles" />
+</template>
+
+<!-- Phase 4: Extract to wrapper when pattern stabilizes -->
+<!-- (See Project Components - Tier 2) -->
+```
+
+---
+
 ## Design System Components (Tier 1)
 
 ### Purpose

@@ -34,6 +34,49 @@ Canonical standards for all components in `src/components/ds/`. These rules MUST
 </style>
 ```
 
+### Composition Strategy: Variable Manipulation
+
+**Key Principle:** The `_` prefix indicates "private" but **not sealed**. Internal CSS variables are designed to be manipulable by parent components for composition.
+
+**Pattern for Component Composition:**
+```vue
+<template>
+  <ccmCard :style="cardCustomization">
+    <ccmButton :style="buttonCustomization">
+      Submit
+    </ccmButton>
+  </ccmCard>
+</template>
+
+<script setup>
+// Customize internal variables of child components
+const cardCustomization = {
+  '--_ccm-card-padding': 'var(--space-xl)',
+  '--_ccm-card-border-radius': '0'
+}
+
+const buttonCustomization = {
+  '--_ccm-button-padding-inline': 'var(--space-2xl)',
+  '--_ccm-button-font-weight': 'var(--font-weight-bold)'
+}
+</script>
+```
+
+**When to Use:**
+- ✅ Creating composite components that need fine-tuned child styling
+- ✅ Building wrapper components with opinionated defaults
+- ✅ Adjusting child component appearance within specific contexts
+- ⚠️ Use with common sense - don't override every variable
+- ❌ Avoid when the child component provides a prop for the same purpose
+
+**Benefits:**
+- Enables powerful composition without creating wrapper components
+- Maintains encapsulation while allowing controlled customization
+- Leverages CSS cascade naturally
+- No need to expose every styling concern as props
+
+**See Also:** [Component Development Guide - Component Composition & Reuse](#) for detailed patterns
+
 ---
 
 ## Standard 2: Style Binding Strategy
