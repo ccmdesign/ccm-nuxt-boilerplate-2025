@@ -29,15 +29,19 @@
     */
 
     /* Uncomment to customize primary color (default: blue) */
+
     /* --hsl-primary: 214, 84%, 56%; */
 
     /* Uncomment to customize secondary color (default: yellow/orange) */
+
     /* --hsl-secondary: 45, 100%, 51%; */
 
     /* Uncomment to customize tertiary color (default: pink/magenta) */
+
     /* --hsl-tertiary: 342, 75%, 51%; */
 
     /* Uncomment to customize accent color (default: teal) */
+
     /* --hsl-accent: 159, 64%, 52%; */
 
     /*
@@ -46,15 +50,19 @@
     */
 
     /* Primary color solid (computed from --hsl-primary) */
+
     /* --color-primary: hsl(var(--hsl-primary)); */
 
     /* Secondary color solid (computed from --hsl-secondary) */
+
     /* --color-secondary: hsl(var(--hsl-secondary)); */
 
     /* Tertiary color solid (computed from --hsl-tertiary) */
+
     /* --color-tertiary: hsl(var(--hsl-tertiary)); */
 
     /* Accent color solid (computed from --hsl-accent) */
+
     /* --color-accent: hsl(var(--hsl-accent)); */
 
     /*
@@ -62,18 +70,25 @@
     */
 
     /* Max content width for centered layouts (default: 1100px) */
+
     /* --theme-center-measure: 1100px; */
 
     /* Default spacing between vertical stack items (default: var(--space-s)) */
+
     /* --theme-stack-space: var(--space-s); */
 
     /* Border radius for cards and panels (default: var(--border-radius-l)) */
+
     /* --theme-card-border-radius: var(--border-radius-l); */
 
     /* Border width options (defaults: none=0, thin=1px, medium=2px, thick=4px) */
+
     /* --border-width-none: 0; */
+
     /* --border-width-thin: 1px; */
+
     /* --border-width-medium: 2px; */
+
     /* --border-width-thick: 4px; */
   }
 
@@ -84,6 +99,7 @@
   */
 
   /* Customize body text appearance */
+
   /* body {
     font-family: var(--font-family-body);
     font-weight: var(--font-weight-normal);
@@ -92,6 +108,7 @@
   } */
 
   /* Customize heading appearance */
+
   /* h1,
   h2,
   h3,
@@ -105,6 +122,7 @@
   } */
 
   /* Customize small text and captions */
+
   /* small,
   .caption {
     font-size: clamp(0.75rem, 0.68rem + 0.3vw, 0.875rem);

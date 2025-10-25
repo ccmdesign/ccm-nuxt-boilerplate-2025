@@ -46,7 +46,6 @@ defineProps({
   padding: var(--_prose-section-padding);
   background-color: var(--_prose-section-background-color);
   color: var(--_prose-section-foreground-color);
-
   box-sizing: content-box;
   margin-inline: calc(var(--_prose-section-padding) * -1);
 }
