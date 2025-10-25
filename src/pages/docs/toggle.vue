@@ -145,7 +145,7 @@
 
         <div class="demo-group">
           <h3>Switch Sizes</h3>
-          <div style="display: flex; gap: 1rem; align-items: center; flex-direction: column; align-items: flex-start;">
+          <div style="display: flex; gap: 1rem; flex-direction: column; align-items: flex-start;">
             <ccmToggleButton
               mode="switch"
               label="Small"

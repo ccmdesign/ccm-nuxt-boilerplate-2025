@@ -839,7 +839,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
+// No Vue imports needed for this demo
 
 definePageMeta({
   hero: {
@@ -991,7 +991,7 @@ function handleFileChange(event) {
   min-width: 3ch;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .form-actions {
     flex-direction: column;
   }

@@ -233,7 +233,7 @@ const removeTag = (id) => {
   tags.value = tags.value.filter(t => t.id !== id)
 }
 
-const resetTags = () => {
+const _resetTags = () => {
   tags.value = [...initialTags]
 }
 
