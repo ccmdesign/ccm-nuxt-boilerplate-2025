@@ -163,7 +163,7 @@ const handleDismiss = (event) => {
   --_ccm-chip-padding-inline: var(--space-s);
   --_ccm-chip-gap: var(--space-2xs);
   --_ccm-chip-border-radius: 999px;
-  --_ccm-chip-font-family: var(--font-family-base);
+  --_ccm-chip-font-family: var(--font-family-body);
   --_ccm-chip-font-size: var(--size-0);
   --_ccm-chip-font-weight: var(--font-weight-medium);
   --_ccm-chip-line-height: 1.2;
@@ -263,7 +263,7 @@ const handleDismiss = (event) => {
   cursor: pointer;
   border-radius: 999px;
   transition: background-color 0.2s ease;
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-body);
   font-size: calc(var(--_ccm-chip-icon-size) * 0.9);
   font-weight: var(--font-weight-normal);
   line-height: 1;

@@ -162,7 +162,7 @@ const computedAriaExpanded = computed(() => {
   --_ccm-button-border-style: solid;
   --_ccm-button-border-color: transparent;
   --_ccm-button-border-radius: 8px;
-  --_ccm-button-font-family: var(--font-family-base);
+  --_ccm-button-font-family: var(--font-family-body);
   --_ccm-button-font-weight: var(--font-weight-bold);
   --_ccm-button-font-size: 100%;
   --_ccm-button-color: var(--_ccm-button-color);

@@ -190,7 +190,7 @@ const cssVars = computed(() => {
   --_ccm-form-field-gap: var(--space-2xs);
 
   /* Typography */
-  --_ccm-form-field-font-family: var(--font-family-base);
+  --_ccm-form-field-font-family: var(--font-family-body);
   --_ccm-form-field-font-size: var(--size-0);
   --_ccm-form-field-font-weight: var(--font-weight-normal);
   --_ccm-form-field-line-height: 1.5;
