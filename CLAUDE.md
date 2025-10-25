@@ -72,6 +72,28 @@ npx eslint src --ext .ts,.vue    # lint application code
 - Run tests with `npx vitest run` (no npm script shortcut)
 - Add specs when updating composables or runtime logic
 
+## Implementation Guidelines
+
+**CRITICAL: Read this before implementing ANY feature or UI.**
+
+When implementing features, follow the **composition-first** approach:
+
+1. **ALWAYS review** [General Implementation Guidelines](src/content/docs/guidelines/general-implementation-guidelines.md) first
+2. **Follow the decision tree**: DS Components → Utility Classes → Design Tokens → Custom CSS
+3. **Never write custom CSS** when existing components, utilities, or tokens can be used
+4. **Never hardcode** colors, spacing, or typography values
+
+**Quick Reference:**
+- **13 DS components available**: ccmButton, ccmCard, ccmChip, ccmFormField, ccmToggleButton, ccmMenu, ccmMenuItem, ccmMenuButton, ccmSection, ccmHero, ccmTopbar, ccmFooter, ccmByLine
+- **Utility classes**: Spacing (`.padding-block\:m`), colors (`.color\:primary`), typography (`.font-size\:1`)
+- **Design tokens**: 800+ tokens for colors, spacing, typography (use semantic tokens first: `--color-primary`, `--space-m`)
+- **Composables**: `useContentStream()`, `useContentItem()`, `useSlugify()`
+
+**Required reading:**
+- [General Implementation Guidelines](src/content/docs/guidelines/general-implementation-guidelines.md) - How to build features
+- [Component Standards](src/content/docs/guidelines/component-standards.md) - If creating DS components
+- [Component Design Decisions](src/content/docs/guidelines/component-design-decisions.md) - Design rationale
+
 ## Component Development Standards
 
 When creating or updating components in `src/components/ds/`:
@@ -97,6 +119,41 @@ When creating or updating components in `src/components/ds/`:
 - Archived documentation: `_process/_archives/`
 - Spec templates: `_process/_templates/`
 - When expanding scope, document in relevant spec files under `_process/spec-drafts/`
+
+## Claude Skills
+
+This project includes specialized Claude skills for component development:
+
+### Component Builder (`component-builder`)
+Complete workflow for creating new components:
+- Runs decision trees to determine component type (DS, wrapper, content)
+- Guides through all 10 Component Standards
+- Provides tier-appropriate templates
+- Creates demo pages
+- Ensures documentation
+
+**Use when:** Creating any new component or deciding between compose vs create
+
+### Component Validator (`component-validator`)
+Audit existing components against all standards:
+- Validates all 10 Component Standards
+- Generates detailed compliance report with score
+- Provides specific code fixes with before/after examples
+- Checks best practices and anti-patterns
+
+**Use when:** Validating components, code review, or migrating to new standards
+
+### Demo Page Builder (`demo-page-builder`)
+Generate comprehensive demo pages:
+- Analyzes component features (props, slots, events)
+- Determines appropriate sections
+- Creates complete demo page with interactive examples
+- Uses CUBE CSS layout utilities
+- Includes realistic use cases
+
+**Use when:** Creating or updating demo pages for components
+
+**See:** [`.claude/skills/README.md`](.claude/skills/README.md) for detailed documentation
 
 ## Checklist for Changes
 1. Update or create relevant specs in `src/tests/` before implementing significant logic
