@@ -85,6 +85,7 @@ const componentTag = computed(() => {
 
 // Size mapping with proper token references
 const sizeMap = {
+  xs: { paddingBlock: '3xs', paddingInline: 'xs', fontSize: '--size--2', icon: '10' },
   s: { paddingBlock: '3xs', paddingInline: 'xs', fontSize: '--size--1', icon: '12' },
   m: { paddingBlock: '2xs', paddingInline: 's', fontSize: '--size-0', icon: '16' }
 }
@@ -231,7 +232,7 @@ const handleDismiss = (event) => {
   width: var(--_ccm-chip-icon-size);
   height: var(--_ccm-chip-icon-size);
   font-size: var(--_ccm-chip-icon-size);
-  color: currentColor;
+  color: currentcolor;
 }
 
 /* Label */
@@ -259,7 +260,7 @@ const handleDismiss = (event) => {
   margin-inline-start: calc(var(--_ccm-chip-gap) * -0.5);
   background: transparent;
   border: none;
-  color: currentColor;
+  color: currentcolor;
   cursor: pointer;
   border-radius: 999px;
   transition: background-color 0.2s ease;
@@ -270,11 +271,11 @@ const handleDismiss = (event) => {
 }
 
 .ccm-chip__dismiss:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgb(0 0 0 / 10%);
 }
 
 .ccm-chip__dismiss:active {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgb(0 0 0 / 20%);
 }
 
 /* Variant: outlined */
