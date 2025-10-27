@@ -10,9 +10,6 @@ export default defineNuxtConfig({
   rootDir: projectRoot,
   srcDir: currentDir,
   compatibilityDate: '2024-11-01',
-  future: {
-    compatibilityVersion: 4
-  },
   devtools: { enabled: true },
   modules: [
     '@nuxt/content',
