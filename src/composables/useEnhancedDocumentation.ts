@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
  * Composable for enhanced documentation pages
  * Provides content fetching and state management for hybrid documentation
  */
-export const useEnhancedDocumentation = (options: {
+export const useEnhancedDocumentation = async (options: {
   contentSlug?: string
   contentType?: string
   autoFetch?: boolean
