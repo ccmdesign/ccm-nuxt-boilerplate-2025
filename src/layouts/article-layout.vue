@@ -31,12 +31,7 @@ const hero = computed(() => route.meta.hero || heroState.value || {})
 .layout {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "hero"
-    "main"
-    "footer";
+  grid-template: "hero" auto "main" 1fr "footer" auto / 1fr;
 }
 
 .layout-hero {

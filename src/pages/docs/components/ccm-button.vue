@@ -1,11 +1,5 @@
 <template>
-  <NuxtLayout
-    name="demo"
-    component-name="ccmButton"
-    description="Primary button component for user actions and interactions"
-    docs-path="/docs/components/ccm-button"
-  >
-    <!-- Basic Examples -->
+  <!-- Basic Examples -->
     <ccmSection>
       <div class="stack">
         <h2>Basic Examples</h2>
@@ -229,11 +223,12 @@
         </div>
       </div>
     </ccmSection>
-  </NuxtLayout>
 </template>
 
 <script setup>
-// No state needed for static demo
+definePageMeta({
+  layout: 'demo'
+})
 </script>
 
 <style scoped>

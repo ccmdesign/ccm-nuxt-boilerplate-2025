@@ -1,11 +1,6 @@
 <template>
-  <div style="padding: 2rem; max-width: 60rem; margin-inline: auto;">
-    <h1>Menu Button & Menu Components Test</h1>
-    <p>Test keyboard navigation and accessibility features.</p>
-
-    <div style="display: flex; flex-direction: column; gap: 2rem; margin-block-start: 2rem;">
-      <!-- Example 1: Radio Menu (Difficulty Selector) -->
-      <section>
+  <!-- Example 1: Radio Menu (Difficulty Selector) -->
+      <section class="demo-section">
         <h2>Example 1: Radio Menu (Difficulty)</h2>
         <p>Current selection: <strong>{{ difficulty }}</strong></p>
 
@@ -51,7 +46,7 @@
       </section>
 
       <!-- Example 2: Action Menu -->
-      <section>
+      <section class="demo-section">
         <h2>Example 2: Action Menu</h2>
         <p>Last action: <strong>{{ lastAction || 'none' }}</strong></p>
 
@@ -87,7 +82,7 @@
       </section>
 
       <!-- Example 3: Checkbox Menu (View Options) -->
-      <section>
+      <section class="demo-section">
         <h2>Example 3: Checkbox Menu (View Options)</h2>
         <p>
           Grid: {{ showGrid ? '✓' : '✗' }} |
@@ -127,7 +122,7 @@
       </section>
 
       <!-- Example 4: Small Size Menu -->
-      <section>
+      <section class="demo-section">
         <h2>Example 4: Small Size Menu</h2>
 
         <ccmMenuButton label="Small Menu" size="s">
@@ -148,7 +143,7 @@
       </section>
 
       <!-- Example 5: Different Placement -->
-      <section>
+      <section class="demo-section">
         <h2>Example 5: Top Placement</h2>
 
         <ccmMenuButton label="Top Menu" placement="top-start">
@@ -166,7 +161,7 @@
       </section>
 
       <!-- Keyboard Instructions -->
-      <section style="margin-block-start: 3rem; padding: 1rem; background: var(--color-surface); border-radius: var(--radius-s);">
+      <section class="demo-section">
         <h2>Keyboard Navigation Instructions</h2>
         <ul>
           <li><kbd>Enter</kbd> or <kbd>Space</kbd> or <kbd>↓</kbd> - Open menu from button</li>
@@ -179,12 +174,14 @@
           <li><kbd>Enter</kbd> or <kbd>Space</kbd> on item - Select item, close menu</li>
         </ul>
       </section>
-    </div>
-  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+
+definePageMeta({
+  layout: 'demo'
+})
 
 // State for examples
 const difficulty = ref('medium')
@@ -203,38 +200,10 @@ const handleAction = (action) => {
 kbd {
   display: inline-block;
   padding: 0.2em 0.4em;
-  background: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
+  background: var(--surface-subtle);
+  border: 1px solid var(--color-base);
   border-radius: var(--radius-2xs);
   font-family: monospace;
   font-size: 0.9em;
-}
-
-section {
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
-}
-
-h1 {
-  margin-block-end: 0.5rem;
-}
-
-h2 {
-  margin-block-end: 1rem;
-  font-size: var(--size-1);
-}
-
-p {
-  margin-block-end: 1rem;
-}
-
-ul {
-  margin: 0;
-  padding-inline-start: 1.5rem;
-}
-
-li {
-  margin-block-end: 0.5rem;
 }
 </style>

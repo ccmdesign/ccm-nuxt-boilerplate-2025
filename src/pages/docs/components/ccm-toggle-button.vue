@@ -1,9 +1,5 @@
 <template>
-  <div class="demo-page">
-    <ccmSection>
-      <h1>Toggle Button Component Demo</h1>
-
-      <section class="demo-section">
+  <section class="demo-section">
         <h2>Pressed Mode (Default)</h2>
 
         <div class="demo-group">
@@ -256,12 +252,14 @@
           <p>Last event: {{ lastEvent }}</p>
         </div>
       </section>
-    </ccmSection>
-  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+
+definePageMeta({
+  layout: 'demo'
+})
 
 // Pressed mode states
 const emailNotifications = ref(false)

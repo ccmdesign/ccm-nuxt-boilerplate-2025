@@ -44,7 +44,8 @@
         
         <li v-for="doc in notImplementedDocs" :key="doc.path" class="component-card | box | cluster" data-padding="s" data-border="none">
           <div class="doc-info | stack" data-space="3xs">
-            <NuxtLink :to="doc.path" class="doc-title">{{ doc.title || doc.path.split('/').pop() }}</NuxtLink>
+            <NuxtLink v-if="isImplemented(doc.path)" :to="doc.path" class="doc-title">{{ doc.title || doc.path.split('/').pop() }}</NuxtLink>
+            <span v-else class="doc-title not-implemented">{{ doc.title || doc.path.split('/').pop() }}</span>
             <span v-if="doc.description" class="doc-description">{{ doc.description }}</span>
           </div>
 
@@ -190,6 +191,11 @@ li {
 
 .doc-info {
   flex: 1;
+}
+
+.not-implemented {
+  opacity: 0.4;
+  color: gray;
 }
 </style>
 

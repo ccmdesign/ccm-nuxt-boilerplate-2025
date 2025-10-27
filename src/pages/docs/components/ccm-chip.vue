@@ -1,10 +1,4 @@
 <template>
-<NuxtLayout
-  name="demo"
-  component-name="ccmChip"
-  description="Compact, interactive elements for tags, labels, categories, and filters"
-  docs-path="/docs/components/ccmChip"
->
   <ccmSection>
   <div class="stack">
     <h2>Basic Examples</h2>
@@ -212,11 +206,14 @@
     </div>
     </div>
   </ccmSection>
-</NuxtLayout>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
+
+definePageMeta({
+  layout: 'demo'
+})
 
 // Dismissible tags demo
 const initialTags = [

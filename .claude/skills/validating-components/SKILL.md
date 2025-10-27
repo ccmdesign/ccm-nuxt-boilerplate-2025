@@ -1,48 +1,53 @@
 ---
 name: validating-components
-description: Audits components against all 10 Component Standards and design system best practices. Generates detailed compliance report with score and specific code fixes. Use when validating components, during code review, after building, or migrating to new standards.
+description: This skill should be used to audit components against all Component Standards and design system best practices. It generates detailed compliance reports with scores and specific code fixes. Use when validating components during code review, after building, or when migrating to new standards.
 ---
 
 # Validating Components
 
-Comprehensive audit of components against all design system standards.
+Comprehensive audit of components against design system standards.
 
-## When to Use
+## When to Use This Skill
 
-- After building a component with building-components skill
-- During code review of existing components
+Invoke this skill when:
+- Validating a component after building with building-components skill
+- Conducting code review of existing components
 - Migrating components to new standards
 - User requests validation or audit
-- Suspicious behavior or bugs in component
+- Component exhibits suspicious behavior or bugs
 
-## Quick Start
+## Validation Workflow
 
-**Ask:** Which component to validate and what tier (DS, Wrapper, Content)?
+### 1. Identify Component (30 sec)
 
-**Process:**
-1. Read component file
-2. Run applicable checks
-3. Generate detailed report with score
-4. Provide specific fixes with before/after examples
-5. Offer to apply fixes if user approves
+Ask user which component to validate and what tier (DS, Wrapper, or Content).
 
-## Validation Scope by Tier
+If unclear, determine tier from file location:
+- DS: `src/components/ds/ccm*.vue`
+- Wrapper: `src/components/*.vue` (not ds/ or content/)
+- Content: `src/components/content/*.vue`
 
-### DS Components (Tier 1) - All 10 Standards
+### 2. Read Component File (30 sec)
 
-1. **CSS Variable Naming** - `--_ccm-{component}-{property}` pattern
-2. **Style Binding** - `:style` with `cssVars`, attributes for variants
-3. **inheritAttrs** - Environment-based conditional
-4. **Scoped Styles** - `.ccm-{name}` root class
-5. **Accessibility** - ARIA with fallbacks
-6. **Prop Organization** - Categories with comments
-7. **Prop Validation** - All props used
-8. **Default Values** - Production-ready, no placeholders
-9. **Graceful Degradation** - Functional slot fallbacks
-10. **Slot Naming** - Positional (#top, #bottom)
+Read the target component file to analyze implementation.
 
-### Wrappers (Tier 2) - 6 Checks
+### 3. Run Applicable Checks (2-3 min)
 
+Apply checks based on tier.
+
+**DS Components (Tier 1) - All 10 Standards:**
+1. CSS Variable Naming - `--_ccm-{component}-{property}` pattern
+2. Style Binding - `:style` with `cssVars`, attributes for variants
+3. inheritAttrs - Environment-based conditional
+4. Scoped Styles - `.ccm-{name}` root class
+5. Accessibility - ARIA with fallbacks
+6. Prop Organization - Categories with comments
+7. Prop Validation - All props used
+8. Default Values - Production-ready, no placeholders
+9. Graceful Degradation - Functional slot fallbacks
+10. Slot Naming - Positional (#top, #bottom)
+
+**Wrappers (Tier 2) - 6 Checks:**
 1. Location: `src/components/` root
 2. Wraps exactly one DS component
 3. Explicit prop forwarding (no `v-bind="$attrs"`)
@@ -50,14 +55,23 @@ Comprehensive audit of components against all design system standards.
 5. Uses composables for reusable logic
 6. Minimal custom CSS (accents only)
 
-### Content Components (Tier 3) - 4 Checks
-
+**Content Components (Tier 3) - 4 Checks:**
 1. Location: `src/components/content/`
 2. Composes multiple components
 3. Light orchestration logic only
 4. Uses CUBE CSS utilities
 
-## Report Template
+Consult `references/common-issues.md` for frequent issues and fixes.
+
+### 4. Generate Report (2 min)
+
+Create detailed report with:
+- Component name, type, file path, score (X/10, X/6, or X/4)
+- Passed checks (list by name)
+- Failed checks with before/after code examples
+- Prioritized recommendations (High/Medium priority)
+
+**Report Template:**
 
 ```markdown
 # Component Validation: {ComponentName}
@@ -98,20 +112,11 @@ const cssVars = computed(() => ({
 - Fix Standard Y: {description}
 ```
 
-## Common Issues
+### 5. Offer to Apply Fixes (30 sec)
 
-See [common-issues.md](common-issues.md) for detailed issue catalog with fixes.
+Ask user if they want to apply fixes automatically.
 
-## Validation Execution
-
-1. Read component file
-2. Check applicable standards
-3. Generate report with:
-   - Overall score
-   - Passed checks
-   - Failed checks with before/after
-   - Prioritized recommendations
-4. Offer to apply fixes (if user approves)
+If approved, apply fixes one standard at a time using Edit tool.
 
 ## Success Criteria
 
@@ -132,3 +137,16 @@ See [common-issues.md](common-issues.md) for detailed issue catalog with fixes.
 - 4/4 checks met
 - Uses CUBE CSS
 - Light logic only
+
+## Bundled Resources
+
+### References (`references/`)
+- `common-issues.md` - Catalog of frequent issues with before/after fixes
+
+## Notes
+
+- Validation is optional after building-components skill
+- The self-check in building-components is often sufficient
+- Use this skill for complex components, migrations, or when explicitly requested
+- Report should include specific, actionable fixes with code examples
+- Always show actual code from component in "Current" sections

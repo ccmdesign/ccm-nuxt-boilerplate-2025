@@ -16,8 +16,13 @@ definePageMeta({
 })
 
 const route = useRoute()
-const { data: doc } = await useAsyncData(`docs-${route.params.slug}`, () => {
-  return queryCollection('docs').path(`/docs/${route.params.slug}`).first()
+// Join the slug array to form the full path
+const slugPath = Array.isArray(route.params.slug)
+  ? route.params.slug.join('/')
+  : route.params.slug
+
+const { data: doc } = await useAsyncData(`docs-${slugPath}`, () => {
+  return queryCollection('docs').path(`/docs/${slugPath}`).first()
 })
 
 useHead({

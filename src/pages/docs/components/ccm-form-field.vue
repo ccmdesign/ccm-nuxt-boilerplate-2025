@@ -839,15 +839,8 @@
 </template>
 
 <script setup>
-// No Vue imports needed for this demo
-
 definePageMeta({
-  hero: {
-    brow: 'Documentation',
-    title: 'Form Field',
-    tagline: 'Comprehensive examples of ccmFormField component',
-    size: 'l'
-  }
+  layout: 'demo'
 })
 
 // Form data
