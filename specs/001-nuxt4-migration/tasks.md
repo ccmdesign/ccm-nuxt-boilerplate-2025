@@ -24,11 +24,11 @@
 
 **Purpose**: Establish baseline and prepare environment for migration
 
-- [ ] T001 Verify current branch is `001-nuxt4-migration` and working directory is clean
-- [ ] T002 Create backup of `package-lock.json` for reference and documentation purposes
-- [ ] T003 [P] Clean build artifacts (`rm -rf .nuxt .output node_modules`)
-- [ ] T004 [P] Install current dependencies (`npm install`)
-- [ ] T005 [P] Create migration status tracking file at `specs/001-nuxt4-migration/migration-status.json`
+- [X] T001 Verify current branch is `001-nuxt4-migration` and working directory is clean
+- [X] T002 Create backup of `package-lock.json` for reference and documentation purposes
+- [X] T003 [P] Clean build artifacts (`rm -rf .nuxt .output node_modules`)
+- [X] T004 [P] Install current dependencies (`npm install`)
+- [X] T005 [P] Create migration status tracking file at `specs/001-nuxt4-migration/migration-status.json`
 
 ---
 

@@ -28,7 +28,7 @@ function pick<T extends Record<string, unknown>>(obj: T, keys: string[]): Partia
 }
 
 function getProp(obj: unknown, path: string) {
-  return path.split('.').reduce<any>((acc, key) => (acc == null ? acc : (acc as any)[key]), obj as any)
+  return path.split('.').reduce<any>((acc, key) => (acc == undefined ? acc : (acc as any)[key]), obj as any)
 }
 
 function matchesWhere(doc: Record<string, unknown>, where: WhereClause): boolean {
@@ -47,9 +47,9 @@ function sortDocs(docs: any[], sort?: ContentStreamOptions['sort']) {
       const direction = (s.order ?? 'asc') === 'asc' ? 1 : -1
       const av = getProp(a, s.by)
       const bv = getProp(b, s.by)
-      if (av == null && bv == null) continue
-      if (av == null) return 1
-      if (bv == null) return -1
+      if (av == undefined && bv == undefined) continue
+      if (av == undefined) return 1
+      if (bv == undefined) return -1
       if (av < bv) return -1 * direction
       if (av > bv) return 1 * direction
     }
