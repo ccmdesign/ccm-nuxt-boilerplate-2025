@@ -5,20 +5,20 @@
 
 ## Baseline Measurements
 
-**Captured**: [TBD - to be measured during implementation]
+**Captured**: 2025-10-27 14:26
 
-### Current State (Nuxt 3.16.2)
+### Current State (Nuxt 4.2.0)
 
 | Metric | Baseline Value | Measurement Command |
 |--------|----------------|---------------------|
-| Nuxt Version | 3.19.3 | `grep '"nuxt"' package.json` |
+| Nuxt Version | 4.2.0 | `grep '"nuxt"' package.json` |
 | Vue Version | 3.5.22 | `grep '"vue"' package.json` |
-| Build Time | 9.298s | `time npm run build` |
+| Build Time | 8.539s | `time npm run build` |
 | Dev Server Start | < 10s | `time npm run dev` (starts successfully) |
 | Test Coverage | 1.23% | `npx vitest run --coverage \| grep "All files"` |
 | Test Count | 2 | `find src/tests -name "*.test.ts" -o -name "*.spec.ts" \| wc -l` |
-| Bundle Size (total) | 10.2 MB (3.03 MB gzip) | Check `.output` after build |
-| Bundle Size (main client) | 198.99 kB (58.82 kB gzip) | CC67-wzr.js |
+| Bundle Size (total) | 9.99 MB (3.02 MB gzip) | Check `.output` after build |
+| Bundle Size (main client) | 199.77 kB (59.04 kB gzip) | CKaMtQm_.js |
 | TTFB (Homepage) | [TBD] | Lighthouse audit |
 | LCP Score | [TBD] | Lighthouse audit |
 | Component Count | 13 | Known (ccmButton, ccmCard, ccmChip, etc.) |
@@ -34,7 +34,7 @@
 | ESLint | ❌ 1 error, 2 warnings | Failed |
 | Data Fetching Usage | 23 instances | useAsyncData/useFetch patterns |
 | Deprecated Unhead Props | 0 instances | No vmid/hid props found |
-| Null Comparisons | 15 instances | === null/== null patterns |
+| Null Comparisons | 7 instances | === null/== null patterns |
 
 ### Target State (Nuxt 4.0.0)
 
