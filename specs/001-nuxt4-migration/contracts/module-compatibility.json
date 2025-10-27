@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Nuxt 4 Migration Module Compatibility Contract",
+  "description": "Defines required, optional, and incompatible module versions for Nuxt 4.0.0 migration",
+  "version": "1.0.0",
+  "migrationDate": "2025-10-27",
+  "targetNuxtVersion": "^4.0.0",
+
+  "requiredModules": [
+    {
+      "name": "nuxt",
+      "currentVersion": "^3.16.2",
+      "targetVersion": "^4.0.0",
+      "category": "core",
+      "critical": true,
+      "breakingChanges": [
+        "Default srcDir changed from root to app/ (custom srcDir still supported)",
+        "useAsyncData/useFetch now share refs for identical keys",
+        "Default values changed from null to undefined",
+        "data object is now shallowRef",
+        "TypeScript config structure changed",
+        "noUncheckedIndexedAccess now true",
+        "Unhead v2 upgrade (removed vmid, hid, children, body props)"
+      ],
+      "migrationNotes": "Major version upgrade. Requires comprehensive testing.",
+      "documentationUrl": "https://nuxt.com/docs/4.x/getting-started/upgrade",
+      "compatibilityMode": true,
+      "compatibilityModeConfig": "future.compatibilityVersion: 4"
+    },
+    {
+      "name": "@nuxt/content",
+      "currentVersion": "^3.5.1",
+      "targetVersion": "^3.7.1",
+      "category": "content",
+      "critical": true,
+      "breakingChanges": [
+        "Zod v4 recommended for native JSON Schema support",
+        "Internal API route moved: /api/content/:collection/query → /__nuxt_content/:collection/query"
+      ],
+      "migrationNotes": "Update to v3.7.1+ for Nuxt 4 support. Install zod@4 or zod-to-json-schema.",
+      "documentationUrl": "https://content.nuxt.com/",
+      "additionalDependencies": [
+        {
+          "name": "zod",
+          "targetVersion": "^4.0.0",
+          "optional": false,
+          "alternative": "zod@3 + zod-to-json-schema"
+        }
+      ]
+    },
+    {
+      "name": "@nuxt/eslint",
+      "currentVersion": "^1.3.0",
+      "targetVersion": "^2.0.0",
+      "category": "build",
+      "critical": false,
+      "breakingChanges": [
+        "ESLint v9 flat config fully supported",
+        "Auto-configures for Nuxt 4 structure"
+      ],
+      "migrationNotes": "Update to v2.0.0+ for Nuxt 4 support.",
+      "documentationUrl": "https://eslint.nuxt.com/"
+    },
+    {
+      "name": "@pinia/nuxt",
+      "currentVersion": "^0.11.0",
+      "targetVersion": "^0.11.2",
+      "category": "core",
+      "critical": false,
+      "breakingChanges": [],
+      "migrationNotes": "Must install both @pinia/nuxt AND pinia explicitly.",
+      "documentationUrl": "https://pinia.vuejs.org/",
+      "additionalDependencies": [
+        {
+          "name": "pinia",
+          "targetVersion": "latest",
+          "optional": false,
+          "notes": "Required peer dependency - must be installed explicitly"
+        }
+      ]
+    },
+    {
+      "name": "@nuxt/test-utils",
+      "currentVersion": "^3.17.2",
+      "targetVersion": "^3.19.2",
+      "category": "testing",
+      "critical": false,
+      "breakingChanges": [
+        "nuxt-vitest merged into @nuxt/test-utils",
+        "Vitest 3+ support coming (deprecation warnings for Vitest < 3)"
+      ],
+      "migrationNotes": "Update to v3.19.2+ for Vitest workspaces support.",
+      "documentationUrl": "https://nuxt.com/docs/getting-started/testing"
+    }
+  ],
+
+  "optionalModules": [
+    {
+      "name": "vue",
+      "currentVersion": "^3.5.13",
+      "targetVersion": "^3.5.13",
+      "category": "core",
+      "critical": true,
+      "breakingChanges": [],
+      "migrationNotes": "Current version (3.5.13) exceeds Nuxt 4 requirement (Vue 3.4+). No update needed.",
+      "documentationUrl": "https://vuejs.org/"
+    }
+  ],
+
+  "thirdPartyModules": [
+    {
+      "name": "vue-carousel",
+      "currentVersion": "^0.18.0",
+      "targetVersion": "^0.18.0",
+      "category": "third-party",
+      "critical": false,
+      "compatibilityStatus": "UNKNOWN",
+      "testingRequired": true,
+      "migrationNotes": "Test after core upgrade. May require alternative if incompatible.",
+      "fallbackOptions": [
+        "swiper/vue",
+        "vue-awesome-swiper",
+        "embla-carousel-vue"
+      ]
+    },
+    {
+      "name": "vue3-youtube",
+      "currentVersion": "^0.1.9",
+      "targetVersion": "^0.1.9",
+      "category": "third-party",
+      "critical": false,
+      "compatibilityStatus": "UNKNOWN",
+      "testingRequired": true,
+      "migrationNotes": "Test after core upgrade. Verify iframe embed still works.",
+      "fallbackOptions": [
+        "Direct iframe implementation",
+        "vue-youtube"
+      ]
+    },
+    {
+      "name": "@vimeo/player",
+      "currentVersion": "^2.27.1",
+      "targetVersion": "^2.27.1",
+      "category": "third-party",
+      "critical": false,
+      "compatibilityStatus": "UNKNOWN",
+      "testingRequired": true,
+      "migrationNotes": "Test after core upgrade. Verify player initialization works.",
+      "fallbackOptions": [
+        "Direct iframe implementation"
+      ]
+    }
+  ],
+
+  "devDependenciesToRemove": [
+    {
+      "name": "@nuxt/vite-builder",
+      "currentVersion": "^3.16.2",
+      "reason": "Bundled with Nuxt 4 - no longer needed as separate dependency",
+      "removeCommand": "npm uninstall @nuxt/vite-builder"
+    }
+  ],
+
+  "devDependenciesToAdd": [
+    {
+      "name": "vue-tsc",
+      "targetVersion": "latest",
+      "reason": "Required for nuxt typecheck command",
+      "installCommand": "npm install -D vue-tsc"
+    },
+    {
+      "name": "typescript",
+      "targetVersion": "latest",
+      "reason": "Required for nuxt typecheck command",
+      "installCommand": "npm install -D typescript"
+    }
+  ],
+
+  "postCSSPlugins": [
+    {
+      "name": "postcss-import",
+      "currentVersion": "^16.0.0",
+      "targetVersion": "^16.0.0",
+      "compatibilityStatus": "COMPATIBLE",
+      "migrationNotes": "No changes required - configuration syntax unchanged"
+    },
+    {
+      "name": "postcss-preset-env",
+      "currentVersion": "^8.0.0",
+      "targetVersion": "^8.0.0",
+      "compatibilityStatus": "COMPATIBLE",
+      "migrationNotes": "No changes required - configuration syntax unchanged"
+    }
+  ],
+
+  "buildTooling": [
+    {
+      "name": "vite",
+      "bundledVersion": "5+",
+      "notes": "Automatically managed by Nuxt 4 - no manual version pinning needed"
+    },
+    {
+      "name": "nitro",
+      "bundledVersion": "2+",
+      "notes": "Bundled with Nuxt 4 - server engine upgraded automatically"
+    }
+  ],
+
+  "configurationChanges": [
+    {
+      "file": "tsconfig.json",
+      "changes": [
+        {
+          "action": "UPDATE",
+          "property": "extends",
+          "oldValue": "./.nuxt/tsconfig.json",
+          "newValue": "./.nuxt/tsconfig.app",
+          "reason": "New TypeScript project references structure"
+        }
+      ]
+    },
+    {
+      "file": "package.json",
+      "changes": [
+        {
+          "action": "ADD",
+          "property": "scripts.typecheck",
+          "newValue": "nuxt typecheck",
+          "reason": "Enable TypeScript validation"
+        }
+      ]
+    },
+    {
+      "file": "nuxt.config.ts",
+      "changes": [
+        {
+          "action": "ADD_TEMPORARY",
+          "property": "future.compatibilityVersion",
+          "newValue": 4,
+          "reason": "Enable Nuxt 4 compatibility mode for incremental testing",
+          "removeAfter": "Full upgrade to nuxt@^4.0.0"
+        }
+      ]
+    }
+  ],
+
+  "incompatibleModuleStrategy": {
+    "resolutionDeadline": "30 days from migration start",
+    "allowedStrategies": [
+      "WAIT_FOR_UPDATE",
+      "FIND_ALTERNATIVE",
+      "CONTRIBUTE_FIX",
+      "FORK_AND_PATCH"
+    ],
+    "prohibitedStrategies": [
+      "REMOVE_FEATURE"
+    ],
+    "trackingDocument": "specs/001-nuxt4-migration/module-tracking.md",
+    "escalationProcess": "Document in migration-status.json, evaluate alternatives, set deadline"
+  },
+
+  "testingRequirements": {
+    "postUpgradeTests": [
+      {
+        "name": "Development Server Start",
+        "command": "npm run dev",
+        "successCriteria": "Server starts without errors, homepage loads"
+      },
+      {
+        "name": "Production Build",
+        "command": "npm run build",
+        "successCriteria": "Build completes without errors"
+      },
+      {
+        "name": "Build Preview",
+        "command": "npm run preview",
+        "successCriteria": "Preview server starts, homepage renders"
+      },
+      {
+        "name": "Test Suite",
+        "command": "npx vitest run --coverage",
+        "successCriteria": "100% tests pass, coverage ≥ baseline"
+      },
+      {
+        "name": "Type Checking",
+        "command": "npm run typecheck",
+        "successCriteria": "Resolve all new errors introduced by stricter types"
+      },
+      {
+        "name": "Token Validation",
+        "command": "npm run validate:tokens",
+        "successCriteria": "Zero errors"
+      },
+      {
+        "name": "CSS Linting",
+        "command": "npm run lint:css",
+        "successCriteria": "Zero new errors"
+      },
+      {
+        "name": "ESLint",
+        "command": "npx eslint src --ext .ts,.vue",
+        "successCriteria": "Zero new errors"
+      }
+    ]
+  },
+
+  "rollbackStrategy": {
+    "allowed": false,
+    "reason": "Per clarification Q3: No rollback - fix all issues incrementally",
+    "alternativeApproach": "Use feature branch, fix issues before merging, maintain Nuxt 3 in main until migration complete"
+  },
+
+  "timeline": {
+    "estimatedDuration": "3-7 days",
+    "hasDeadline": false,
+    "completionCriteria": "All 10 success criteria validated (SC-001 through SC-010)"
+  }
+}
