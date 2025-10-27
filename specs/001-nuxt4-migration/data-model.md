@@ -11,18 +11,30 @@
 
 | Metric | Baseline Value | Measurement Command |
 |--------|----------------|---------------------|
-| Nuxt Version | 3.16.2 | `grep '"nuxt"' package.json` |
-| Vue Version | 3.5.13 | `grep '"vue"' package.json` |
-| Build Time | [TBD] | `time npm run build` |
-| Dev Server Start | [TBD] | `time npm run dev` (until "ready") |
-| Test Coverage | [TBD] | `npx vitest run --coverage \| grep "All files"` |
-| Test Count | [TBD] | `find src/tests -name "*.test.ts" -o -name "*.spec.ts" \| wc -l` |
-| Bundle Size (gzip) | [TBD] | Check `.output` after build |
+| Nuxt Version | 3.19.3 | `grep '"nuxt"' package.json` |
+| Vue Version | 3.5.22 | `grep '"vue"' package.json` |
+| Build Time | 9.298s | `time npm run build` |
+| Dev Server Start | < 10s | `time npm run dev` (starts successfully) |
+| Test Coverage | 1.23% | `npx vitest run --coverage \| grep "All files"` |
+| Test Count | 2 | `find src/tests -name "*.test.ts" -o -name "*.spec.ts" \| wc -l` |
+| Bundle Size (total) | 10.2 MB (3.03 MB gzip) | Check `.output` after build |
+| Bundle Size (main client) | 198.99 kB (58.82 kB gzip) | CC67-wzr.js |
 | TTFB (Homepage) | [TBD] | Lighthouse audit |
 | LCP Score | [TBD] | Lighthouse audit |
 | Component Count | 13 | Known (ccmButton, ccmCard, ccmChip, etc.) |
 | Composable Count | 3 | Known (useContentItem, useContentStream, useSlugify) |
 | Content Collections | 2 active | Known (blog, docs) |
+
+### Additional Baseline Metrics
+
+| Metric | Baseline Value | Status |
+|--------|----------------|--------|
+| Token Validation | ❌ 95 errors, 61 warnings | Failed |
+| CSS Linting | ❌ Configuration error | Failed |
+| ESLint | ❌ 1 error, 2 warnings | Failed |
+| Data Fetching Usage | 23 instances | useAsyncData/useFetch patterns |
+| Deprecated Unhead Props | 0 instances | No vmid/hid props found |
+| Null Comparisons | 15 instances | === null/== null patterns |
 
 ### Target State (Nuxt 4.0.0)
 
