@@ -7,7 +7,7 @@
         size="l"
       >
         <hgroup>
-          <p><ccm-button is="NuxtLink" to="/blog">Back to Blog</ccm-button></p>
+          <p><ccm-button is="NuxtLink" to="/docs">Back to Docs</ccm-button></p>
           <span v-if="hero.brow">{{ hero.brow }}</span>
           <h1>{{ hero.title }}</h1>
           <p v-if="hero.tagline">{{ hero.tagline }}</p>
