@@ -1,164 +1,369 @@
 <template>
-  <div class="ccm-tabs" :style="cssVars" :orientation="orientation">
+  <div class="ccm-tabs" :style="cssVars">
+    <!-- Tab navigation -->
     <div
       ref="tablistRef"
       role="tablist"
       class="ccm-tabs__tablist"
-      :aria-orientation="orientation"
       :aria-label="ariaLabel"
       @keydown="handleKeydown"
     >
-      <slot name="tabs" />
+      <ul class="ccm-tabs__navigation">
+        <!-- Priority 1: JSON tabs prop -->
+        <template v-if="tabs">
+          <li
+              v-for="(tab, index) in tabs"
+              :key="tab.id || index"
+              role="tab"
+              :aria-selected="index === activeIndex"
+              :aria-disabled="tab.disabled"
+              :tabindex="index === activeIndex ? 0 : -1">
+            <ccmButton 
+              variant="link" 
+              :disabled="tab.disabled"
+              @click="selectTab(index)">
+              {{ tab.label }}
+            </ccmButton>
+          </li>
+        </template>
+        
+        <!-- Priority 2: User-provided navigation slot -->
+        <template v-else-if="hasNavigationSlot">
+          <slot name="navigation" />
+        </template>
+        
+        <!-- Priority 3: Auto-generated fallback navigation -->
+        <template v-else>
+          <li
+              v-for="(section, index) in contentSections"
+              :key="getSectionId(section, index)"
+              role="tab"
+              :aria-selected="index === activeIndex"
+              :tabindex="index === activeIndex ? 0 : -1">
+            <ccmButton 
+              variant="link"
+              @click="selectTab(index)">
+              {{ getSectionLabel(section, index) }}
+            </ccmButton>
+          </li>
+        </template>
+      </ul>
     </div>
 
-    <div class="ccm-tabs__panels">
-      <slot name="panels" />
+    <!-- Tab content -->
+    <div class="ccm-tabs__content">
+      <!-- JSON tabs content -->
+      <template v-if="tabs">
+        <section
+                 v-for="(tab, index) in tabs"
+                 :key="tab.id || index"
+                 role="tabpanel"
+                 :hidden="index !== activeIndex"
+                 v-html="/* eslint-disable vue/no-v-html */ tab.content">
+        </section>
+      </template>
+      
+      <!-- Slot content -->
+      <template v-else>
+        <slot name="content" />
+      </template>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, provide, readonly } from 'vue'
+import { ref, computed, onMounted, nextTick, watch, useSlots, type PropType } from 'vue'
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
 
-const props = defineProps({
-  // Content props
-  modelValue: { type: Number, default: 0 },
-  defaultTab: { type: Number, default: 0 },
+// Tab data interface
+interface TabData {
+  id?: string
+  label: string
+  content: string
+  name?: string
+  disabled?: boolean
+}
 
-  // Visual props
-  size: { type: String, default: 'm' },
-  variant: { type: String, default: 'default' },
-  orientation: { type: String, default: 'horizontal' },
+const props = defineProps({
+  // Structural props
+  defaultTab: { type: Number, default: 0 },
 
   // Accessibility props
   ariaLabel: { type: String, default: 'Tabs' },
 
-  // Behavior props
-  manual: { type: Boolean, default: false }
+  // New JSON props support
+  tabs: { type: Array as PropType<TabData[]>, default: null }
 })
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits(['change'])
+
+// Get slots for checking content
+const slots = useSlots()
 
 // State
 const tablistRef = ref(null)
-const activeIndex = ref(props.modelValue ?? props.defaultTab)
-const tabs = ref([])
-const panels = ref([])
+const activeIndex = ref(props.defaultTab)
+const tabItems = ref([])
+const contentPanels = ref([])
+const fallbackSections = ref([])
 
-// Register tabs and panels
-const registerTab = (tab) => {
-  const index = tabs.value.length
-  tabs.value.push(tab)
-  return index
-}
+// CSS variables (minimal for functionality)
+const cssVars = computed(() => ({
+  // No visual styling variables - component is style-agnostic
+}))
 
-const registerPanel = (panel) => {
-  const index = panels.value.length
-  panels.value.push(panel)
-  return index
-}
+// Check if navigation slot has content
+const hasNavigationSlot = computed(() => {
+  return !!(slots.navigation && slots.navigation())
+})
 
-const unregisterTab = (tab) => {
-  const index = tabs.value.indexOf(tab)
-  if (index > -1) {
-    tabs.value.splice(index, 1)
+// Extract content sections for fallback navigation
+const contentSections = computed(() => {
+  if (props.tabs) return []
+  
+  // Return sections collected for fallback navigation
+  return fallbackSections.value
+})
+
+// Helper methods for fallback navigation
+const getSectionLabel = (section, index) => {
+  // Priority 1: data-label attribute
+  if (section.dataset && section.dataset.label) {
+    return section.dataset.label
   }
-}
-
-const unregisterPanel = (panel) => {
-  const index = panels.value.indexOf(panel)
-  if (index > -1) {
-    panels.value.splice(index, 1)
+  
+  // Priority 2: id attribute (humanized)
+  if (section.id) {
+    return humanizeId(section.id)
   }
+  
+  // Priority 3: name attribute
+  if (section.hasAttribute && section.hasAttribute('name')) {
+    return section.getAttribute('name')
+  }
+  
+  // Fallback: Tab {index}
+  return `Tab ${index + 1}`
 }
 
-// Tab selection
+const getSectionId = (section, index) => {
+  // Use existing id or generate one
+  return section.id || `ccm-tabs-panel-${Date.now()}-${index}`
+}
+
+const humanizeId = (id) => {
+  // Convert kebab-case to Title Case
+  return id
+    .replace(/[-_]+/g, ' ')
+    .replace(/(^|\s)\S/g, l => l.toUpperCase())
+    .trim()
+}
+
+// Initialize tab mapping
+const initializeTabs = async () => {
+  await nextTick()
+  
+  if (!tablistRef.value) return
+
+  // If using JSON tabs, no need to map DOM elements
+  if (props.tabs) {
+    // JSON tabs handle their own setup in template
+    return
+  }
+
+  // Get all li elements in navigation
+  const navItems = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li')
+  const contentSections = tablistRef.value.parentElement.querySelectorAll('.ccm-tabs__content section')
+
+  // Check if we need fallback navigation (no navigation slot content)
+  if (!hasNavigationSlot.value && contentSections.length > 0) {
+    // Store sections for fallback navigation
+    fallbackSections.value = Array.from(contentSections)
+    
+    // Set up fallback navigation attributes
+    setupFallbackTabAttributes()
+    return
+  }
+
+  // Filter out external links (li elements that contain anchor tags with href)
+  tabItems.value = Array.from(navItems).filter((li, _index) => {
+    const anchor = li.querySelector('a[href]')
+    if (anchor && anchor.getAttribute('href').startsWith('http')) {
+      // This is an external link, mark it and exclude from tab functionality
+      li.setAttribute('data-external-link', 'true')
+      return false
+    }
+    return true
+  })
+
+  // Map content panels
+  contentPanels.value = Array.from(contentSections)
+
+  // Set up IDs and ARIA attributes
+  setupTabAttributes()
+}
+
+// Setup accessibility attributes
+const setupTabAttributes = () => {
+  tabItems.value.forEach((tab, index) => {
+    const tabId = `ccm-tabs-${Date.now()}-${index}`
+    const panelId = `ccm-tabs-panel-${Date.now()}-${index}`
+
+    // Set tab attributes
+    tab.setAttribute('role', 'tab')
+    tab.setAttribute('id', tabId)
+    tab.setAttribute('aria-controls', panelId)
+    tab.setAttribute('aria-selected', index === activeIndex.value ? 'true' : 'false')
+    tab.setAttribute('tabindex', index === activeIndex.value ? '0' : '-1')
+
+    // Make tab focusable and clickable
+    if (!tab.hasAttribute('data-external-link')) {
+      tab.style.cursor = 'pointer'
+      tab.addEventListener('click', () => selectTab(index))
+    }
+
+    // Set corresponding panel attributes
+    if (contentPanels.value[index]) {
+      const panel = contentPanels.value[index]
+      panel.setAttribute('role', 'tabpanel')
+      panel.setAttribute('id', panelId)
+      panel.setAttribute('aria-labelledby', tabId)
+      panel.setAttribute('tabindex', index === activeIndex.value ? '0' : '-1')
+      panel.hidden = index !== activeIndex.value
+    }
+  })
+}
+
+// Setup accessibility attributes for fallback navigation
+const setupFallbackTabAttributes = () => {
+  // Set up section attributes for fallback navigation
+  fallbackSections.value.forEach((section, index) => {
+    const panelId = getSectionId(section, index)
+
+    // Set section (panel) attributes
+    section.setAttribute('role', 'tabpanel')
+    section.setAttribute('id', panelId)
+    section.setAttribute('tabindex', index === activeIndex.value ? '0' : '-1')
+    section.hidden = index !== activeIndex.value
+  })
+}
+
+// Select a tab
 const selectTab = (index) => {
-  if (index >= 0 && index < tabs.value.length && !tabs.value[index].disabled) {
-    activeIndex.value = index
-    emit('update:modelValue', index)
-    emit('change', index)
-  }
-}
+  // Check bounds based on current mode
+  const maxTabs = props.tabs ? props.tabs.length : 
+                 (fallbackSections.value.length > 0 ? fallbackSections.value.length : tabItems.value.length)
+  
+  if (index < 0 || index >= maxTabs) return
 
-// Focus management
-const focusTab = (index) => {
-  if (tabs.value[index] && !tabs.value[index].disabled) {
-    tabs.value[index].focus()
-
-    // In automatic mode, also select the tab
-    if (!props.manual) {
-      selectTab(index)
+  // Update previous state
+  if (props.tabs) {
+    // JSON tabs - update DOM directly
+    const prevPanels = tablistRef.value.parentElement.querySelectorAll('.ccm-tabs__content section[role="tabpanel"]')
+    const newPanels = tablistRef.value.parentElement.querySelectorAll('.ccm-tabs__content section[role="tabpanel"]')
+    
+    if (prevPanels[activeIndex.value]) {
+      prevPanels[activeIndex.value].hidden = true
+      prevPanels[activeIndex.value].setAttribute('tabindex', '-1')
+    }
+    
+    if (newPanels[index]) {
+      newPanels[index].hidden = false
+      newPanels[index].setAttribute('tabindex', '0')
+    }
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation
+    const prevSection = fallbackSections.value[activeIndex.value]
+    const newSection = fallbackSections.value[index]
+    
+    if (prevSection) {
+      prevSection.hidden = true
+      prevSection.setAttribute('tabindex', '-1')
+    }
+    
+    if (newSection) {
+      newSection.hidden = false
+      newSection.setAttribute('tabindex', '0')
+    }
+  } else {
+    // Traditional slot-based navigation
+    const prevTab = tabItems.value[activeIndex.value]
+    const prevPanel = contentPanels.value[activeIndex.value]
+    
+    if (prevTab) {
+      prevTab.setAttribute('aria-selected', 'false')
+      prevTab.setAttribute('tabindex', '-1')
+    }
+    
+    if (prevPanel) {
+      prevPanel.hidden = true
+      prevPanel.setAttribute('tabindex', '-1')
     }
   }
-}
 
-const getEnabledTabs = () => {
-  return tabs.value
-    .map((tab, index) => ({ tab, index }))
-    .filter(({ tab }) => !tab.disabled)
-}
+  // Update active index
+  activeIndex.value = index
 
-const focusFirstTab = () => {
-  const enabled = getEnabledTabs()
-  if (enabled.length > 0) {
-    focusTab(enabled[0].index)
-  }
-}
-
-const focusLastTab = () => {
-  const enabled = getEnabledTabs()
-  if (enabled.length > 0) {
-    focusTab(enabled[enabled.length - 1].index)
-  }
-}
-
-const focusNextTab = (currentIndex) => {
-  const enabled = getEnabledTabs()
-  const currentPos = enabled.findIndex(({ index }) => index === currentIndex)
-
-  if (currentPos < enabled.length - 1) {
-    focusTab(enabled[currentPos + 1].index)
+  // Update new state and focus
+  if (props.tabs) {
+    // JSON tabs - focus the button
+    const newTabButton = tablistRef.value.querySelector(`.ccm-tabs__navigation li:nth-child(${index + 1}) ccm-button`)
+    if (newTabButton) {
+      newTabButton.focus()
+    }
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation - focus the button
+    const newTabButton = tablistRef.value.querySelector(`.ccm-tabs__navigation li:nth-child(${index + 1}) ccm-button`)
+    if (newTabButton) {
+      newTabButton.focus()
+    }
   } else {
-    // Wrap to first
-    focusTab(enabled[0].index)
+    // Traditional navigation
+    const newTab = tabItems.value[index]
+    if (newTab) {
+      newTab.setAttribute('aria-selected', 'true')
+      newTab.setAttribute('tabindex', '0')
+      newTab.focus()
+    }
   }
-}
 
-const focusPreviousTab = (currentIndex) => {
-  const enabled = getEnabledTabs()
-  const currentPos = enabled.findIndex(({ index }) => index === currentIndex)
-
-  if (currentPos > 0) {
-    focusTab(enabled[currentPos - 1].index)
-  } else {
-    // Wrap to last
-    focusTab(enabled[enabled.length - 1].index)
-  }
+  emit('change', index)
 }
 
 // Keyboard navigation
 const handleKeydown = (event) => {
   const target = event.target
-  const currentIndex = tabs.value.findIndex(tab => tab.$el === target)
+  
+  // Find current index based on mode
+  let currentIndex = -1
+  
+  if (props.tabs) {
+    // JSON tabs mode
+    const tabButtons = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')
+    currentIndex = Array.from(tabButtons).findIndex(button => button === target)
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation mode
+    const tabButtons = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')
+    currentIndex = Array.from(tabButtons).findIndex(button => button === target)
+  } else {
+    // Traditional slot-based navigation
+    currentIndex = tabItems.value.findIndex(tab => tab === target)
+  }
 
   if (currentIndex === -1) return
 
-  const isHorizontal = props.orientation === 'horizontal'
-  const nextKey = isHorizontal ? 'ArrowRight' : 'ArrowDown'
-  const prevKey = isHorizontal ? 'ArrowLeft' : 'ArrowUp'
-
   switch (event.key) {
-    case nextKey:
+    case 'ArrowRight':
+    case 'ArrowDown':
       event.preventDefault()
       focusNextTab(currentIndex)
       break
 
-    case prevKey:
+    case 'ArrowLeft':
+    case 'ArrowUp':
       event.preventDefault()
       focusPreviousTab(currentIndex)
       break
@@ -175,118 +380,175 @@ const handleKeydown = (event) => {
 
     case 'Enter':
     case ' ':
-      // In manual mode, Enter/Space activates the focused tab
-      if (props.manual) {
-        event.preventDefault()
-        selectTab(currentIndex)
-      }
-      break
-
-    case 'Tab':
-      // Allow default tab behavior to move focus to panel
+      event.preventDefault()
+      selectTab(currentIndex)
       break
   }
 }
 
-// CSS variables
-const cssVars = computed(() => {
-  const sizeMap = {
-    s: {
-      padding: '2xs',
-      gap: '3xs',
-      fontSize: '-1'
-    },
-    m: {
-      padding: 'xs',
-      gap: '2xs',
-      fontSize: '0'
-    },
-    l: {
-      padding: 's',
-      gap: 'xs',
-      fontSize: '1'
-    },
-    xl: {
-      padding: 'm',
-      gap: 's',
-      fontSize: '2'
+// Focus management
+const focusNextTab = (currentIndex) => {
+  let nextIndex, targetElement
+  
+  if (props.tabs) {
+    // JSON tabs mode
+    nextIndex = (currentIndex + 1) % props.tabs.length
+    targetElement = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')[nextIndex]
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation mode
+    nextIndex = (currentIndex + 1) % fallbackSections.value.length
+    targetElement = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')[nextIndex]
+  } else {
+    // Traditional slot-based navigation
+    nextIndex = (currentIndex + 1) % tabItems.value.length
+    targetElement = tabItems.value[nextIndex]
+  }
+  
+  if (targetElement) {
+    targetElement.focus()
+  }
+}
+
+const focusPreviousTab = (currentIndex) => {
+  let prevIndex, targetElement
+  
+  if (props.tabs) {
+    // JSON tabs mode
+    prevIndex = currentIndex === 0 ? props.tabs.length - 1 : currentIndex - 1
+    targetElement = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')[prevIndex]
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation mode
+    prevIndex = currentIndex === 0 ? fallbackSections.value.length - 1 : currentIndex - 1
+    targetElement = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')[prevIndex]
+  } else {
+    // Traditional slot-based navigation
+    prevIndex = currentIndex === 0 ? tabItems.value.length - 1 : currentIndex - 1
+    targetElement = tabItems.value[prevIndex]
+  }
+  
+  if (targetElement) {
+    targetElement.focus()
+  }
+}
+
+const focusFirstTab = () => {
+  let targetElement
+  
+  if (props.tabs) {
+    // JSON tabs mode
+    targetElement = tablistRef.value.querySelector('.ccm-tabs__navigation li ccm-button')
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation mode
+    targetElement = tablistRef.value.querySelector('.ccm-tabs__navigation li ccm-button')
+  } else {
+    // Traditional slot-based navigation
+    if (tabItems.value.length > 0) {
+      targetElement = tabItems.value[0]
     }
   }
+  
+  if (targetElement) {
+    targetElement.focus()
+  }
+}
 
-  const size = sizeMap[props.size] || sizeMap.m
+const focusLastTab = () => {
+  let targetElement
+  
+  if (props.tabs) {
+    // JSON tabs mode
+    const buttons = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')
+    targetElement = buttons[buttons.length - 1]
+  } else if (fallbackSections.value.length > 0) {
+    // Fallback navigation mode
+    const buttons = tablistRef.value.querySelectorAll('.ccm-tabs__navigation li ccm-button')
+    targetElement = buttons[buttons.length - 1]
+  } else {
+    // Traditional slot-based navigation
+    if (tabItems.value.length > 0) {
+      targetElement = tabItems.value[tabItems.value.length - 1]
+    }
+  }
+  
+  if (targetElement) {
+    targetElement.focus()
+  }
+}
 
-  return {
-    '--_ccm-tabs-padding-block': `var(--space-${size.padding})`,
-    '--_ccm-tabs-padding-inline': `var(--space-${size.padding})`,
-    '--_ccm-tabs-gap': `var(--space-${size.gap})`,
-    '--_ccm-tabs-font-size': `var(--size-${size.fontSize})`
+// Watch for defaultTab changes
+watch(() => props.defaultTab, (newValue) => {
+  if (newValue !== activeIndex.value) {
+    selectTab(newValue)
   }
 })
 
-// Provide context to child components
-provide('ccmTabs', readonly({
-  activeIndex,
-  registerTab,
-  registerPanel,
-  unregisterTab,
-  unregisterPanel,
-  selectTab,
-  orientation: computed(() => props.orientation),
-  size: computed(() => props.size),
-  variant: computed(() => props.variant)
-}))
+// Initialize on mount
+onMounted(() => {
+  initializeTabs()
+})
 
 // Expose methods
 defineExpose({
   selectTab,
-  focusTab,
-  activeIndex: readonly(activeIndex)
+  activeIndex: computed(() => activeIndex.value)
 })
 </script>
 
 <style scoped>
+/* Style-agnostic component - only essential styles for functionality */
 .ccm-tabs {
-  /* CSS variables */
-  --_ccm-tabs-padding-block: var(--space-xs);
-  --_ccm-tabs-padding-inline: var(--space-xs);
-  --_ccm-tabs-gap: var(--space-2xs);
-  --_ccm-tabs-font-size: var(--size-0);
-  --_ccm-tabs-border-color: var(--color-base-tint-80);
-  --_ccm-tabs-active-border-color: var(--color-primary);
+  /* No visual styling - component is style-agnostic */
+}
 
-  /* Layout */
+.ccm-tabs__tablist {
+  /* No visual styling - only semantic structure */
+}
+
+.ccm-tabs__navigation {
+  /* Reset list styles for proper tab functionality */
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
 }
 
-/* Horizontal orientation (default) */
-.ccm-tabs[orientation='horizontal'] .ccm-tabs__tablist {
-  display: flex;
-  flex-direction: row;
-  gap: var(--_ccm-tabs-gap);
-  border-bottom: 2px solid var(--_ccm-tabs-border-color);
+.ccm-tabs__navigation li {
+  /* Make tabs focusable and interactive */
+  position: relative;
 }
 
-/* Vertical orientation */
-.ccm-tabs[orientation='vertical'] {
-  flex-direction: row;
+.ccm-tabs__navigation li[role='tab'] {
+  /* Ensure tabs are properly positioned for focus styles */
+  outline: none;
 }
 
-.ccm-tabs[orientation='vertical'] .ccm-tabs__tablist {
-  display: flex;
-  flex-direction: column;
-  gap: var(--_ccm-tabs-gap);
-  border-right: 2px solid var(--_ccm-tabs-border-color);
-  padding-right: var(--space-m);
+.ccm-tabs__navigation li:focus-visible {
+  /* Minimal focus indicator for accessibility */
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
 }
 
-.ccm-tabs[orientation='vertical'] .ccm-tabs__panels {
-  flex: 1;
+.ccm-tabs__navigation li[data-external-link='true'] {
+  /* External links maintain default link behavior */
+  cursor: pointer;
 }
 
-/* Panels container */
-.ccm-tabs__panels {
-  padding-block: var(--space-s);
+.ccm-tabs__navigation li[data-external-link='true'] a {
+  /* Ensure external links are properly styled */
+  text-decoration: underline;
+  color: inherit;
+}
+
+.ccm-tabs__content {
+  /* No visual styling - only semantic structure */
+}
+
+.ccm-tabs__content section[role='tabpanel'] {
+  /* No visual styling - panels are shown/hidden via hidden attribute */
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  /* Remove any potential transitions */
 }
 </style>

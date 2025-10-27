@@ -1,6 +1,6 @@
 ---
 title: ccmTabs
-description: Accessible tabbed interface component with keyboard navigation and ARIA support based on inclusive design principles.
+description: Style-agnostic accessible tabbed interface with automatic mapping and full keyboard navigation.
 published: true
 status: Ready
 priority: High
@@ -9,41 +9,41 @@ hasDocs: true
 hero:
   brow: Components
   title: ccmTabs
-  tagline: Inclusive tabbed interface with full keyboard support
+  tagline: Style-agnostic tabs with automatic mapping and accessibility
 ---
 
 ## ccmTabs.vue
 
-**Files**: `components/ds/ccmTabs.vue`, `components/ds/ccmTab.vue`, `components/ds/ccmTabPanel.vue`
+**File**: `components/ds/ccmTabs.vue`
 
-**Purpose**: A fully accessible tabbed interface component following WCAG guidelines and inclusive design principles. Enables content organization with proper ARIA semantics, keyboard navigation, and screen reader support.
+**Purpose**: A style-agnostic, accessible tabbed interface component that automatically maps navigation items to content sections. Features include automatic tab/panel mapping, external link detection, full keyboard navigation, and comprehensive ARIA support without imposing visual styling.
 
 ---
 
 ## When to Use This Component
 
-### ��� Use ccmTabs for:
+### ✅ Use ccmTabs for:
 
-**1. Content Organization**
+**Content Organization**
 - Product details (Description, Specs, Reviews)
 - User settings and preferences
 - Dashboard sections (Overview, Analytics, Reports)
 - Documentation with multiple sections
 - Multi-step content that doesn't require sequential progression
 
-**2. Feature Comparisons**
+**Feature Comparisons**
 - Pricing tier comparisons
 - Product variant details
 - Service offering breakdowns
 - Plan feature matrices
 
-**3. Data Views**
+**Data Views**
 - Different chart/graph visualizations
 - Table data with multiple views
 - Report sections
 - Analytics breakdowns
 
-**4. Navigation Patterns**
+**Navigation Patterns**
 - Account settings sections
 - Profile management areas
 - Content filters (but consider ccmChip for simple filters)
@@ -82,44 +82,44 @@ hero:
 
 ### Design Benefits
 
-**Inclusive Design Foundation**
-- Based on Heydon Pickering's inclusive components research
-- Follows WAI-ARIA Authoring Practices Guide
-- Keyboard navigation that makes sense ("Tab is not for tabs")
-- Proper focus management without keyboard traps
-
-**Visual Consistency**
-- Follows CUBE CSS methodology
-- Integrates with design token system
-- Maintains consistent spacing, colors, and typography
-- Multiple variants for different contexts
+**Style-Agnostic Architecture**
+- No visual styling imposed - integrates with any design system
+- Automatic tab/panel mapping eliminates manual ID management
+- External link detection handles mixed navigation scenarios
+- Clean separation of structure and presentation
 
 **Accessibility First**
 - Full ARIA support (`tablist`, `tab`, `tabpanel` roles)
 - Proper `aria-selected`, `aria-controls`, `aria-labelledby`
-- Keyboard navigation (Arrow keys, Home, End)
-- Screen reader announcements
-- Focus indicators and management
+- Complete keyboard navigation (Arrow keys, Home, End, Tab)
+- Screen reader announcements and focus management
+- Follows inclusive design principles
+
+**Automatic Mapping**
+- Navigation items automatically mapped to content sections
+- No need to manage IDs or data attributes
+- External links detected and handled appropriately
+- Dynamic content support with reactive updates
 
 ### Developer Experience
 
 **Simple API**
-- Straightforward component composition
-- Slot-based content organization
-- v-model support for controlled state
-- Event-driven interactions
+- Slot-based content organization (`#navigation`, `#content`)
+- Minimal props - most functionality is automatic
+- Event-driven interactions with `@change`
+- Controlled state via `:default-tab` prop
 
-**Flexible Configuration**
-- Horizontal and vertical orientations
-- Multiple visual variants
-- Size options (s, m, l, xl)
-- Manual and automatic activation modes
+**Zero Configuration**
+- Works out of the box with semantic HTML structure
+- Automatic accessibility attribute generation
+- No child components required - uses native HTML elements
+- External links work without special handling
 
 **Framework Integration**
 - Works seamlessly with Nuxt 3 and Vue 3
-- Provide/inject pattern for parent-child communication
 - Reactive state management
-- Type-safe props
+- Type-safe props and events
+- SSR compatible
 
 ---
 
@@ -127,40 +127,72 @@ hero:
 
 ### Basic Usage Pattern
 
-The component uses three parts: `ccmTabs` (parent), `ccmTab` (buttons), and `ccmTabPanel` (content):
+The component uses two slots: `#navigation` for tab items and `#content` for tab panels:
 
 ```vue
 <template>
   <ccmTabs>
-    <template #tabs>
-      <ccmTab>Tab 1</ccmTab>
-      <ccmTab>Tab 2</ccmTab>
-      <ccmTab>Tab 3</ccmTab>
+    <template #navigation>
+      <li>Tab 1</li>
+      <li>Tab 2</li>
+      <li>Tab 3</li>
     </template>
 
-    <template #panels>
-      <ccmTabPanel>
+    <template #content>
+      <section>
         <p>Content for tab 1</p>
-      </ccmTabPanel>
+      </section>
 
-      <ccmTabPanel>
+      <section>
         <p>Content for tab 2</p>
-      </ccmTabPanel>
+      </section>
 
-      <ccmTabPanel>
+      <section>
         <p>Content for tab 3</p>
-      </ccmTabPanel>
+      </section>
     </template>
   </ccmTabs>
 </template>
 ```
 
 **Key Points:**
-- Tabs and panels must match in count and order
+- Navigation uses `<li>` elements, content uses `<section>` elements
+- Items are automatically mapped by position (first li → first section)
 - First tab is active by default
-- Tabs automatically handle IDs and ARIA attributes
+- External links are detected and handled automatically
 
-### Controlled Tabs (v-model)
+### External Links Support
+
+Mix regular tabs with external navigation links:
+
+```vue
+<template>
+  <ccmTabs>
+    <template #navigation>
+      <li>Documentation</li>
+      <li><a href="https://github.com" target="_blank">GitHub</a></li>
+      <li>Support</li>
+    </template>
+
+    <template #content>
+      <section>
+        <p>View the complete documentation.</p>
+      </section>
+
+      <section>
+        <p>Get help and support.</p>
+      </section>
+    </template>
+  </ccmTabs>
+</template>
+```
+
+**How it works:**
+- External links (anchors with href starting with "http") are automatically detected
+- External links maintain default link behavior and are excluded from tab functionality
+- Regular navigation items are mapped to content sections as usual
+
+### Controlled Tabs
 
 Control which tab is active programmatically:
 
@@ -168,28 +200,44 @@ Control which tab is active programmatically:
 <template>
   <div>
     <!-- External controls -->
-    <ccmButton @click="currentTab = 0">Go to Tab 1</ccmButton>
-    <ccmButton @click="currentTab = 2">Go to Tab 3</ccmButton>
+    <ccmButton @click="activeTab = 0">Go to Tab 1</ccmButton>
+    <ccmButton @click="activeTab = 2">Go to Tab 3</ccmButton>
 
-    <!-- Tabs with v-model -->
-    <ccmTabs v-model="currentTab">
-      <template #tabs>
-        <ccmTab>Profile</ccmTab>
-        <ccmTab>Settings</ccmTab>
-        <ccmTab>Billing</ccmTab>
+    <!-- Tabs with controlled state -->
+    <ccmTabs :default-tab="activeTab" @change="handleTabChange">
+      <template #navigation>
+        <li>Profile</li>
+        <li>Settings</li>
+        <li>Billing</li>
       </template>
 
-      <template #panels>
-        <ccmTabPanel>Profile content</ccmTabPanel>
-        <ccmTabPanel>Settings content</ccmTabPanel>
-        <ccmTabPanel>Billing content</ccmTabPanel>
+      <template #content>
+        <section>
+          <p>Profile content</p>
+          <p>Current tab: {{ activeTab }}</p>
+        </section>
+
+        <section>
+          <p>Settings content</p>
+          <p>Current tab: {{ activeTab }}</p>
+        </section>
+
+        <section>
+          <p>Billing content</p>
+          <p>Current tab: {{ activeTab }}</p>
+        </section>
       </template>
     </ccmTabs>
   </div>
 </template>
 
 <script setup>
-const currentTab = ref(0)
+const activeTab = ref(0)
+
+const handleTabChange = (index) => {
+  activeTab.value = index
+  // Track analytics, load data, etc.
+}
 </script>
 ```
 
@@ -198,103 +246,6 @@ const currentTab = ref(0)
 - Deep linking to specific tabs via URL
 - Programmatic navigation based on user actions
 - Analytics tracking of tab interactions
-
-### Vertical Orientation
-
-For sidebars or settings pages:
-
-```vue
-<template>
-  <ccmTabs orientation="vertical">
-    <template #tabs>
-      <ccmTab>General</ccmTab>
-      <ccmTab>Privacy</ccmTab>
-      <ccmTab>Security</ccmTab>
-      <ccmTab>Notifications</ccmTab>
-    </template>
-
-    <template #panels>
-      <ccmTabPanel>General settings</ccmTabPanel>
-      <ccmTabPanel>Privacy settings</ccmTabPanel>
-      <ccmTabPanel>Security settings</ccmTabPanel>
-      <ccmTabPanel>Notification settings</ccmTabPanel>
-    </template>
-  </ccmTabs>
-</template>
-```
-
-**When to use:**
-- Settings pages with many options
-- Side navigation patterns
-- Narrow layouts where horizontal tabs don't fit
-- Designs that need vertical visual rhythm
-
-**Note:** Keyboard navigation automatically adapts (Up/Down instead of Left/Right)
-
-### Disabled Tabs
-
-Prevent access to specific tabs:
-
-```vue
-<template>
-  <ccmTabs>
-    <template #tabs>
-      <ccmTab>Available</ccmTab>
-      <ccmTab :disabled="true">Coming Soon</ccmTab>
-      <ccmTab :disabled="!isPremium">Premium Only</ccmTab>
-    </template>
-
-    <template #panels>
-      <ccmTabPanel>Available content</ccmTabPanel>
-      <ccmTabPanel>This content is locked</ccmTabPanel>
-      <ccmTabPanel>Premium feature</ccmTabPanel>
-    </template>
-  </ccmTabs>
-</template>
-
-<script setup>
-const isPremium = ref(false)
-</script>
-```
-
-**When to use:**
-- Feature gating (premium features)
-- Incomplete sections ("Coming Soon")
-- Conditional access based on user permissions
-- Progressive disclosure patterns
-
-### Manual Activation Mode
-
-Separate focus from activation:
-
-```vue
-<template>
-  <ccmTabs :manual="true">
-    <template #tabs>
-      <ccmTab>Tab 1</ccmTab>
-      <ccmTab>Tab 2</ccmTab>
-      <ccmTab>Tab 3</ccmTab>
-    </template>
-
-    <template #panels>
-      <ccmTabPanel>Content 1</ccmTabPanel>
-      <ccmTabPanel>Content 2</ccmTabPanel>
-      <ccmTabPanel>Content 3</ccmTabPanel>
-    </template>
-  </ccmTabs>
-</template>
-```
-
-**Behavior:**
-- Arrow keys move focus without activating tabs
-- User must press Enter or Space to activate focused tab
-- Useful when panels load expensive content or data
-
-**When to use:**
-- Tabs that trigger network requests
-- Heavy computational operations on panel display
-- Large media or image galleries
-- Compliance with specific WCAG guidelines
 
 ---
 
@@ -415,75 +366,21 @@ const handleTabChange = (index) => {
 ### ccmTabs Props
 
 #### Content Props
-- **`modelValue`**: Number | default `0` — Currently active tab index (for v-model)
-- **`defaultTab`**: Number | default `0` — Initial tab index when not controlled
-
-#### Visual Props
-- **`size`**: String | default `'m'` — Controls padding and font size: `'s'`, `'m'`, `'l'`, `'xl'`
-- **`variant`**: String | default `'default'` — Visual style: `'default'`, `'pills'`, `'minimal'`, `'enclosed'`
-- **`orientation`**: String | default `'horizontal'` — Layout direction: `'horizontal'`, `'vertical'`
+- **`defaultTab`**: Number | default `0` — Initial active tab index
 
 #### Accessibility Props
 - **`ariaLabel`**: String | default `'Tabs'` — Accessible label for the tablist
-
-#### Behavior Props
-- **`manual`**: Boolean | default `false` — Enables manual activation mode (focus ≠ activation)
-
-### ccmTab Props
-
-#### Content Props
-- **`label`**: String | default `''` — Tab button text
-
-#### Visual Props
-- **`size`**: String | default `null` — Overrides parent size (inherits if not provided)
-- **`variant`**: String | default `null` — Overrides parent variant (inherits if not provided)
-
-#### Accessibility Props
-- **`ariaLabel`**: String | default `null` — Custom accessible label (falls back to `label`)
-
-#### Behavior Props
-- **`disabled`**: Boolean | default `false` — Disables the tab
-
-### ccmTabPanel Props
-
-#### Visual Props
-- **`padding`**: String | default `'m'` — Panel padding: `'none'`, `'s'`, `'m'`, `'l'`, `'xl'`
 
 ---
 
 ## CSS Custom Properties
 
-### ccmTabs Variables
+The component is style-agnostic and uses minimal CSS variables for functionality only:
 
-All variables follow the `--_ccm-tabs-*` pattern:
-
-- `--_ccm-tabs-padding-block` — Vertical padding (computed from size)
-- `--_ccm-tabs-padding-inline` — Horizontal padding (computed from size)
-- `--_ccm-tabs-gap` — Space between tabs
-- `--_ccm-tabs-font-size` — Tab text size
-- `--_ccm-tabs-border-color` — Border color for tablist
-- `--_ccm-tabs-active-border-color` — Active tab indicator color
-
-### ccmTab Variables
-
-All variables follow the `--_ccm-tab-*` pattern:
-
-- `--_ccm-tab-padding-block` — Vertical padding
-- `--_ccm-tab-padding-inline` — Horizontal padding
-- `--_ccm-tab-font-size` — Font size
-- `--_ccm-tab-font-weight` — Font weight
-- `--_ccm-tab-color` — Default text color
-- `--_ccm-tab-active-color` — Active tab text color
-- `--_ccm-tab-border-color` — Default border color
-- `--_ccm-tab-active-border-color` — Active border color
-- `--_ccm-tab-background-color` — Default background
-- `--_ccm-tab-active-background-color` — Active background
-
-### ccmTabPanel Variables
-
-All variables follow the `--_ccm-tab-panel-*` pattern:
-
-- `--_ccm-tab-panel-padding` — Panel content padding
+- No visual styling variables are provided
+- Component relies on semantic HTML structure for accessibility
+- Styling should be applied via utility classes or custom CSS
+- Focus indicators are provided for accessibility compliance
 
 ---
 
@@ -491,19 +388,16 @@ All variables follow the `--_ccm-tab-panel-*` pattern:
 
 ### ccmTabs Events
 
-- **`update:modelValue`**: Emitted when active tab changes (for v-model)
-  - **Payload**: `index` (Number) — New active tab index
-
 - **`change`**: Emitted when active tab changes
   - **Payload**: `index` (Number) — New active tab index
 
 **Example:**
 ```vue
 <ccmTabs
-  v-model="activeTab"
+  :default-tab="activeTab"
   @change="(index) => console.log('Tab changed to', index)"
 >
-  <!-- tabs and panels -->
+  <!-- navigation and content -->
 </ccmTabs>
 ```
 
@@ -513,29 +407,23 @@ All variables follow the `--_ccm-tab-panel-*` pattern:
 
 ### ccmTabs Slots
 
-- **`tabs`**: Contains ccmTab components (required)
-- **`panels`**: Contains ccmTabPanel components (required)
+- **`navigation`**: Contains `<li>` elements for tab navigation (required)
+- **`content`**: Contains `<section>` elements for tab panels (required)
 
-### ccmTab Slots
-
-- **Default Slot**: Tab button content (falls back to `label` prop)
-
+**Example:**
 ```vue
-<ccmTab>
-  <span class="icon">📁</span>
-  Custom Content
-</ccmTab>
-```
+<ccmTabs>
+  <template #navigation>
+    <li>Tab 1</li>
+    <li><a href="https://example.com">External Link</a></li>
+    <li>Tab 3</li>
+  </template>
 
-### ccmTabPanel Slots
-
-- **Default Slot**: Panel content
-
-```vue
-<ccmTabPanel>
-  <h3>Panel Heading</h3>
-  <p>Any content here</p>
-</ccmTabPanel>
+  <template #content>
+    <section>Content for tab 1</section>
+    <section>Content for tab 3</section>
+  </template>
+</ccmTabs>
 ```
 
 ---
@@ -547,56 +435,33 @@ All variables follow the `--_ccm-tab-panel-*` pattern:
 **ccmTabs.vue:**
 ```vue
 <template>
-  <div class="ccm-tabs" :style="cssVars" :orientation="orientation">
+  <div class="ccm-tabs" :style="cssVars">
+    <!-- Tab navigation -->
     <div
+      ref="tablistRef"
       role="tablist"
       class="ccm-tabs__tablist"
-      :aria-orientation="orientation"
       :aria-label="ariaLabel"
       @keydown="handleKeydown"
     >
-      <slot name="tabs" />
+      <ul class="ccm-tabs__navigation">
+        <slot name="navigation" />
+      </ul>
     </div>
 
-    <div class="ccm-tabs__panels">
-      <slot name="panels" />
+    <!-- Tab content -->
+    <div class="ccm-tabs__content">
+      <slot name="content" />
     </div>
   </div>
 </template>
 ```
 
-**ccmTab.vue:**
-```vue
-<template>
-  <button
-    type="button"
-    role="tab"
-    class="ccm-tab"
-    :aria-selected="isActive.toString()"
-    :aria-controls="panelId"
-    :tabindex="isActive ? 0 : -1"
-    :disabled="disabled"
-    @click="handleClick"
-  >
-    <slot>{{ label }}</slot>
-  </button>
-</template>
-```
-
-**ccmTabPanel.vue:**
-```vue
-<template>
-  <div
-    role="tabpanel"
-    class="ccm-tab-panel"
-    :aria-labelledby="tabId"
-    :tabindex="isActive ? 0 : -1"
-    :hidden="!isActive"
-  >
-    <slot />
-  </div>
-</template>
-```
+**Key Implementation Details:**
+- Uses `ref="tablistRef"` to access DOM for automatic mapping
+- Navigation items are filtered to exclude external links
+- ARIA attributes are automatically generated and managed
+- Component is style-agnostic with minimal functional CSS
 
 ---
 
@@ -618,62 +483,53 @@ Following inclusive design principles, the Tab key does NOT navigate between tab
 - Prevents keyboard trap scenarios
 - Better screen reader experience
 
-### Provide/Inject Architecture
+### Automatic Mapping Architecture
 
-The component uses Vue 3's provide/inject for parent-child communication:
+The component automatically maps navigation items to content sections by position:
 
-**Benefits:**
-- Automatic tab/panel registration
-- Centralized state management
-- No prop drilling
-- Clean component API
-- Flexible nesting support
-
-**Context Provided:**
-```javascript
-provide('ccmTabs', {
-  activeIndex,
-  registerTab,
-  registerPanel,
-  selectTab,
-  orientation,
-  size,
-  variant
-})
-```
-
-### Automatic ID Generation
-
-Tabs and panels automatically generate and link ARIA IDs:
-
-```html
-<!-- Generated HTML -->
-<button role="tab" id="tab-0" aria-controls="panel-0">Tab 1</button>
-<div role="tabpanel" id="panel-0" aria-labelledby="tab-0">Content</div>
-```
+**How it works:**
+- First `<li>` element maps to first `<section>` element
+- External links are detected and excluded from mapping
+- ARIA attributes are automatically generated
+- No manual ID management required
 
 **Benefits:**
-- No manual ID management
-- Guaranteed unique IDs
-- Proper ARIA relationships
-- Works with dynamic tabs
+- Zero configuration required
+- Works with dynamic content
+- Eliminates mapping errors
+- Clean, semantic HTML structure
 
-### Hidden Attribute for Accessibility
+### External Link Detection
 
-Panels use the `hidden` attribute for better accessibility:
+Navigation items containing external links are automatically detected and handled:
 
-**Why the hidden attribute:**
-- Removes inactive panels from the accessibility tree completely
-- Better screen reader experience (hidden content is truly hidden)
-- Preserves panel state (form inputs, scroll position)
-- Faster switching (no remounting)
-- Follows inclusive design best practices
+**Detection Logic:**
+- Checks for `<a>` elements with `href` attributes
+- Identifies external URLs (starting with "http")
+- Marks external links with `data-external-link="true"`
+- Excludes external links from tab functionality
+
+**Benefits:**
+- Mixed navigation scenarios work out of the box
+- External links maintain native behavior
+- No special handling required
+- Consistent user experience
+
+### Style-Agnostic Design
+
+The component deliberately avoids visual styling:
+
+**Why style-agnostic:**
+- Integrates with any design system
+- No visual assumptions imposed
+- Maximum flexibility for theming
+- Separation of structure and presentation
 
 **Implementation:**
-- Active panel: `hidden` attribute is removed
-- Inactive panels: `hidden` attribute is added
-- CSS ensures `[hidden]` panels have `display: none`
-- All panels remain mounted in DOM
+- Minimal CSS for functionality only
+- Focus indicators for accessibility
+- No colors, spacing, or typography styling
+- Relies on semantic HTML structure
 
 ---
 
@@ -683,40 +539,41 @@ Panels use the `hidden` attribute for better accessibility:
 
 **Tablist Container:**
 - `role="tablist"` — Identifies tab container
-- `aria-orientation` — Indicates horizontal/vertical layout
 - `aria-label` — Provides accessible name
 
-**Tab Buttons:**
-- `role="tab"` — Identifies each tab
+**Tab Navigation Items:**
+- `role="tab"` — Automatically assigned to navigation `<li>` elements
 - `aria-selected` — Indicates active state ("true"/"false")
-- `aria-controls` — Links to panel ID
-- `aria-disabled` — Indicates disabled state
+- `aria-controls` — Links to panel ID (auto-generated)
 - `tabindex` — Manages focus (0 for active, -1 for inactive)
 
-**Panels:**
-- `role="tabpanel"` — Identifies content areas
-- `aria-labelledby` — Links to tab ID
+**Tab Panels:**
+- `role="tabpanel"` — Automatically assigned to content `<section>` elements
+- `aria-labelledby` — Links to tab ID (auto-generated)
 - `tabindex` — 0 for active panel, -1 for inactive
 - `hidden` — Removes inactive panels from accessibility tree
 
-### Keyboard Patterns
+**External Links:**
+- `data-external-link="true"` — Marked on external navigation items
+- Maintain default link behavior and accessibility
 
-**Automatic Mode (Default):**
+### Keyboard Navigation
+
+**Arrow Key Navigation:**
 | Key | Action |
 |-----|--------|
-| **Left/Right Arrow** (horizontal) | Navigate to previous/next tab and activate |
-| **Up/Down Arrow** (vertical) | Navigate to previous/next tab and activate |
+| **Left/Right Arrow** | Navigate to previous/next tab and activate |
+| **Up/Down Arrow** | Alternative navigation (same behavior) |
 | **Home** | Jump to first tab |
 | **End** | Jump to last tab |
 | **Tab** | Move focus from tablist to active panel |
+| **Enter/Space** | Activate focused tab (when focused via keyboard) |
 
-**Manual Mode (`manual` prop):**
-| Key | Action |
-|-----|--------|
-| **Arrow Keys** | Move focus without activation |
-| **Enter/Space** | Activate focused tab |
-| **Home/End** | Jump to first/last tab |
-| **Tab** | Move to active panel |
+**Focus Management:**
+- Only active tab has `tabindex="0"`
+- Inactive tabs have `tabindex="-1"`
+- Focus moves to active panel content when Tab is pressed
+- Proper focus indicators for all interactive states
 
 ### Screen Reader Experience
 
@@ -727,13 +584,19 @@ Panels use the `hidden` attribute for better accessibility:
 
 **Panel Announcement:**
 ```
-"Profile, tab panel"
+"tab panel"
 ```
 
-**Disabled Tab:**
+**External Link:**
 ```
-"Settings, tab, 2 of 3, disabled"
+"GitHub, link"
 ```
+
+**Key Accessibility Features:**
+- Automatic ID generation ensures proper ARIA relationships
+- Hidden attribute completely removes inactive panels from accessibility tree
+- Semantic HTML structure provides clear content hierarchy
+- Focus management prevents keyboard traps
 
 ---
 
@@ -742,56 +605,60 @@ Panels use the `hidden` attribute for better accessibility:
 ### Basic Tabs
 ```vue
 <ccmTabs>
-  <template #tabs>
-    <ccmTab>Tab 1</ccmTab>
-    <ccmTab>Tab 2</ccmTab>
+  <template #navigation>
+    <li>Tab 1</li>
+    <li>Tab 2</li>
   </template>
-  <template #panels>
-    <ccmTabPanel>Content 1</ccmTabPanel>
-    <ccmTabPanel>Content 2</ccmTabPanel>
+  <template #content>
+    <section>Content 1</section>
+    <section>Content 2</section>
   </template>
 </ccmTabs>
 ```
 
 ### Product Details
 ```vue
-<ccmTabs size="l">
-  <template #tabs>
-    <ccmTab>Description</ccmTab>
-    <ccmTab>Specs</ccmTab>
-    <ccmTab>Reviews</ccmTab>
+<ccmTabs>
+  <template #navigation>
+    <li>Description</li>
+    <li>Specs</li>
+    <li>Reviews</li>
   </template>
-  <template #panels>
-    <ccmTabPanel>
+  <template #content>
+    <section>
       <h3>Product Description</h3>
       <p>Detailed description...</p>
-    </ccmTabPanel>
-    <ccmTabPanel>
+    </section>
+    <section>
       <h3>Technical Specifications</h3>
       <ul><li>Spec 1</li></ul>
-    </ccmTabPanel>
-    <ccmTabPanel>
+    </section>
+    <section>
       <h3>Customer Reviews</h3>
       <p>★★★★★ (4.8/5)</p>
-    </ccmTabPanel>
+    </section>
   </template>
 </ccmTabs>
 ```
 
-### Settings Page (Vertical)
+### Mixed Navigation (Tabs + External Links)
 ```vue
-<ccmTabs orientation="vertical" variant="minimal">
-  <template #tabs>
-    <ccmTab>General</ccmTab>
-    <ccmTab>Privacy</ccmTab>
-    <ccmTab>Security</ccmTab>
-    <ccmTab>Notifications</ccmTab>
+<ccmTabs>
+  <template #navigation>
+    <li>Overview</li>
+    <li><a href="https://docs.example.com" target="_blank">Documentation</a></li>
+    <li>Support</li>
+    <li><a href="https://github.com" target="_blank">GitHub</a></li>
   </template>
-  <template #panels>
-    <ccmTabPanel>General settings form</ccmTabPanel>
-    <ccmTabPanel>Privacy settings form</ccmTabPanel>
-    <ccmTabPanel>Security settings form</ccmTabPanel>
-    <ccmTabPanel>Notification preferences</ccmTabPanel>
+  <template #content>
+    <section>
+      <h3>Overview</h3>
+      <p>Product overview and key features.</p>
+    </section>
+    <section>
+      <h3>Support</h3>
+      <p>Get help and contact support.</p>
+    </section>
   </template>
 </ccmTabs>
 ```
@@ -806,24 +673,24 @@ const nextTab = () => {
 </script>
 
 <template>
-  <ccmTabs v-model="activeTab">
-    <template #tabs>
-      <ccmTab>Step 1</ccmTab>
-      <ccmTab>Step 2</ccmTab>
-      <ccmTab>Step 3</ccmTab>
+  <ccmTabs :default-tab="activeTab" @change="index => activeTab = index">
+    <template #navigation>
+      <li>Step 1</li>
+      <li>Step 2</li>
+      <li>Step 3</li>
     </template>
-    <template #panels>
-      <ccmTabPanel>
+    <template #content>
+      <section>
         <p>First step</p>
         <ccmButton @click="nextTab">Next</ccmButton>
-      </ccmTabPanel>
-      <ccmTabPanel>
+      </section>
+      <section>
         <p>Second step</p>
         <ccmButton @click="nextTab">Next</ccmButton>
-      </ccmTabPanel>
-      <ccmTabPanel>
+      </section>
+      <section>
         <p>Final step</p>
-      </ccmTabPanel>
+      </section>
     </template>
   </ccmTabs>
 </template>
@@ -831,47 +698,22 @@ const nextTab = () => {
 
 ---
 
-## Design Tokens Integration
-
-The component references these design tokens:
-
-### Spacing Tokens
-- `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-s`, `--space-m`, `--space-l`
-
-### Color Tokens
-- `--color-base-tint-80` (border)
-- `--color-base-tint-30` (inactive tab text)
-- `--color-primary` (active tab, borders, focus)
-- `--color-white` (backgrounds)
-
-### Typography Tokens
-- `--font-family-body`
-- `--size--1`, `--size-0`, `--size-1`, `--size-2`
-- `--font-weight-medium`, `--font-weight-bold`
-
-### Radius Tokens
-- `--radius-s`, `--radius-m`
-
----
-
 ## Component Checklist
 
 Before considering this component complete, verify:
 
-- [x] All 10 component standards are met
-- [x] CSS variables use `--_ccm-tabs-*` pattern
-- [x] Props map to CSS variables via computed `cssVars`
-- [x] `defineOptions({ inheritAttrs })` is implemented
-- [x] `<style scoped>` with appropriate root classes
-- [x] Proper ARIA attributes with fallbacks
-- [x] Props organized by category with comments
-- [x] All props are used (no dead code)
-- [x] Production-ready defaults (no placeholders)
-- [x] Functional slot fallbacks
-- [x] Demo page created showing all variants, sizes, and orientations
-- [x] Keyboard navigation fully functional
-- [x] Integration with design token system validated
-- [x] Based on inclusive design principles
+- [x] Automatic tab/panel mapping functionality
+- [x] External link detection and handling
+- [x] Full keyboard navigation support
+- [x] Complete ARIA attribute implementation
+- [x] Style-agnostic design with minimal CSS
+- [x] Semantic HTML structure
+- [x] Focus management and indicators
+- [x] Screen reader compatibility
+- [x] `hidden` attribute for panel visibility
+- [x] Event emission for tab changes
+- [x] Demo page created showing all features
+- [x] Documentation updated to reflect actual implementation
 
 ---
 
@@ -884,15 +726,16 @@ Before considering this component complete, verify:
 
 ---
 
-**Document Version**: 1.1
-**Last Updated**: 2025-10-25
-**Status**: Production Ready - Enhanced with inclusive design improvements
-**Demo**: [View Live Examples](/docs/components/ccmTabs-demo)
-**Related**: [Component Standards](../guidelines/component-standards.md), [Inclusive Components: Collapsible Sections](https://inclusive-components.design/collapsible-sections/)
+**Document Version**: 2.0
+**Last Updated**: 2025-10-27
+**Status**: Production Ready - Updated for slot-based architecture
+**Demo**: [View Live Examples](/docs/components/ccm-tabs)
+**Related**: [Component Standards](../guidelines/component-standards.md)
 
 **Recent Updates:**
-- Enhanced accessibility with `hidden` attribute instead of `v-show`
-- Added `prefers-reduced-motion` support for animations
-- Improved high contrast mode support with enhanced focus indicators
-- Fixed prop shadowing issues in computed properties
-- All panels now properly removed from accessibility tree when inactive
+- Complete rewrite for slot-based architecture (navigation/content slots)
+- Removed child component dependencies (ccmTab, ccmTabPanel)
+- Added automatic external link detection
+- Updated to style-agnostic design
+- Enhanced documentation with real implementation details
+- Simplified API with minimal props
