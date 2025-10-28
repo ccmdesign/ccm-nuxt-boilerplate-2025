@@ -108,22 +108,6 @@ This specification addresses the 95 errors and 61 warnings identified in the tok
 --color-{color}-super-dark: var(--color-{color}-shade-70);
 ```
 
-### Phase 3: CSS Layer Order Fix
-
-#### 3.1 Update styles.css
-**File to modify**:
-- `src/public/css/styles.css`
-
-**Current layer order**:
-```css
-@layer reset, defaults, tokens, themes, composition, components, utils, overrides;
-```
-
-**Recommended layer order**:
-```css
-@layer reset, defaults, tokens, themes, components, utils, overrides;
-```
-
 ### Phase 4: Stylelint Configuration
 
 #### 4.1 Create Stylelint Config

@@ -18,7 +18,7 @@
 .background-color\:base-20-tint { background-color: var(--color-base-tint-20) !important; }
 
 .background-color\:base-color-super-light,
-.background-color\:base-11-tint { background-color: var(--color-base-tint-11) !important; }
+.background-color\:base-11-tint { background-color: var(--color-base-super-light) !important; }
 .background-color\:base-10-tint { background-color: var(--color-base-tint-10) !important; }
 .background-color\:base-7-tint { background-color: var(--color-base-tint-07) !important; }
 .background-color\:base-5-tint { background-color: var(--color-base-tint-05) !important; }
@@ -40,7 +40,7 @@
 .background-color\:primary-20-tint { background-color: var(--color-primary-tint-20) !important; }
 
 .background-color\:primary-color-super-light,
-.background-color\:primary-11-tint { background-color: var(--color-primary-tint-11) !important; }
+.background-color\:primary-11-tint { background-color: var(--color-primary-super-light) !important; }
 .background-color\:primary-10-tint { background-color: var(--color-primary-tint-10) !important; }
 .background-color\:primary-5-tint { background-color: var(--color-primary-tint-05) !important; }
 .background-color\:primary-2-tint { background-color: var(--color-primary-tint-02) !important; }
@@ -61,7 +61,7 @@
 .background-color\:secondary-20-tint { background-color: var(--color-secondary-tint-20) !important; }
 
 .background-color\:secondary-color-super-light,
-.background-color\:secondary-11-tint { background-color: var(--color-secondary-tint-11) !important; }
+.background-color\:secondary-11-tint { background-color: var(--color-secondary-super-light) !important; }
 .background-color\:secondary-10-tint { background-color: var(--color-secondary-tint-10) !important; }
 .background-color\:secondary-5-tint { background-color: var(--color-secondary-tint-05) !important; }
 .background-color\:secondary-2-tint { background-color: var(--color-secondary-tint-02) !important; }
@@ -82,7 +82,7 @@
 .background-color\:accent-20-tint { background-color: var(--color-accent-tint-20) !important; }
 
 .background-color\:accent-color-super-light,
-.background-color\:accent-11-tint { background-color: var(--color-accent-tint-11) !important; }
+.background-color\:accent-11-tint { background-color: var(--color-accent-super-light) !important; }
 .background-color\:accent-10-tint { background-color: var(--color-accent-tint-10) !important; }
 .background-color\:accent-5-tint { background-color: var(--color-accent-tint-05) !important; }
 .background-color\:accent-2-tint { background-color: var(--color-accent-tint-02) !important; }
@@ -103,7 +103,7 @@
 .background-color\:black-20-tint { background-color: var(--color-black-tint-20) !important; }
 
 .background-color\:black-color-super-light,
-.background-color\:black-11-tint { background-color: var(--color-black-tint-11) !important; }
+.background-color\:black-11-tint { background-color: var(--color-black-super-light) !important; }
 .background-color\:black-10-tint { background-color: var(--color-black-tint-10) !important; }
 .background-color\:black-5-tint { background-color: var(--color-black-tint-05) !important; }
 .background-color\:black-2-tint { background-color: var(--color-black-tint-02) !important; }
@@ -124,7 +124,7 @@
 .background-color\:success-20-tint { background-color: var(--color-success-tint-20) !important; }
 
 .background-color\:success-color-super-light,
-.background-color\:success-11-tint { background-color: var(--color-success-tint-11) !important; }
+.background-color\:success-11-tint { background-color: var(--color-success-super-light) !important; }
 .background-color\:success-10-tint { background-color: var(--color-success-tint-10) !important; }
 .background-color\:success-5-tint { background-color: var(--color-success-tint-05) !important; }
 .background-color\:success-2-tint { background-color: var(--color-success-tint-02) !important; }
@@ -145,7 +145,7 @@
 .background-color\:fail-20-tint { background-color: var(--color-fail-tint-20) !important; }
 
 .background-color\:fail-color-super-light,
-.background-color\:fail-11-tint { background-color: var(--color-fail-tint-11) !important; }
+.background-color\:fail-11-tint { background-color: var(--color-fail-super-light) !important; }
 .background-color\:fail-10-tint { background-color: var(--color-fail-tint-10) !important; }
 .background-color\:fail-5-tint { background-color: var(--color-fail-tint-05) !important; }
 .background-color\:fail-2-tint { background-color: var(--color-fail-tint-02) !important; }
@@ -166,7 +166,7 @@
 .background-color\:warning-20-tint { background-color: var(--color-warning-tint-20) !important; }
 
 .background-color\:warning-color-super-light,
-.background-color\:warning-11-tint { background-color: var(--color-warning-tint-11) !important; }
+.background-color\:warning-11-tint { background-color: var(--color-warning-super-light) !important; }
 .background-color\:warning-10-tint { background-color: var(--color-warning-tint-10) !important; }
 .background-color\:warning-5-tint { background-color: var(--color-warning-tint-05) !important; }
 .background-color\:warning-2-tint { background-color: var(--color-warning-tint-02) !important; }
@@ -187,7 +187,7 @@
 .background-color\:info-20-tint { background-color: var(--color-info-tint-20) !important; }
 
 .background-color\:info-color-super-light,
-.background-color\:info-11-tint { background-color: var(--color-info-tint-11) !important; }
+.background-color\:info-11-tint { background-color: var(--color-info-super-light) !important; }
 .background-color\:info-10-tint { background-color: var(--color-info-tint-10) !important; }
 .background-color\:info-5-tint { background-color: var(--color-info-tint-05) !important; }
 .background-color\:info-2-tint { background-color: var(--color-info-tint-02) !important; }
@@ -198,7 +198,7 @@
 .background-color\:base-80-shade { background-color: var(--color-base-shade-80) !important; }
 
 .background-color\:base-color-dark,
-.background-color\:base-73-shade { background-color: var(--color-base-shade-73) !important; }
+.background-color\:base-73-shade { background-color: var(--color-base-dark) !important; }
 .background-color\:base-70-shade { background-color: var(--color-base-shade-70) !important; }
 .background-color\:base-60-shade { background-color: var(--color-base-shade-60) !important; }
 .background-color\:base-50-shade { background-color: var(--color-base-shade-50) !important; }
@@ -207,7 +207,7 @@
 .background-color\:base-20-shade { background-color: var(--color-base-shade-20) !important; }
 
 .background-color\:base-color-super-dark,
-.background-color\:base-11-shade { background-color: var(--color-base-shade-11) !important; }
+.background-color\:base-11-shade { background-color: var(--color-base-super-dark) !important; }
 .background-color\:base-10-shade { background-color: var(--color-base-shade-10) !important; }
 .background-color\:base-5-shade { background-color: var(--color-base-shade-05) !important; }
 .background-color\:base-2-shade { background-color: var(--color-base-shade-02) !important; }
@@ -218,7 +218,7 @@
 .background-color\:primary-80-shade { background-color: var(--color-primary-shade-80) !important; }
 
 .background-color\:primary-color-dark,
-.background-color\:primary-73-shade { background-color: var(--color-primary-shade-73) !important; }
+.background-color\:primary-73-shade { background-color: var(--color-primary-dark) !important; }
 .background-color\:primary-70-shade { background-color: var(--color-primary-shade-70) !important; }
 .background-color\:primary-60-shade { background-color: var(--color-primary-shade-60) !important; }
 .background-color\:primary-50-shade { background-color: var(--color-primary-shade-50) !important; }
@@ -227,7 +227,7 @@
 .background-color\:primary-20-shade { background-color: var(--color-primary-shade-20) !important; }
 
 .background-color\:primary-color-super-dark,
-.background-color\:primary-11-shade { background-color: var(--color-primary-shade-11) !important; }
+.background-color\:primary-11-shade { background-color: var(--color-primary-super-dark) !important; }
 .background-color\:primary-10-shade { background-color: var(--color-primary-shade-10) !important; }
 .background-color\:primary-5-shade { background-color: var(--color-primary-shade-05) !important; }
 .background-color\:primary-2-shade { background-color: var(--color-primary-shade-02) !important; }
@@ -238,7 +238,7 @@
 .background-color\:secondary-80-shade { background-color: var(--color-secondary-shade-80) !important; }
 
 .background-color\:secondary-color-dark,
-.background-color\:secondary-73-shade { background-color: var(--color-secondary-shade-73) !important; }
+.background-color\:secondary-73-shade { background-color: var(--color-secondary-dark) !important; }
 .background-color\:secondary-70-shade { background-color: var(--color-secondary-shade-70) !important; }
 .background-color\:secondary-60-shade { background-color: var(--color-secondary-shade-60) !important; }
 .background-color\:secondary-50-shade { background-color: var(--color-secondary-shade-50) !important; }
@@ -247,7 +247,7 @@
 .background-color\:secondary-20-shade { background-color: var(--color-secondary-shade-20) !important; }
 
 .background-color\:secondary-color-super-dark,
-.background-color\:secondary-11-shade { background-color: var(--color-secondary-shade-11) !important; }
+.background-color\:secondary-11-shade { background-color: var(--color-secondary-super-dark) !important; }
 .background-color\:secondary-10-shade { background-color: var(--color-secondary-shade-10) !important; }
 .background-color\:secondary-5-shade { background-color: var(--color-secondary-shade-05) !important; }
 .background-color\:secondary-2-shade { background-color: var(--color-secondary-shade-02) !important; }
@@ -258,7 +258,7 @@
 .background-color\:accent-80-shade { background-color: var(--color-accent-shade-80) !important; }
 
 .background-color\:accent-color-dark,
-.background-color\:accent-73-shade { background-color: var(--color-accent-shade-73) !important; }
+.background-color\:accent-73-shade { background-color: var(--color-accent-dark) !important; }
 .background-color\:accent-70-shade { background-color: var(--color-accent-shade-70) !important; }
 .background-color\:accent-60-shade { background-color: var(--color-accent-shade-60) !important; }
 .background-color\:accent-50-shade { background-color: var(--color-accent-shade-50) !important; }
@@ -267,7 +267,7 @@
 .background-color\:accent-20-shade { background-color: var(--color-accent-shade-20) !important; }
 
 .background-color\:accent-color-super-dark,
-.background-color\:accent-11-shade { background-color: var(--color-accent-shade-11) !important; }
+.background-color\:accent-11-shade { background-color: var(--color-accent-super-dark) !important; }
 .background-color\:accent-10-shade { background-color: var(--color-accent-shade-10) !important; }
 .background-color\:accent-5-shade { background-color: var(--color-accent-shade-05) !important; }
 .background-color\:accent-2-shade { background-color: var(--color-accent-shade-02) !important; }
@@ -298,7 +298,7 @@
 .background-color\:success-80-shade { background-color: var(--color-success-shade-80) !important; }
 
 .background-color\:success-color-dark,
-.background-color\:success-73-shade { background-color: var(--color-success-shade-73) !important; }
+.background-color\:success-73-shade { background-color: var(--color-success-dark) !important; }
 .background-color\:success-70-shade { background-color: var(--color-success-shade-70) !important; }
 .background-color\:success-60-shade { background-color: var(--color-success-shade-60) !important; }
 .background-color\:success-50-shade { background-color: var(--color-success-shade-50) !important; }
@@ -307,7 +307,7 @@
 .background-color\:success-20-shade { background-color: var(--color-success-shade-20) !important; }
 
 .background-color\:success-color-super-dark,
-.background-color\:success-11-shade { background-color: var(--color-success-shade-11) !important; }
+.background-color\:success-11-shade { background-color: var(--color-success-super-dark) !important; }
 .background-color\:success-10-shade { background-color: var(--color-success-shade-10) !important; }
 .background-color\:success-5-shade { background-color: var(--color-success-shade-05) !important; }
 .background-color\:success-2-shade { background-color: var(--color-success-shade-02) !important; }
@@ -318,7 +318,7 @@
 .background-color\:fail-80-shade { background-color: var(--color-fail-shade-80) !important; }
 
 .background-color\:fail-color-dark,
-.background-color\:fail-73-shade { background-color: var(--color-fail-shade-73) !important; }
+.background-color\:fail-73-shade { background-color: var(--color-fail-dark) !important; }
 .background-color\:fail-70-shade { background-color: var(--color-fail-shade-70) !important; }
 .background-color\:fail-60-shade { background-color: var(--color-fail-shade-60) !important; }
 .background-color\:fail-50-shade { background-color: var(--color-fail-shade-50) !important; }
@@ -327,7 +327,7 @@
 .background-color\:fail-20-shade { background-color: var(--color-fail-shade-20) !important; }
 
 .background-color\:fail-color-super-dark,
-.background-color\:fail-11-shade { background-color: var(--color-fail-shade-11) !important; }
+.background-color\:fail-11-shade { background-color: var(--color-fail-super-dark) !important; }
 .background-color\:fail-10-shade { background-color: var(--color-fail-shade-10) !important; }
 .background-color\:fail-5-shade { background-color: var(--color-fail-shade-05) !important; }
 .background-color\:fail-2-shade { background-color: var(--color-fail-shade-02) !important; }
@@ -338,7 +338,7 @@
 .background-color\:warning-80-shade { background-color: var(--color-warning-shade-80) !important; }
 
 .background-color\:warning-color-dark,
-.background-color\:warning-73-shade { background-color: var(--color-warning-shade-73) !important; }
+.background-color\:warning-73-shade { background-color: var(--color-warning-dark) !important; }
 .background-color\:warning-70-shade { background-color: var(--color-warning-shade-70) !important; }
 .background-color\:warning-60-shade { background-color: var(--color-warning-shade-60) !important; }
 .background-color\:warning-50-shade { background-color: var(--color-warning-shade-50) !important; }
@@ -347,7 +347,7 @@
 .background-color\:warning-20-shade { background-color: var(--color-warning-shade-20) !important; }
 
 .background-color\:warning-color-super-dark,
-.background-color\:warning-11-shade { background-color: var(--color-warning-shade-11) !important; }
+.background-color\:warning-11-shade { background-color: var(--color-warning-super-dark) !important; }
 .background-color\:warning-10-shade { background-color: var(--color-warning-shade-10) !important; }
 .background-color\:warning-5-shade { background-color: var(--color-warning-shade-05) !important; }
 .background-color\:warning-2-shade { background-color: var(--color-warning-shade-02) !important; }
@@ -358,7 +358,7 @@
 .background-color\:info-80-shade { background-color: var(--color-info-shade-80) !important; }
 
 .background-color\:info-color-dark,
-.background-color\:info-73-shade { background-color: var(--color-info-shade-73) !important; }
+.background-color\:info-73-shade { background-color: var(--color-info-dark) !important; }
 .background-color\:info-70-shade { background-color: var(--color-info-shade-70) !important; }
 .background-color\:info-60-shade { background-color: var(--color-info-shade-60) !important; }
 .background-color\:info-50-shade { background-color: var(--color-info-shade-50) !important; }
@@ -367,7 +367,7 @@
 .background-color\:info-20-shade { background-color: var(--color-info-shade-20) !important; }
 
 .background-color\:info-color-super-dark,
-.background-color\:info-11-shade { background-color: var(--color-info-shade-11) !important; }
+.background-color\:info-11-shade { background-color: var(--color-info-super-dark) !important; }
 .background-color\:info-10-shade { background-color: var(--color-info-shade-10) !important; }
 .background-color\:info-5-shade { background-color: var(--color-info-shade-05) !important; }
 .background-color\:info-2-shade { background-color: var(--color-info-shade-02) !important; }

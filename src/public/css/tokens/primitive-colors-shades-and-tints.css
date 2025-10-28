@@ -401,12 +401,8 @@
   /* black */
   --color-black-light: var(--color-black-tint-73);
   --color-black-super-light: var(--color-black-tint-11);
-  --color-black-dark: var(--color-black-shade-40);
-  --color-black-super-dark: var(--color-black-shade-70);
 
   /* white */
-  --color-white-light: var(--color-white-tint-73);
-  --color-white-super-light: var(--color-white-tint-11);
   --color-white-dark: var(--color-white-shade-40);
   --color-white-super-dark: var(--color-white-shade-70);
 
