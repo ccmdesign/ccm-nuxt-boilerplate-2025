@@ -568,7 +568,7 @@ For button components:
 <!-- General hero usage -->
 <ccmHero>
   <template #top>
-    <ccmTopbar />
+    <ccm-topbar />
   </template>
   <h1>Welcome</h1>
 </ccmHero>
@@ -576,7 +576,7 @@ For button components:
 <!-- Blog post variant - same slots, different content -->
 <ccmHero variant="post">
   <template #top>
-    <ccmTopbar />
+    <ccm-topbar />
     <NuxtLink to="/blog">← Back</NuxtLink>
   </template>
 

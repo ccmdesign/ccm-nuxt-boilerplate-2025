@@ -365,7 +365,7 @@ const props = defineProps({
 <template>
   <header class="ccm-hero">
     <slot name="top">
-      <ccmTopbar />
+      <ccm-topbar />
     </slot>
 
     <slot>
@@ -866,7 +866,7 @@ const buttonStyles = {
     <ccmSection :style="sectionStyles">
       <ccmHero :style="heroStyles" size="2xl">
         <template #top>
-          <ccmTopbar :style="topbarStyles" />
+          <ccm-topbar :style="topbarStyles" />
         </template>
 
         <hgroup>
@@ -930,7 +930,7 @@ const secondaryButtonStyles = {
 ```
 
 **Key decisions:**
-- Composes 4 existing DS components (ccmSection, ccmHero, ccmTopbar, ccmButton)
+- Composes 4 existing DS components (ccmSection, ccmHero, ccm-topbar, ccmButton)
 - Each component is tweaked for landing page context
 - No new components created for one-off usage
 - All customizations are contextual and documented

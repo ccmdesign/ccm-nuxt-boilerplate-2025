@@ -11,7 +11,7 @@
     <div class="ccm-hero__top | center">
       <!-- Dedicated topbar slot -->
       <slot name="top-bar">
-        <ccmTopbar />
+        <ccm-topbar />
       </slot>
 
       <!-- Generic top slot for navigation, breadcrumbs, back links, etc. -->
