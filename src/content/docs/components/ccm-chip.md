@@ -7,6 +7,7 @@ category: Content Display
 hasDocs: false
 hasDemo: false
 hasComponent: true
+component_type: atom
 hero:
   brow: Components
   title: ccmChip

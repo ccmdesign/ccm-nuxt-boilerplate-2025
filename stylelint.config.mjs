@@ -44,7 +44,9 @@ export default {
     // Allow deprecated media types
     'media-type-no-deprecated': null,
     // Allow duplicate custom properties
-    'declaration-block-no-duplicate-custom-properties': null
+    'declaration-block-no-duplicate-custom-properties': null,
+    // Allow deprecated CSS properties
+    'property-no-deprecated': null
   },
   overrides: [
     {

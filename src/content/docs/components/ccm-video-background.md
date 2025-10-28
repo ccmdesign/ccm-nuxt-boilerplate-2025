@@ -7,6 +7,7 @@ category: Media & Rich Content
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: molecule
 hero:
   brow: Components
   title: ccmVideoBackground

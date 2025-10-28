@@ -7,6 +7,7 @@ category: Navigation
 hasDocs: false
 hasDemo: false
 hasComponent: true
+component_type: molecule
 hero:
   brow: Components
   title: ccmMenuButton

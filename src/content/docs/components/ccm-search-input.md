@@ -7,6 +7,7 @@ category: Forms
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: molecule
 hero:
   brow: Components
   title: ccmSearchInput

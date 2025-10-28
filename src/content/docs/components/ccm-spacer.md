@@ -7,6 +7,7 @@ category: Foundation
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: atom
 hero:
   brow: Components
   title: ccmSpacer

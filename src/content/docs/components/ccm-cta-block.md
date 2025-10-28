@@ -7,6 +7,7 @@ category: Call-to-Action
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: organism
 hero:
   brow: Components
   title: ccmCtaBlock

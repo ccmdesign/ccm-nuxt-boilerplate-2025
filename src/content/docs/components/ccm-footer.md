@@ -7,6 +7,7 @@ category: Navigation
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: organism
 hero:
   brow: Components
   title: ccmFooter

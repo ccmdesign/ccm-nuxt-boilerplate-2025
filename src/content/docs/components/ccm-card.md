@@ -7,6 +7,7 @@ category: Content
 hasDocs: false
 hasDemo: false
 hasComponent: true
+component_type: organism
 hero:
   brow: Components
   title: ccmCard
@@ -15,7 +16,7 @@ hero:
 
 ### ccmCard.vue
 
-**File**: `components/ccmCard.vue`
+**File**: `src/components/ds/ccmCard.vue`
 
 **Purpose**: Accessible, themeable card/teaser for links and content previews.
 

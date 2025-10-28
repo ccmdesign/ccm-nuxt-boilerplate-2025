@@ -58,7 +58,16 @@ export default defineNuxtConfig({
   },
   components: [
     {
-      path: resolve(currentDir, 'components'),
+      path: resolve(currentDir, 'components/ds'),
+      pathPrefix: false,
+      prefix: 'ccm'
+    },
+    {
+      path: resolve(currentDir, 'components/templates'),
+      pathPrefix: false
+    },
+    {
+      path: resolve(currentDir, 'components/pages'),
       pathPrefix: false
     }
   ],

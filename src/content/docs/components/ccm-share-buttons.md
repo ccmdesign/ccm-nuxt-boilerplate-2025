@@ -7,6 +7,7 @@ category: Social & Interaction
 hasDocs: false
 hasDemo: false
 hasComponent: false
+component_type: molecule
 hero:
   brow: Components
   title: ccmShareButtons

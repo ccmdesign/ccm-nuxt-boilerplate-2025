@@ -7,13 +7,13 @@ category: Forms
 order: 30
 hasDocs: true
 hasComponent: true
-hasDemo: false
+component_type: molecule
 hero:
   brow: Components
   title: ccmFormField
   tagline: Slot-based form field wrapper for any input type
 ---
-**File**: [components/ds/ccmFormField.vue](../../../components/ds/ccmFormField.vue)
+**File**: [src/components/ds/ccmFormField.vue](../../../components/ds/ccmFormField.vue)
 **Purpose**: A composition-based wrapper component that enhances native form inputs with labels, validation states, error messaging, and comprehensive accessibility features.
 ---
 

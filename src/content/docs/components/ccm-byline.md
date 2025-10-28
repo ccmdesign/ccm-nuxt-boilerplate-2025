@@ -7,7 +7,7 @@ category: Utility
 hasDocs: false
 hasDemo: false
 hasComponent: false
-demo: To Do
+component_type: atom
 hero:
   brow: Components
   title: ccmByline

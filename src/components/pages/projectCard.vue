@@ -108,7 +108,7 @@ class="cluster" style="
 import { computed } from 'vue'
 import { useTruncate } from '~/composables/useTruncate'
 import { useSlugify } from '~/composables/useSlugify'
-import ccmCard from '~/components/ds/ccmCard.vue'
+import ccmCard from '~/components/ds/organisms/ccmCard.vue'
 
 /**
  * Project data structure

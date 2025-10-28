@@ -7,6 +7,7 @@ category: Interactive
 hasDocs: false
 hasDemo: false
 hasComponent: true
+component_type: atom
 hero:
   brow: Components
   title: ccmToggleButton
