@@ -2,10 +2,11 @@
 title: ccmPagination
 description: Pagination controls for navigating paged content.
 published: true
-status: To Do
 priority: Normal
 category: Navigation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmPagination

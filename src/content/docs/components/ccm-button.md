@@ -2,10 +2,12 @@
 title: ccmButton
 description: Primary button component for user actions and interactions.
 published: true
-status: Ready
 priority: High
 category: Foundation
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: true
+
 hero:
   brow: Components
   title: ccmButton

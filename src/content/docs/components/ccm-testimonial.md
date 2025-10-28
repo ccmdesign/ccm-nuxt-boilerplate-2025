@@ -2,10 +2,11 @@
 title: ccmTestimonial
 description: Customer testimonial and review component for social proof.
 published: true
-status: To Do
 priority: High
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmTestimonial

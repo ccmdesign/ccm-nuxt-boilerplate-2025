@@ -2,10 +2,11 @@
 title: ccmSearchInput
 description: Search input field with icon and clear button.
 published: true
-status: To Do
 priority: Normal
 category: Forms
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmSearchInput

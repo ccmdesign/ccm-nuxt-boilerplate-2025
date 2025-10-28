@@ -1,12 +1,12 @@
 ---
-title: ccmToggleButton.vue
+title: ccmToggleButton
 description: Accessible toggle button with pressed and switch modes for state toggling.
 published: true
-status: Draft
 priority: Normal
 category: Interactive
-order: 30
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: true
 hero:
   brow: Components
   title: ccmToggleButton

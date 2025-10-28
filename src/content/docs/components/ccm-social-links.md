@@ -2,10 +2,11 @@
 title: ccmSocialLinks
 description: Social media links component with icon buttons.
 published: true
-status: To Do
 priority: Normal
 category: Social & Interaction
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmSocialLinks

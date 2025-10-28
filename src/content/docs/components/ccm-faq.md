@@ -2,10 +2,11 @@
 title: ccmFaq
 description: Frequently asked questions component with search and categories.
 published: true
-status: To Do
 priority: Normal
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmFaq

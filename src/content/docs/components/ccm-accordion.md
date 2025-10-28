@@ -2,10 +2,11 @@
 title: ccmAccordion
 description: Expandable/collapsible content sections for FAQs and dense content.
 published: true
-status: To Do
 priority: High
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmAccordion

@@ -2,10 +2,11 @@
 title: ccmBreadcrumb
 description: Breadcrumb navigation showing current page location.
 published: true
-status: To Do
 priority: Normal
 category: Navigation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmBreadcrumb

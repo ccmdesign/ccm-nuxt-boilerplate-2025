@@ -2,10 +2,11 @@
 title: ccmCtaBlock
 description: Call-to-action block for conversions and engagement.
 published: true
-status: To Do
 priority: High
 category: Call-to-Action
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmCtaBlock

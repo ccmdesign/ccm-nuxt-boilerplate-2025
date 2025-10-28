@@ -2,10 +2,11 @@
 title: ccmVideoBackground
 description: Background video component for hero sections.
 published: true
-status: To Do
 priority: Normal
 category: Media & Rich Content
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmVideoBackground

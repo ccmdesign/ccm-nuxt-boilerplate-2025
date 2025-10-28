@@ -2,10 +2,11 @@
 title: ccmIconButton
 description: Button component with icon-only or icon + text combinations.
 published: true
-status: To Do
 priority: Normal
 category: Foundation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmIconButton

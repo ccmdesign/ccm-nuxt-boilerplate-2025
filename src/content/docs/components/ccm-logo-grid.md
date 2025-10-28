@@ -2,10 +2,11 @@
 title: ccmLogoGrid
 description: Grid display for partner or client logos.
 published: true
-status: To Do
 priority: Normal
 category: Media & Rich Content
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmLogoGrid

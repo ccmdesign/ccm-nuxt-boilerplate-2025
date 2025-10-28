@@ -2,10 +2,11 @@
 title: ccmImageGallery
 description: Image gallery with lightbox for viewing images.
 published: true
-status: To Do
 priority: Normal
 category: Media & Rich Content
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmImageGallery

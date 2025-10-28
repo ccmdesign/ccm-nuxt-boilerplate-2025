@@ -2,10 +2,11 @@
 title: ccmVideoPlayer
 description: Accessible video player with custom controls.
 published: true
-status: To Do
 priority: Normal
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmVideoPlayer

@@ -2,10 +2,11 @@
 title: ccmBackToTop
 description: Button to scroll back to top of page.
 published: true
-status: To Do
 priority: Low
 category: Utility
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmBackToTop

@@ -2,10 +2,11 @@
 title: ccmChip
 description: Compact, interactive element for tags, labels, categories, and filters.
 published: true
-status: Ready
 priority: Normal
 category: Content Display
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: true
 hero:
   brow: Components
   title: ccmChip

@@ -2,10 +2,11 @@
 title: ccmGrid
 description: Responsive grid layout component using CSS Grid.
 published: true
-status: To Do
 priority: High
 category: Foundation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmGrid

@@ -2,10 +2,11 @@
 title: ccmCtaCard
 description: Card-style call-to-action component.
 published: true
-status: To Do
 priority: Normal
 category: Call-to-Action
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmCtaCard

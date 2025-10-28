@@ -2,10 +2,11 @@
 title: ccmCarousel
 description: Image and content carousel with navigation controls.
 published: true
-status: To Do
 priority: High
 category: Media & Rich Content
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmCarousel

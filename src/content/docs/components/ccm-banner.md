@@ -2,10 +2,11 @@
 title: ccmBanner
 description: Alert and notification banner for important messages.
 published: true
-status: To Do
 priority: Normal
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmBanner

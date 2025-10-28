@@ -2,10 +2,11 @@
 title: ccmLoadingSpinner
 description: Loading spinner for async operations.
 published: true
-status: To Do
 priority: High
 category: Utility
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmLoadingSpinner

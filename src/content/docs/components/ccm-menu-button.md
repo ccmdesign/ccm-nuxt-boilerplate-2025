@@ -2,10 +2,11 @@
 title: ccmMenuButton
 description: Toggle button for dropdown and mobile menus.
 published: true
-status: Draft
 priority: High
 category: Navigation
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: true
 hero:
   brow: Components
   title: ccmMenuButton

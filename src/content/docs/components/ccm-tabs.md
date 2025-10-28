@@ -2,10 +2,11 @@
 title: ccmTabs
 description: Style-agnostic accessible tabbed interface with automatic mapping and full keyboard navigation.
 published: true
-status: Ready
 priority: High
 category: Navigation
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: true
 hero:
   brow: Components
   title: ccmTabs

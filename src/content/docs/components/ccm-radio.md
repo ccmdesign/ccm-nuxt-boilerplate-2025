@@ -2,10 +2,11 @@
 title: ccmRadio
 description: Radio button input for single selection from options.
 published: true
-status: To Do
 priority: High
 category: Forms
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmRadio

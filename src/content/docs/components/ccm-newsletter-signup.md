@@ -2,10 +2,11 @@
 title: ccmNewsletterSignup
 description: Newsletter subscription form component.
 published: true
-status: To Do
 priority: Normal
 category: Forms
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmNewsletterSignup

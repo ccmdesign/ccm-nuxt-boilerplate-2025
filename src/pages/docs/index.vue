@@ -2,8 +2,8 @@
   <!-- Implemented Components -->
   <ccm-section>
       <ul class="stack" data-space="xs">
-        <h3>Implemented Components ({{ implementedDocs.length }})</h3>
-        <p>Components that are currently available and ready to use.</p>
+        <h3>Components with Implementation ({{ implementedDocs.length }})</h3>
+        <p>Components that have Vue implementation files and documentation.</p>
 
         <li v-for="doc in implementedDocs" :key="doc.path" class="component-card | box | cluster" data-padding="s" data-border="none">
           <div class="doc-info | stack" data-space="3xs">
@@ -13,23 +13,26 @@
 
           <span class="tag-grid" data-space="3xs">
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Category:</p>
-              <ccm-chip v-if="doc.category" :color="getCategoryColor(doc.category)" size="xs">{{ doc.category }}</ccm-chip>
-            </div>
-
-            <div class="stack" data-space="3xs">
               <p class="font-size:-2">Priority:</p>
               <ccm-chip v-if="doc.priority" :color="getPriorityColor(doc.priority)" size="xs">{{ doc.priority }}</ccm-chip>
             </div>
 
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Status:</p>
-              <ccm-chip v-if="doc.status" :color="getStatusColor(doc.status)" size="xs">{{ doc.status }}</ccm-chip>
+              <p class="font-size:-2">Component:</p>
+              <ccm-chip v-if="doc.hasComponent" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
             </div>
 
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Implementation:</p>
-              <ccm-chip color="success" size="xs">Implemented</ccm-chip>
+              <p class="font-size:-2">Docs:</p>
+              <ccm-chip v-if="doc.hasDocs" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
+            </div>
+
+            <div class="stack" data-space="3xs">
+              <p class="font-size:-2">Demo:</p>
+              <ccm-chip v-if="doc.hasDemo" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
             </div>
           </span>
         </li>
@@ -39,8 +42,8 @@
   <!-- Not Implemented Components -->
   <ccm-section>
       <ul class="stack" data-space="xs">
-        <h3>Not Implemented Components ({{ notImplementedDocs.length }})</h3>
-        <p>Components that are planned but not yet implemented.</p>
+        <h3>Planned Components ({{ notImplementedDocs.length }})</h3>
+        <p>Components that are planned but don't have Vue implementation files yet.</p>
         
         <li v-for="doc in notImplementedDocs" :key="doc.path" class="component-card | box | cluster" data-padding="s" data-border="none">
           <div class="doc-info | stack" data-space="3xs">
@@ -51,23 +54,26 @@
 
           <span class="tag-grid" data-space="3xs">
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Category:</p>
-              <ccm-chip v-if="doc.category" :color="getCategoryColor(doc.category)" size="xs">{{ doc.category }}</ccm-chip>
-            </div>
-
-            <div class="stack" data-space="3xs">
               <p class="font-size:-2">Priority:</p>
               <ccm-chip v-if="doc.priority" :color="getPriorityColor(doc.priority)" size="xs">{{ doc.priority }}</ccm-chip>
             </div>
 
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Status:</p>
-              <ccm-chip v-if="doc.status" :color="getStatusColor(doc.status)" size="xs">{{ doc.status }}</ccm-chip>
+              <p class="font-size:-2">Component:</p>
+              <ccm-chip v-if="doc.hasComponent" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
             </div>
 
             <div class="stack" data-space="3xs">
-              <p class="font-size:-2">Implementation:</p>
-              <ccm-chip color="error" size="xs">Not Implemented</ccm-chip>
+              <p class="font-size:-2">Docs:</p>
+              <ccm-chip v-if="doc.hasDocs" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
+            </div>
+
+            <div class="stack" data-space="3xs">
+              <p class="font-size:-2">Demo:</p>
+              <ccm-chip v-if="doc.hasDemo" color="success" size="xs">Implemented</ccm-chip>
+              <ccm-chip v-else color="error" size="xs">To Do</ccm-chip>
             </div>
           </span>
         </li>
@@ -91,30 +97,24 @@ const { data: docs } = await useAsyncData('docs-index', () => {
   return queryCollection('docs').all()
 })
 
-// List of implemented component paths for easy checking
-const implementedComponentPaths = [
-  '/docs/components/ccm-button',
-  '/docs/components/ccm-button-group',
-  '/docs/components/ccm-byline',
-  '/docs/components/ccm-card',
-  '/docs/components/ccm-chip',
-  '/docs/components/ccm-footer',
-  '/docs/components/ccm-form-field',
-  '/docs/components/ccm-hero',
-  '/docs/components/ccm-menu',
-  '/docs/components/ccm-menu-button',
-  '/docs/components/ccm-section',
-  '/docs/components/ccm-tab-navigation',
-  '/docs/components/ccm-toggle-button',
-  '/docs/components/ccm-topbar'
-]
+
 
 // Sort and organize all docs
 const allDocs = computed(() => {
   const all = docs.value || []
 
-  // Sort by category, then by title
+  // Sort by priority first, then by category, then by title
   return all.sort((a, b) => {
+    // Priority sorting: High > Medium > Low
+    const priorityOrder = { 'High': 0, 'Medium': 1, 'Low': 2 }
+    const priorityA = priorityOrder[a.priority] || 3
+    const priorityB = priorityOrder[b.priority] || 3
+    
+    if (priorityA !== priorityB) {
+      return priorityA - priorityB
+    }
+
+    // Then sort by category
     const categoryA = a.category || 'General'
     const categoryB = b.category || 'General'
 
@@ -122,6 +122,7 @@ const allDocs = computed(() => {
       return categoryA.localeCompare(categoryB)
     }
 
+    // Finally sort by title
     const titleA = a.title || a.path?.split('/').pop() || ''
     const titleB = b.title || b.path?.split('/').pop() || ''
     return titleA.localeCompare(titleB)
@@ -130,16 +131,61 @@ const allDocs = computed(() => {
 
 // Separate implemented and not implemented docs
 const implementedDocs = computed(() => {
-  return allDocs.value.filter(doc => isImplemented(doc.path))
+  const all = docs.value || []
+  const implemented = all.filter(doc => doc.hasComponent === true)
+  
+  // Sort implemented docs by priority first, then by title
+  return implemented.sort((a, b) => {
+    // Handle case-insensitive priority comparison
+    const priorityA = a.priority?.toLowerCase()
+    const priorityB = b.priority?.toLowerCase()
+    
+    // Priority order: high > medium > low (using numeric mapping for clarity)
+    const priorityOrder = { 'high': 0, 'medium': 1, 'low': 2 }
+    const priorityValueA = priorityOrder[priorityA] ?? 3
+    const priorityValueB = priorityOrder[priorityB] ?? 3
+    
+    if (priorityValueA !== priorityValueB) {
+      return priorityValueA - priorityValueB
+    }
+    
+    // If priorities are the same or undefined, sort by title
+    const titleA = a.title || a.path?.split('/').pop() || ''
+    const titleB = b.title || b.path?.split('/').pop() || ''
+    return titleA.localeCompare(titleB)
+  })
 })
 
 const notImplementedDocs = computed(() => {
-  return allDocs.value.filter(doc => !isImplemented(doc.path))
+  const all = docs.value || []
+  const notImplemented = all.filter(doc => doc.hasComponent === false)
+  
+  // Sort not implemented docs by priority first, then by title
+  return notImplemented.sort((a, b) => {
+    // Handle case-insensitive priority comparison
+    const priorityA = a.priority?.toLowerCase()
+    const priorityB = b.priority?.toLowerCase()
+    
+    // Priority order: high > medium > low (using numeric mapping for clarity)
+    const priorityOrder = { 'high': 0, 'medium': 1, 'low': 2 }
+    const priorityValueA = priorityOrder[priorityA] ?? 3
+    const priorityValueB = priorityOrder[priorityB] ?? 3
+    
+    if (priorityValueA !== priorityValueB) {
+      return priorityValueA - priorityValueB
+    }
+    
+    // If priorities are the same or undefined, sort by title
+    const titleA = a.title || a.path?.split('/').pop() || ''
+    const titleB = b.title || b.path?.split('/').pop() || ''
+    return titleA.localeCompare(titleB)
+  })
 })
 
 // Check if a doc path corresponds to an implemented component
 const isImplemented = (path) => {
-  return implementedComponentPaths.includes(path)
+  const doc = allDocs.value.find(d => d.path === path)
+  return doc?.hasComponent || false
 }
 
 // Helper functions for chip colors
@@ -158,22 +204,13 @@ const getCategoryColor = (category) => {
 const getPriorityColor = (priority) => {
   const priorityColors = {
     'High': 'error',
-    'Normal': 'warning',
+    'Medium': 'warning',
     'Low': 'info'
   }
   return priorityColors[priority] || 'neutral'
 }
 
-const getStatusColor = (status) => {
-  const statusColors = {
-    'To Do': 'warning',
-    'Draft': 'neutral',
-    'MVP': 'info',
-    'Ready': 'success',
-    'Implemented': 'success'
-  }
-  return statusColors[status] || 'neutral'
-}
+
 </script>
 
 <style scoped>
@@ -186,7 +223,7 @@ li {
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-3xs);
   margin-left: auto;
-  width: 40%;
+  width: 35%;
 }
 
 .doc-info {

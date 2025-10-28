@@ -2,11 +2,12 @@
 title: ccmFormField.vue
 description: Composition-based form field wrapper with labels, validation, and accessibility features.
 published: true
-status: MVP
 priority: High
 category: Forms
 order: 30
 hasDocs: true
+hasComponent: true
+hasDemo: false
 hero:
   brow: Components
   title: ccmFormField

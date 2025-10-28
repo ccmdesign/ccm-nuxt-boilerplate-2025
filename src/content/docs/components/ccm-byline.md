@@ -2,10 +2,12 @@
 title: ccmByline
 description: Author attribution and metadata display.
 published: true
-status: Ready
 priority: Normal
 category: Utility
 hasDocs: false
+hasDemo: false
+hasComponent: false
+demo: To Do
 hero:
   brow: Components
   title: ccmByline

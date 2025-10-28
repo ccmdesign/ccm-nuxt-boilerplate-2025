@@ -2,10 +2,11 @@
 title: ccmSelect
 description: Select dropdown component for choosing from options.
 published: true
-status: To Do
 priority: High
 category: Forms
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmSelect

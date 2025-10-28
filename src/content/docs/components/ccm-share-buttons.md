@@ -2,10 +2,11 @@
 title: ccmShareButtons
 description: Social sharing buttons for content distribution.
 published: true
-status: To Do
 priority: Normal
 category: Social & Interaction
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmShareButtons

@@ -2,10 +2,11 @@
 title: ccmTimeline
 description: Timeline component for displaying chronological events.
 published: true
-status: To Do
 priority: Low
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmTimeline

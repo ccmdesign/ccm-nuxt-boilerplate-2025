@@ -1,12 +1,12 @@
 ---
-title: ccmSection.vue
+title: ccmSection
 description: A responsive section container with token-based padding and background color options.
 published: true
-status: Ready
 priority: High
 category: Layout
-order: 10
 hasDocs: false
+hasDemo: false
+hasComponent: true
 hero:
   brow: Components
   title: ccmSection

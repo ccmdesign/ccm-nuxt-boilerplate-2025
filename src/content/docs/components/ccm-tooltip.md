@@ -2,10 +2,11 @@
 title: ccmTooltip
 description: Contextual information popup on hover or focus.
 published: true
-status: To Do
 priority: Normal
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmTooltip

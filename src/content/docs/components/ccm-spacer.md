@@ -2,10 +2,11 @@
 title: ccmSpacer
 description: Visual divider and spacing component.
 published: true
-status: To Do
 priority: Normal
 category: Foundation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmSpacer

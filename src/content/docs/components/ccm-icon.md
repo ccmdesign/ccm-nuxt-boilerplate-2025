@@ -2,10 +2,11 @@
 title: ccmIcon
 description: Icon component with size and color variants.
 published: true
-status: To Do
 priority: High
 category: Foundation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmIcon

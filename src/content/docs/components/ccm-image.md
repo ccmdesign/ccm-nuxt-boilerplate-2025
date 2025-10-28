@@ -2,10 +2,11 @@
 title: ccmImage
 description: Optimized image component with lazy loading and responsive sizing.
 published: true
-status: To Do
 priority: High
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmImage

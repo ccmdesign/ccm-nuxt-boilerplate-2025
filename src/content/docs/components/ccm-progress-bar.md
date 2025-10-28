@@ -2,10 +2,11 @@
 title: ccmProgressBar
 description: Progress indicator for multi-step processes.
 published: true
-status: To Do
 priority: Normal
 category: Utility
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmProgressBar

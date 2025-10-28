@@ -2,10 +2,11 @@
 title: ccmStat
 description: Statistical metric display for showcasing numbers and achievements.
 published: true
-status: To Do
 priority: Normal
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmStat

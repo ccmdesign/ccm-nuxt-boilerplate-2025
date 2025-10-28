@@ -2,10 +2,11 @@
 title: ccmModal
 description: Modal dialog for forms, announcements, and focused content.
 published: true
-status: To Do
 priority: High
 category: Content Display
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmModal

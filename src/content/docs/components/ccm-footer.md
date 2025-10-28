@@ -2,10 +2,11 @@
 title: ccmFooter
 description: Site footer with navigation and content areas.
 published: true
-status: Ready
 priority: Normal
 category: Navigation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmFooter

@@ -2,10 +2,11 @@
 title: ccmTabNavigation
 description: Tab-based navigation for switching between content views.
 published: true
-status: To Do
 priority: Normal
 category: Navigation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmTabNavigation

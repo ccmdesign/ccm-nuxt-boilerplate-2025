@@ -2,10 +2,11 @@
 title: ccmMobileMenu
 description: Mobile-optimized navigation menu with hamburger toggle.
 published: true
-status: To Do
 priority: High
 category: Navigation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmMobileMenu

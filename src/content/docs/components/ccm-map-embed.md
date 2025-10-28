@@ -2,10 +2,11 @@
 title: ccmMapEmbed
 description: Map embed component for location display.
 published: true
-status: To Do
 priority: Low
 category: Social & Interaction
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmMapEmbed

@@ -63,7 +63,10 @@ export default defineContentConfig({
         tags: z.array(z.string()).optional(),
         status: z.enum(['To Do', 'Draft', 'MVP', 'Ready']).optional(),
         priority: z.enum(['High', 'Normal', 'Low']).optional(),
-        category: z.string().optional()
+        category: z.string().optional(),
+        hasComponent: z.boolean().default(false),
+        hasDocs: z.boolean().default(false),
+        hasDemo: z.boolean().default(false)
       })
     })
   }

@@ -1,18 +1,16 @@
 ---
 title: ccmButtonGroup
 description: Groups related buttons visually and functionally with multiple patterns
-published: false
-status: Draft
+published: true
 priority: Normal
 category: Foundation
-version: 0.1.0
-last_updated: 2025-10-24
-a11y_compliant: false
-platforms: [web]
-dependencies: [ccmButton]
-related_components: [ccmButton, ccmMenu, ccmTabs]
-keywords: [button, group, split, toolbar, segmented, actions, menu]
-demo_url: /docs/components/ccmButtonGroup-demo
+hasDocs: false
+hasDemo: false
+hasComponent: false
+hero:
+  brow: Components
+  title: ccmButtonGroup
+  tagline: Button grouping component
 ---
 
 # ccmButtonGroup

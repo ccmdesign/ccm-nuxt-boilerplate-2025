@@ -2,10 +2,11 @@
 title: ccmChip Enhanced
 description: Compact, interactive element for tags, labels, categories, and filters with enhanced documentation.
 published: true
-status: Ready
 priority: High
 category: Content Display
-hasDocs: true
+hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmChip

@@ -2,10 +2,11 @@
 title: ccmButtonGroup
 description: Group of related buttons with consistent spacing and styling.
 published: true
-status: To Do
 priority: Normal
 category: Foundation
 hasDocs: false
+hasDemo: false
+hasComponent: false
 hero:
   brow: Components
   title: ccmButtonGroup
