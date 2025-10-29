@@ -43,6 +43,7 @@ export default defineContentConfig({
       type: 'page',
       source: {
         include: 'docs/**/*.md',
+        exclude: ['docs/components/**/*.md'],
         cwd: contentDir
       },
       schema: z.object({

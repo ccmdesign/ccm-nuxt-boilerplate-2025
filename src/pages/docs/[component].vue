@@ -72,8 +72,6 @@ useHead({
       <template #top>
         <div class="docs-breadcrumb">
           <NuxtLink to="/docs">Documentation</NuxtLink>
-          <span class="separator">/</span>
-          <NuxtLink to="/docs/components">Components</NuxtLink>
         </div>
       </template>
       <template #bottom>
@@ -109,8 +107,6 @@ useHead({
       <ccm-section size="xs">
         <div class="docs-breadcrumb">
           <NuxtLink to="/docs">Documentation</NuxtLink>
-          <span class="separator">/</span>
-          <NuxtLink to="/docs/components">Components</NuxtLink>
           <span class="separator">/</span>
           <span class="current">{{ metadata.displayName }}</span>
         </div>

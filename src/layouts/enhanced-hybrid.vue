@@ -200,7 +200,8 @@ const { data: allDocs } = await useAsyncData('enhanced-hybrid-docs', () => {
 
 // Computed properties
 const components = computed(() => {
-  return allDocs.value?.filter(doc => doc.path?.includes('/docs/components/')) || []
+  // Filter docs that have component implementations
+  return allDocs.value?.filter(doc => doc.hasComponent === true) || []
 })
 
 const heroAttrs = computed(() => {

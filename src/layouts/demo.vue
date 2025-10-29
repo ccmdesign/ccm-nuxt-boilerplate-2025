@@ -79,7 +79,8 @@ const { data: allDocs } = await useAsyncData('demo-docs', () => {
 
 // Filter for components
 const components = computed(() => {
-  return allDocs.value?.filter(doc => doc.path?.includes('/docs/components/')) || []
+  // Filter docs that have component implementations
+  return allDocs.value?.filter(doc => doc.hasComponent === true) || []
 })
 
 // Get current component doc based on route path

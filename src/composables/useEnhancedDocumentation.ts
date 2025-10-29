@@ -71,7 +71,7 @@ export const useEnhancedDocumentation = async (options: {
   const demoPath = computed(() => {
     if (!doc.value) return null
     const slug = contentSlug || route.path.split('/').pop()
-    return `/docs/components/${slug}`
+    return `/docs/${slug}`
   })
 
   // Status helpers
