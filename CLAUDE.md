@@ -84,7 +84,9 @@ When implementing features, follow the **composition-first** approach:
 4. **Never hardcode** colors, spacing, or typography values
 
 **Quick Reference:**
-- **13 DS components available**: ccmButton, ccmCard, ccmChip, ccmFormField, ccmToggleButton, ccmMenu, ccmMenuItem, ccmMenuButton, ccmSection, ccmHero, ccmTopbar, ccmFooter, ccmByLine
+- **DS components**: All available components are in [`src/components/ds/`](src/components/ds/) - each prefixed with `ccm`
+- **Component demos**: Interactive demos at [`src/pages/docs/`](src/pages/docs/)
+- **Component docs**: Official documentation in [`src/content/docs/components/`](src/content/docs/components/)
 - **Utility classes**: Spacing (`.padding-block\:m`), colors (`.color\:primary`), typography (`.font-size\:1`)
 - **Design tokens**: 800+ tokens for colors, spacing, typography (use semantic tokens first: `--color-primary`, `--space-m`)
 - **Composables**: `useContentStream()`, `useContentItem()`, `useSlugify()`
@@ -99,12 +101,12 @@ When implementing features, follow the **composition-first** approach:
 When creating or updating components in `src/components/ds/`:
 
 1. **ALWAYS review** [Component Standards](src/content/docs/guidelines/component-standards.md) before starting
-2. **ALWAYS validate** against all 8 standards before completing
+2. **ALWAYS validate** against all 10 standards before completing
 3. Reference [Component Design Decisions](src/content/docs/guidelines/component-design-decisions.md) for context
 4. For systematic migrations, consult `_process/spec-drafts/component-migration-checklist.md`
 
 **Non-negotiable requirements:**
-- All 8 standards MUST be met (CSS variable naming, style binding, design token integration, etc.)
+- All 10 standards MUST be met (CSS variable naming, style binding, design token integration, slot naming, etc.)
 - No exceptions without documented justification
 - Review checklist at end of standards doc must pass
 
@@ -138,6 +140,24 @@ When creating or updating components in `src/components/ds/`:
 - Archived documentation: `_process/_archives/`
 - Spec templates: `_process/_templates/`
 - When expanding scope, document in relevant spec files under `_process/spec-drafts/`
+
+## Shared Knowledge Base
+
+This project includes a comprehensive shared knowledge base for all AI agents in `.ai/`:
+
+**Essential Reading:**
+- [`.ai/README.md`](.ai/README.md) - Navigation guide and overview
+- [`.ai/architecture.md`](.ai/architecture.md) - Repository structure and navigation
+- [`.ai/component-system.md`](.ai/component-system.md) - Component standards and development
+- [`.ai/styling.md`](.ai/styling.md) - CUBE CSS and design tokens
+- [`.ai/workflows.md`](.ai/workflows.md) - Development workflows and processes
+- [`.ai/commands.md`](.ai/commands.md) - Complete command reference
+- [`.ai/testing.md`](.ai/testing.md) - Testing approach and organization
+
+**Templates:**
+- [`.ai/templates/`](.ai/templates/) - Templates for commands, skills, and agent instructions
+
+**Always reference `.ai/` files first** for project-wide knowledge and consistency.
 
 ## Claude Skills
 
@@ -194,7 +214,7 @@ Generate comprehensive demo pages:
 **Date**: 2025-10-22
 
 **Key Issues Fixed:**
-1. ✅ Corrected directory references (`_process/` instead of `specs/`)
+1. ✅ Corrected directory references (now uses `_process/`)
 2. ✅ Updated commands to reflect actual package.json scripts
 3. ✅ Clarified actual content structure vs. configured collections
 4. ✅ Added token validation commands (`validate:tokens`, `validate:tokens:fix`)

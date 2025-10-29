@@ -2,6 +2,28 @@
 
 This document provides essential guidelines for AI agents and developers working on this Nuxt 3 project.
 
+## Shared Knowledge Base
+
+**⚠️ IMPORTANT**: All AI agents should first reference the comprehensive shared knowledge base in `.ai/`:
+
+**Essential Reading:**
+- [`.ai/README.md`](.ai/README.md) - Navigation guide and overview
+- [`.ai/architecture.md`](.ai/architecture.md) - Repository structure and navigation
+- [`.ai/component-system.md`](.ai/component-system.md) - Component standards and development
+- [`.ai/styling.md`](.ai/styling.md) - CUBE CSS and design tokens
+- [`.ai/workflows.md`](.ai/workflows.md) - Development workflows and processes
+- [`.ai/commands.md`](.ai/commands.md) - Complete command reference
+- [`.ai/testing.md`](.ai/testing.md) - Testing approach and organization
+
+**Templates:**
+- [`.ai/templates/`](.ai/templates/) - Templates for commands, skills, and agent instructions
+
+**Agent-Specific Instructions:**
+- [CLAUDE.md](CLAUDE.md) - Claude Code specific guidance
+- [GEMINI.md](GEMINI.md) - Gemini specific instructions
+
+**Always reference `.ai/` files first** for project-wide knowledge and consistency.
+
 ## Project Structure
 
 All application code lives under `src/`:
@@ -36,6 +58,7 @@ npm run build       # Production build → .output/
 npm run generate    # Static site generation → dist/
 npm run preview     # Serve production build
 npm run postinstall # Regenerate types (nuxt prepare)
+npm run typecheck   # TypeScript type checking
 ```
 
 **Quality Assurance:**
@@ -47,6 +70,7 @@ npm run lint:css                 # Lint CSS/Vue styles
 npm run lint:css:fix             # Auto-fix CSS issues
 npm run validate:tokens          # Check design token consistency
 npm run validate:tokens:fix      # Auto-fix token issues
+npm run validate:ai-instructions # Validate AI agent instructions
 ```
 
 ## Coding Standards
@@ -67,7 +91,7 @@ npm run validate:tokens:fix      # Auto-fix token issues
 - Layer order: reset → defaults → tokens → themes → components → utils → overrides
 - Component variables: `--_ccm-{component}-{property}`
 - Reference semantic tokens over primitives
-- See [Component Standards](../../src/content/docs/components/component-standards.md)
+- See [Component Standards](src/content/docs/guidelines/component-standards.md)
 
 ## Testing
 
@@ -105,7 +129,9 @@ Content powered by `@nuxt/content`:
 2. `npx eslint src --ext .ts,.vue` passes
 3. `npm run lint:css` passes
 4. `npm run validate:tokens` passes (if touching tokens)
-5. `npm run build && npm run preview` works
+5. `npm run typecheck` passes
+6. `npm run validate:ai-instructions` passes
+7. `npm run build && npm run preview` works
 
 ## Configuration
 
