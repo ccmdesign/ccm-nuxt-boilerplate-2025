@@ -39,34 +39,96 @@
 <script setup>
 import { computed } from 'vue'
 
+/**
+ * Hero section component for page headers and landing sections.
+ *
+ * A flexible banner component that provides structured slots for top navigation, main content,
+ * and bottom metadata. Supports multiple layout variants (default, minimal, full-screen) and
+ * size-based spacing. Uses semantic HTML with role="banner" for accessibility.
+ *
+ * Default variant uses 16:7 aspect ratio. Minimal removes aspect ratio constraints.
+ * Full-screen variant stretches to 100vh for immersive landing experiences.
+ *
+ * @component ccmHero
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmHero
+ *   brow="Welcome"
+ *   title="Hero Title"
+ *   tagline="A compelling tagline that captures attention"
+ * />
+ *
+ * @example With Slots
+ * <ccmHero>
+ *   <template #top-bar>
+ *     <ccm-topbar />
+ *   </template>
+ *   <template #top>
+ *     <nav>Breadcrumbs</nav>
+ *   </template>
+ *   <h1>Custom Heading</h1>
+ *   <template #bottom>
+ *     <ccm-byline author="John Doe" date="2025-01-01" />
+ *   </template>
+ * </ccmHero>
+ *
+ * @example Variants
+ * <ccmHero variant="default" title="Default Hero" />
+ * <ccmHero variant="minimal" title="Minimal Hero" />
+ * <ccmHero variant="full-screen" title="Full Screen Hero" />
+ *
+ * @example Custom Background
+ * <ccmHero
+ *   title="Custom Background"
+ *   backgroundColor="color-secondary"
+ * />
+ *
+ * @example Size Variations
+ * <ccmHero size="s" title="Small Padding" />
+ * <ccmHero size="m" title="Medium Padding" />
+ * <ccmHero size="l" title="Large Padding" />
+ *
+ * @example Hidden Sections
+ * <ccmHero hide-top title="No Top Section" />
+ * <ccmHero hide-bottom title="No Bottom Section" />
+ */
+
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 const props = defineProps({
   // Content props
+  /** Optional eyebrow text displayed above the main title. Renders as h4 when provided. */
   brow: {
     type: String,
     default: ''
   },
+  /** Main hero heading text. Renders as h1 when provided. Falls back to default slot if not provided. */
   title: {
     type: String,
     default: ''
   },
+  /** Supporting tagline text displayed below the title. Renders as h3 when provided. */
   tagline: {
     type: String,
     default: ''
   },
 
   // Visual props
+  /** Custom background color using CSS custom property name (without -- prefix). Overrides default background. */
   backgroundColor: {
     type: String,
     default: ''
   },
+  /** Padding size following the s/m/l/xl scale. Controls vertical padding via --space-{size} token. Valid values: s, m, l, xl */
   size: {
     type: String,
     default: 'l'
   },
+  /** Layout variant affecting aspect ratio and height. Valid values: default (16:7 aspect), minimal (auto height), full-screen (100vh) */
   variant: {
     type: String,
     default: 'default',
@@ -74,10 +136,12 @@ const props = defineProps({
   },
 
   // Behavior props
+  /** Hide the top section (top-bar and top slots). When true, top navigation and related content is hidden. */
   hideTop: {
     type: Boolean,
     default: false
   },
+  /** Hide the bottom section (bottom slot). When true, bottom metadata and CTAs are hidden. Defaults to true. */
   hideBottom: {
     type: Boolean,
     default: true

@@ -19,6 +19,7 @@
 
     <!-- Input wrapper with slot -->
     <div class="ccm-form-field__input-wrapper">
+      <!-- Default slot: place input/textarea/select here. Receives scoped bindings { inputProps, labelProps, fieldState } -->
       <slot v-bind="slotBindings">
         <!-- Fallback: Default text input for graceful degradation -->
         <input
@@ -34,6 +35,7 @@
         :data-state="validationState"
         aria-hidden="true"
       >
+        <!-- Named slot `icon`: replace default state icon (✓ ✕ ⚠) -->
         <slot name="icon">
           <template v-if="validationState === 'success'">✓</template>
           <template v-else-if="validationState === 'error'">✕</template>
@@ -86,28 +88,87 @@
 <script setup>
 import { computed } from 'vue'
 
+/**
+ * Slot-first form field wrapper with labels, validation messages, and a11y wiring.
+ *
+ * Wraps any input/textarea/select via the default slot and provides automatic
+ * label association, aria-describedby wiring for help/validation messages, and
+ * consistent styles across sizes and validation states. Gracefully degrades by
+ * rendering a default text input when no slot content is provided.
+ *
+ * @component ccmFormField
+ * @category ds-form
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmFormField label="Name" helpText="Your full legal name" />
+ *
+ * @example With Scoped Slot
+ * <ccmFormField label="Email" v-slot="{ inputProps }">
+ *   <input v-bind="inputProps" type="email" required />
+ * </ccmFormField>
+ *
+ * @example Validation States
+ * <ccmFormField label="Username" validationState="success" successMessage="Looks good" />
+ * <ccmFormField label="Username" validationState="error" errorMessage="Already taken" />
+ * <ccmFormField label="Username" validationState="warning" warningMessage="Uncommon pattern" />
+ *
+ * @example Label Positions
+ * <ccmFormField label="Agree to terms" labelPosition="inline" v-slot="{ inputProps }">
+ *   <input v-bind="inputProps" type="checkbox" />
+ * </ccmFormField>
+ * <ccmFormField label="Search" labelPosition="hidden" v-slot="{ inputProps }">
+ *   <input v-bind="inputProps" type="search" aria-label="Search" />
+ * </ccmFormField>
+ *
+ * @example Sizes
+ * <ccmFormField label="Small" size="s" />
+ * <ccmFormField label="Medium" size="m" />
+ * <ccmFormField label="Large" size="l" />
+ * <ccmFormField label="XL" size="xl" />
+ *
+ * @example Custom Icon Slot
+ * <ccmFormField label="Phone" validationState="success" v-slot="{ inputProps }">
+ *   <input v-bind="inputProps" type="tel" />
+ *   <template #icon>
+ *     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/></svg>
+ *   </template>
+ * </ccmFormField>
+ */
+
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 const props = defineProps({
   // Structural props
+  /** Custom element id for the input. If omitted, a stable id is auto-generated and associated with the label. */
   id: { type: String, default: null },
+  /** Label placement. Valid values: top (default), inline, hidden */
   labelPosition: { type: String, default: 'top' },
 
   // Content props
+  /** Visible label text. When labelPosition="hidden", keep for a11y but hide visually; also consider aria-label on the input. */
   label: { type: String, default: '' },
+  /** Helper text shown only in the default validation state. Included in aria-describedby. */
   helpText: { type: String, default: '' },
+  /** Error message shown when validationState="error". Included in aria-describedby and sets aria-invalid. */
   errorMessage: { type: String, default: '' },
+  /** Success message shown when validationState="success". Included in aria-describedby. */
   successMessage: { type: String, default: '' },
+  /** Warning message shown when validationState="warning". Included in aria-describedby. */
   warningMessage: { type: String, default: '' },
 
   // Visual props
+  /** Control spacing and typography scale. Valid values: s, m, l, xl */
   size: { type: String, default: 'm' },
+  /** Visual and a11y state. Valid values: default, success, error, warning */
   validationState: { type: String, default: 'default' },
 
   // Behavior props
+  /** Adds a visual asterisk in the label. Use native required on the input to enforce validation. */
   required: { type: Boolean, default: false },
+  /** Toggle the inline validation icon for non-default states. */
   showValidationIcon: { type: Boolean, default: true }
 })
 

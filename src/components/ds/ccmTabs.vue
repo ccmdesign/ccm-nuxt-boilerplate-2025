@@ -28,6 +28,7 @@
         </template>
         
         <!-- Priority 2: User-provided navigation slot -->
+        <!-- Custom navigation slot. Should contain <li> elements with <ccmButton> or other interactive elements. -->
         <template v-else-if="hasNavigationSlot">
           <slot name="navigation" />
         </template>
@@ -64,6 +65,7 @@
       </template>
       
       <!-- Slot content -->
+      <!-- Custom content slot. Should contain <section> elements, one per tab. Sections can have data-label, id, or name attributes for auto-generated navigation labels. -->
       <template v-else>
         <slot name="content" />
       </template>
@@ -74,6 +76,67 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch, useSlots } from 'vue'
 import type { PropType } from 'vue'
+
+/**
+ * Tabs component following all 10 Component Standards.
+ *
+ * A flexible tabs component that supports three configuration modes: JSON tabs prop,
+ * custom navigation/content slots, or auto-generated fallback navigation from content sections.
+ * Provides full keyboard navigation (Arrow keys, Home, End, Enter/Space) and comprehensive
+ * ARIA attributes for accessibility.
+ *
+ * Supports disabled tabs, external link detection, and programmatic tab selection.
+ * Style-agnostic design relies on CSS variables for visual customization.
+ *
+ * @component ccmTabs
+ * @category molecule
+ * @standards all-10
+ *
+ * @example JSON Tabs
+ * <ccmTabs
+ *   :tabs="[
+ *     { label: 'Tab 1', content: '<p>Content 1</p>' },
+ *     { label: 'Tab 2', content: '<p>Content 2</p>' },
+ *     { label: 'Tab 3', content: '<p>Content 3</p>' }
+ *   ]"
+ * />
+ *
+ * @example With Slots
+ * <ccmTabs>
+ *   <template #navigation>
+ *     <li><ccmButton variant="link">Tab 1</ccmButton></li>
+ *     <li><ccmButton variant="link">Tab 2</ccmButton></li>
+ *   </template>
+ *   <template #content>
+ *     <section>Content 1</section>
+ *     <section>Content 2</section>
+ *   </template>
+ * </ccmTabs>
+ *
+ * @example Auto-Generated Navigation
+ * <ccmTabs>
+ *   <template #content>
+ *     <section data-label="First Tab">Content 1</section>
+ *     <section id="second-tab">Content 2</section>
+ *     <section>Content 3</section>
+ *   </template>
+ * </ccmTabs>
+ *
+ * @example With Default Tab
+ * <ccmTabs
+ *   :tabs="tabs"
+ *   :defaultTab="1"
+ * />
+ *
+ * @example Disabled Tab
+ * <ccmTabs
+ *   :tabs="[
+ *     { label: 'Tab 1', content: '<p>Content 1</p>' },
+ *     { label: 'Tab 2', content: '<p>Content 2</p>', disabled: true },
+ *     { label: 'Tab 3', content: '<p>Content 3</p>' }
+ *   ]"
+ * />
+ */
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
@@ -90,15 +153,25 @@ interface TabData {
 
 const props = defineProps({
   // Structural props
+  /** Index of the initially active tab (0-based). Defaults to 0 (first tab). */
   defaultTab: { type: Number, default: 0 },
 
   // Accessibility props
+  /** ARIA label for the tablist element. Provides accessible name for screen readers. Defaults to 'Tabs'. */
   ariaLabel: { type: String, default: 'Tabs' },
 
-  // New JSON props support
+  // Content props
+  /**
+   * Array of tab objects for JSON-based configuration. Each tab object: { id?: string, label: string, content: string, name?: string, disabled?: boolean }.
+   * When provided, automatically generates navigation and content panels. Takes priority over slots.
+   * If null, component uses navigation/content slots or auto-generates navigation from content sections.
+   */
   tabs: { type: Array as PropType<TabData[]>, default: null }
 })
 
+/**
+ * Emitted when the active tab changes. Provides the new tab index (0-based).
+ */
 const emit = defineEmits(['change'])
 
 // Get slots for checking content

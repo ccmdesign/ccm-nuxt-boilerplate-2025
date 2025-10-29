@@ -4,7 +4,7 @@
     class="ccm-menu-button"
     :style="cssVars"
   >
-    <!-- Scoped slot for full control -->
+    <!-- Default slot: Provides full control over button and menu rendering. Receives scoped props: buttonProps, menuProps, isOpen, open, close, toggle -->
     <slot
       :buttonProps="buttonProps"
       :menuProps="menuProps"
@@ -21,9 +21,11 @@
         :variant="variant"
         :size="size"
       >
+        <!-- Trigger slot: Custom content for the button trigger. Falls back to label prop if empty. -->
         <slot name="trigger">
           {{ label }}
         </slot>
+        <!-- Icon slot: Custom icon displayed after trigger content. Defaults to dropdown arrow (▾). -->
         <span class="ccm-menu-button__icon" aria-hidden="true">
           <slot name="icon">▾</slot>
         </span>
@@ -34,6 +36,7 @@
         class="ccm-menu-button__menu-wrapper"
         :data-placement="placement"
       >
+        <!-- Menu slot: Custom menu content. Receives menuProps (onClose, onSelect, placement, buttonRef, size). Typically contains ccmMenu and ccmMenuItem components. -->
         <slot name="menu" v-bind="menuProps">
           <!-- Functional default: empty menu -->
           <div role="menu" class="ccm-menu">
@@ -48,27 +51,123 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, provide, nextTick } from 'vue'
 
+/**
+ * Menu button component combining trigger button with dropdown menu functionality.
+ *
+ * A flexible menu button component that provides a button trigger with an associated
+ * dropdown menu. Supports full keyboard navigation, ARIA attributes, and click-outside
+ * closing behavior. Can be used with default slot for full control or named slots
+ * (trigger, menu, icon) for customization.
+ *
+ * Works seamlessly with ccmMenu and ccmMenuItem components. Placement options allow
+ * positioning the menu relative to the trigger button. Fully accessible with proper
+ * focus management and keyboard support following WAI-ARIA patterns.
+ *
+ * @component ccmMenuButton
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmMenuButton label="Actions">
+ *   <template #menu>
+ *     <ccmMenu>
+ *       <ccmMenuItem>Edit</ccmMenuItem>
+ *       <ccmMenuItem>Delete</ccmMenuItem>
+ *       <ccmMenuItem>Share</ccmMenuItem>
+ *     </ccmMenu>
+ *   </template>
+ * </ccmMenuButton>
+ *
+ * @example Variants
+ * <ccmMenuButton variant="primary" label="Primary Menu" />
+ * <ccmMenuButton variant="secondary" label="Secondary Menu" />
+ * <ccmMenuButton variant="ghost" label="Ghost Menu" />
+ *
+ * @example Sizes
+ * <ccmMenuButton size="s" label="Small" />
+ * <ccmMenuButton size="m" label="Medium" />
+ * <ccmMenuButton size="l" label="Large" />
+ *
+ * @example Custom Trigger Content
+ * <ccmMenuButton>
+ *   <template #trigger>
+ *     <Icon name="more-vertical" />
+ *     More Options
+ *   </template>
+ *   <template #menu>
+ *     <ccmMenu>
+ *       <ccmMenuItem>Option 1</ccmMenuItem>
+ *       <ccmMenuItem>Option 2</ccmMenuItem>
+ *     </ccmMenu>
+ *   </template>
+ * </ccmMenuButton>
+ *
+ * @example Placement Options
+ * <ccmMenuButton placement="bottom-start" label="Bottom Start" />
+ * <ccmMenuButton placement="bottom-end" label="Bottom End" />
+ * <ccmMenuButton placement="top-start" label="Top Start" />
+ * <ccmMenuButton placement="top-end" label="Top End" />
+ *
+ * @example With Custom Icon
+ * <ccmMenuButton label="Menu">
+ *   <template #icon>
+ *     <Icon name="chevron-down" />
+ *   </template>
+ *   <template #menu>
+ *     <ccmMenu>
+ *       <ccmMenuItem>Item 1</ccmMenuItem>
+ *     </ccmMenu>
+ *   </template>
+ * </ccmMenuButton>
+ *
+ * @example Default Open State
+ * <ccmMenuButton default-open label="Always Open" />
+ *
+ * @example Keep Open on Select
+ * <ccmMenuButton :close-on-select="false" label="Stay Open">
+ *   <template #menu>
+ *     <ccmMenu>
+ *       <ccmMenuItem>Item 1</ccmMenuItem>
+ *       <ccmMenuItem>Item 2</ccmMenuItem>
+ *     </ccmMenu>
+ *   </template>
+ * </ccmMenuButton>
+ */
+
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 const props = defineProps({
   // Content props
+  /** Button text label displayed in the trigger. Used as fallback when trigger slot is empty. */
   label: { type: String, default: 'Menu' },
 
   // Visual props
+  /** Button size following the s/m/l scale. Controls padding, font size, and menu spacing. Valid values: s, m, l */
   size: { type: String, default: 'm' },
+  /** Visual style variant for the button trigger. Valid values: default, primary, secondary, ghost */
   variant: { type: String, default: 'default' },
+  /** Menu placement relative to the trigger button. Controls positioning via CSS. Valid values: bottom-start, bottom-end, top-start, top-end */
   placement: { type: String, default: 'bottom-start' },
 
   // Behavior props
+  /** Whether to automatically close the menu when a menu item is selected. When false, menu remains open after selection. */
   closeOnSelect: { type: Boolean, default: true },
+  /** Whether the menu starts in an open state when the component mounts. Useful for controlled menus or default-open scenarios. */
   defaultOpen: { type: Boolean, default: false },
 
   // Accessibility props
+  /** ARIA label for the trigger button. Overrides label prop for screen readers. Falls back to label prop if not provided. */
   ariaLabel: { type: String, default: null }
 })
 
+/**
+ * Events emitted by the component.
+ * - open: Emitted when the menu opens
+ * - close: Emitted when the menu closes
+ * - select: Emitted when a menu item is selected (payload: selected value)
+ */
 const emit = defineEmits(['open', 'close', 'select'])
 
 // State

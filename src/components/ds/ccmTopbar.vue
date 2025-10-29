@@ -15,6 +15,42 @@
 </template>
 
 <script setup>
+/**
+ * Topbar navigation component providing site header with logo and main navigation.
+ *
+ * A horizontal navigation bar component that displays the site logo/branding on the left
+ * and primary navigation links on the right. Uses CUBE CSS cluster utility for flexible
+ * layout. Includes semantic HTML with proper navigation role for accessibility.
+ *
+ * The logo slot allows custom branding content, defaulting to a site name link. Navigation
+ * menu items use semantic link styling with hover states. Designed to work seamlessly
+ * within layout components like ccmHero or standalone in page headers.
+ *
+ * @component ccmTopbar
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmTopbar />
+ *
+ * @example Custom Logo
+ * <ccmTopbar>
+ *   <template #logo>
+ *     <nuxt-link to="/">
+ *       <img src="/logo.svg" alt="Site Logo" />
+ *     </nuxt-link>
+ *   </template>
+ * </ccmTopbar>
+ *
+ * @example In Hero Layout
+ * <ccmHero>
+ *   <template #top-bar>
+ *     <ccmTopbar />
+ *   </template>
+ *   <h1>Page Title</h1>
+ * </ccmHero>
+ */
+
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })

@@ -8,6 +8,31 @@
 </template>
 
 <script setup>
+/**
+ * Site footer component providing a consistent bottom section for pages.
+ *
+ * Renders a simple, token-driven footer area with configurable padding size and
+ * background color via design tokens. Uses CUBE CSS conventions and semantic
+ * tokens for theming. Intended as a base footer wrapper to compose richer
+ * footer content as the design system evolves.
+ *
+ * @component ccmFooter
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmFooter />
+ *
+ * @example Sizes
+ * <div>
+ *   <ccmFooter size="s" />
+ *   <ccmFooter size="m" />
+ *   <ccmFooter size="l" />
+ * </div>
+ *
+ * @example Custom Background (Design Token)
+ * <ccmFooter backgroundColor="color-neutral-950" />
+ */
 import { computed } from 'vue'
 
 defineOptions({
@@ -16,10 +41,20 @@ defineOptions({
 
 const props = defineProps({
   // Visual props
+  /**
+   * Background color token name (without var()). When provided, the footer
+   * background will use the CSS variable `--<token>` via `var(--<token>)`.
+   * Examples: `color-neutral-950`, `color-primary-tint-20`.
+   * Default `transparent` leaves background unchanged.
+   */
   backgroundColor: {
     type: String,
     default: 'transparent'
   },
+  /**
+   * Vertical padding size scale applied via CSS variables.
+   * Valid values: `xs`, `s`, `m`, `l`, `xl`, `2xl`, `3xl`.
+   */
   size: {
     type: String,
     default: 'l'

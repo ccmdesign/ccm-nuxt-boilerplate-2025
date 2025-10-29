@@ -13,17 +13,17 @@
     :to="to"
     @click="handleClick"
   >
-    <!-- Icon before label -->
+    <!-- Slot: icon-before — Leading icon/content rendered before the label. -->
     <span v-if="iconBefore || $slots['icon-before']" class="ccm-chip__icon">
       <slot name="icon-before">{{ iconBefore }}</slot>
     </span>
 
-    <!-- Label content -->
+    <!-- Slot: default — Label content. Falls back to `label` prop when empty. -->
     <span class="ccm-chip__label">
       <slot>{{ label }}</slot>
     </span>
 
-    <!-- Icon after label / Dismiss button -->
+    <!-- Slot: icon-after — Trailing icon/content. Replaced by dismiss button when `dismissible`. -->
     <span v-if="dismissible || iconAfter || $slots['icon-after']" class="ccm-chip__icon">
       <slot name="icon-after">
         <button
@@ -42,6 +42,51 @@
 </template>
 
 <script setup>
+/**
+ * Compact label component for status, taxonomy, and quick actions.
+ *
+ * A versatile chip/badge that supports three visual variants, semantic colors,
+ * and sizes. It can behave as static text, a button, or a link. Optional
+ * leading/trailing icons and a built-in dismiss affordance are available. Uses
+ * design tokens for consistent spacing, typography, and color across themes.
+ *
+ * Use for inline metadata, filters, tag lists, and light-weight actions. Favor
+ * `ccmButton` when the primary intent is an action rather than annotation.
+ *
+ * @component ccmChip
+ * @category atom
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmChip label="Design" />
+ *
+ * @example With Icons
+ * <ccmChip>
+ *   <template #icon-before>🏷️</template>
+ *   Tagged
+ *   <template #icon-after>↗</template>
+ * </ccmChip>
+ *
+ * @example Variants and Colors
+ * <div style="display:flex;gap:8px;flex-wrap:wrap">
+ *   <ccmChip variant="filled" color="primary" label="Primary" />
+ *   <ccmChip variant="outlined" color="success" label="Success" />
+ *   <ccmChip variant="minimal" color="warning" label="Warning" />
+ * </div>
+ *
+ * @example Sizes
+ * <div style="display:flex;gap:8px;align-items:center">
+ *   <ccmChip size="xs" label="XS" />
+ *   <ccmChip size="s" label="S" />
+ *   <ccmChip size="m" label="M" />
+ * </div>
+ *
+ * @example Dismissible / Interactive
+ * <ccmChip dismissible interactive label="Remove me" />
+ *
+ * @example As Link
+ * <ccmChip to="/docs/components" label="Docs" />
+ */
 import { computed } from 'vue'
 
 // Environment-based inheritAttrs
@@ -50,30 +95,90 @@ defineOptions({
 })
 
 const props = defineProps({
-  // Structural props
+  /**
+   * Root HTML tag when not interactive or link.
+   * Use 'button' only when you need custom semantics; otherwise set `interactive`.
+   * Defaults to 'span'.
+   */
   is: { type: String, default: 'span' },
+
+  /**
+   * NuxtLink target. When provided, chip renders as `NuxtLink` and emits `click` on activation.
+   * Example: '/docs/components'.
+   */
   to: { type: String, default: null },
 
-  // Content props
+  /**
+   * Fallback text label if default slot is empty. Also used for `aria-label`
+   * when `ariaLabel` is not provided.
+   */
   label: { type: String, default: '' },
+
+  /**
+   * Optional inline content rendered before the label when `icon-before` slot is unused.
+   * Provide a short text/icon glyph.
+   */
   iconBefore: { type: String, default: '' },
+
+  /**
+   * Optional inline content rendered after the label when `icon-after` slot is unused.
+   * Ignored when `dismissible` is true (dismiss button is shown instead).
+   */
   iconAfter: { type: String, default: '' },
 
-  // Visual props
+  /**
+   * Visual size preset.
+   * Valid values: 'xs' | 's' | 'm'. Defaults to 'm'.
+   */
   size: { type: String, default: 'm' },
+
+  /**
+   * Visual style variant.
+   * Valid values: 'filled' | 'outlined' | 'minimal'. Defaults to 'filled'.
+   */
   variant: { type: String, default: 'filled' },
+
+  /**
+   * Semantic color token name.
+   * Valid values: 'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info'.
+   */
   color: { type: String, default: 'neutral' },
+
+  /**
+   * Custom background color token name (without leading --). When set, overrides
+   * variant/color mapping for background and uses a readable foreground.
+   * Example: 'color-brand-500'.
+   */
   customColor: { type: String, default: null },
 
-  // Accessibility props
+  /**
+   * Explicit accessible name. Falls back to `label` or null when not provided.
+   */
   ariaLabel: { type: String, default: null },
 
-  // Behavior props
+  /**
+   * When true, displays a dismiss button and emits `dismiss` on activation.
+   */
   dismissible: { type: Boolean, default: false },
+
+  /**
+   * Disables interaction and dims appearance.
+   */
   disabled: { type: Boolean, default: false },
+
+  /**
+   * Makes the chip keyboard/mouse interactive, rendering as a `button` when not a link.
+   */
   interactive: { type: Boolean, default: false }
 })
 
+/**
+ * Emitted when the dismiss control is activated.
+ * @event dismiss
+ *
+ * Emitted when the chip is activated (button/link modes only).
+ * @event click
+ */
 const emit = defineEmits(['dismiss', 'click'])
 
 // Computed component tag (span, button, or NuxtLink)
