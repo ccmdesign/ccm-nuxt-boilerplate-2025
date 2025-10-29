@@ -137,10 +137,19 @@ function formatGroupName(name: string): string {
 </template>
 
 <style scoped>
-.props-table {
-  border-radius: var(--border-radius-md);
+
+table {
+  border-width: var(--border-width-thin);
+  border-style: solid;
+  border-color: var(--color-base-tint-10);
+  border-radius: var(--radius-m);
+  border-collapse: collapse;
   overflow: hidden;
-  border: 1px solid var(--color-base);
+}
+
+th, td {
+  border-bottom: 1px solid var(--color-base-tint-10);
+  padding: var(--space-xs) var(--space-s);
 }
 
 .grouped-props {
@@ -157,30 +166,18 @@ function formatGroupName(name: string): string {
   font-size: var(--size-1);
   font-weight: var(--font-weight-bold);
   color: var(--color-primary);
-  margin: 0;
-  padding: var(--space-s) var(--space-m);
-  background-color: var(--color-background);
-  border-bottom: 1px solid var(--color-base);
-}
-
-.props-table-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--color-white);
 }
 
 .props-table-table th {
-  background-color: var(--color-background);
-  padding: var(--space-s) var(--space-m);
+  background-color: var(--color-base-tint-05);
   text-align: left;
   font-weight: var(--font-weight-bold);
   font-size: var(--size--1);
   color: var(--color-primary);
-  border-bottom: 2px solid var(--color-primary);
 }
 
 .prop-row {
-  border-bottom: 1px solid var(--color-base);
+  
 }
 
 .prop-row:last-child {

@@ -12,12 +12,14 @@
     :color="color"
     :size="size"
   >
+    <!-- Default slot for button content. Can contain text, icons, or other components. Falls back to label prop if empty. -->
     <slot>{{ label }}</slot>
   </component>
 </template>
 
 <script setup>
 import { computed, resolveComponent } from 'vue'
+import { useRouter } from '#app'
 
 /**
  * Primary button component following all 10 Component Standards.
@@ -30,7 +32,7 @@ import { computed, resolveComponent } from 'vue'
  * See Component Design Decisions for full rationale.
  *
  * @component ccmButton
- * @category ds-component
+ * @category atom
  * @standards all-10
  *
  * @example Basic Usage
@@ -66,6 +68,12 @@ import { computed, resolveComponent } from 'vue'
  *   <Icon name="plus" />
  *   Add Item
  * </ccmButton>
+ *
+ * @example Custom Background
+ * <ccmButton backgroundColor="color-accent">Custom Background</ccmButton>
+ *
+ * @example Unstyled Variant
+ * <ccmButton variant="unstyled">Unstyled Button</ccmButton>
  */
 
 defineOptions({
@@ -74,37 +82,37 @@ defineOptions({
 
 const props = defineProps({
   // Structural props
-  /** HTML tag to render when not using to/href */
+  /** HTML tag to render when not using to/href. Defaults to 'button' for standard button behavior. */
   is: { type: String, default: 'button' },
-  /** Internal route for NuxtLink navigation */
+  /** Internal route for NuxtLink navigation. When provided, renders as NuxtLink component. */
   to: { type: [String, Object], default: null },
-  /** External URL for anchor link */
+  /** External URL for anchor link. When provided, renders as <a> tag with href attribute. */
   href: { type: String, default: null },
 
   // Content props
-  /** Button text label (alternative to slot content) */
+  /** Button text label used as fallback when slot is empty. Takes precedence over slot content for accessibility. */
   label: { type: String, default: '' },
 
   // Visual props
-  /** Button size: s, m, l, xl */
+  /** Button size following the s/m/l/xl scale. Controls padding and font size. Valid values: s, m, l, xl */
   size: { type: String, default: 'm' },
-  /** Color theme: primary, secondary, base, accent, white, success, fail, warning, info */
+  /** Color theme using semantic design tokens. Valid values: primary, secondary, base, accent, white, success, fail, warning, info */
   color: { type: String, default: 'base' },
-  /** Custom background color override (CSS custom property name) */
+  /** Custom background color override using CSS custom property name (without -- prefix). Use 'transparent' for default behavior. */
   backgroundColor: { type: String, default: 'transparent' },
-  /** Visual style variant: primary, secondary, ghost, link, unstyled */
+  /** Visual style variant affecting appearance. Valid values: primary (filled), secondary (outlined), ghost (no border), link (text-only), unstyled (no styles) */
   variant: { type: String, default: 'primary' },
 
   // Accessibility props
-  /** Custom aria-label for screen readers */
+  /** Custom aria-label for screen readers. Overrides automatic label generation. Use for buttons with icon-only content. */
   ariaLabel: { type: String, default: null },
-  /** Toggle button pressed state (null = not a toggle) */
+  /** Toggle button pressed state. Set to true/false for toggle buttons, null for non-toggle buttons. Controls aria-pressed attribute. */
   isPressed: { type: Boolean, default: null },
-  /** Expandable button expanded state (null = not expandable) */
+  /** Expandable button expanded state. Set to true/false for expandable buttons, null for non-expandable buttons. Controls aria-expanded attribute. */
   isExpanded: { type: Boolean, default: null },
 
   // Behavior props
-  /** Disable the button and prevent interactions */
+  /** Disable the button and prevent all interactions. Sets aria-disabled and removes pointer events. */
   disabled: { type: Boolean, default: false }
 })
 

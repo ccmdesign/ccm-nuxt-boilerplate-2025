@@ -50,7 +50,7 @@ export default defineNuxtConfig({
   vite: {
   },
   plugins: [
-    
+
   ],
   ssr: true,
   experimental: {

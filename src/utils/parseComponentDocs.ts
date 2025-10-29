@@ -1,3 +1,7 @@
+import { readFileSync } from 'fs'
+import { resolve } from 'path'
+import { parse } from 'vue-docgen-api'
+
 export interface ComponentDoc {
   displayName: string
   description: string
@@ -24,109 +28,148 @@ export interface ExampleDoc {
   code: string
 }
 
+// Cache for development mode
+const cache = new Map<string, ComponentDoc>()
+
 export async function parseComponentDocs(componentName: string): Promise<ComponentDoc> {
-  // For now, return mock data based on the component name
-  // In a full implementation, this would parse the actual component file
-  
-  const mockData: Record<string, ComponentDoc> = {
-    ccmButton: {
-      displayName: 'ccmButton',
-      description: 'Primary button component following all 10 Component Standards. A versatile button component that supports multiple variants, sizes, and colors. Can render as button, link (NuxtLink), or anchor based on props. Includes full accessibility support with proper ARIA attributes and keyboard navigation.',
-      props: [
-        {
-          name: 'is',
-          description: 'HTML tag to render when not using to/href',
-          type: 'String',
-          required: false,
-          defaultValue: 'button'
-        },
-        {
-          name: 'to',
-          description: 'Internal route for NuxtLink navigation',
-          type: 'String | Object',
-          required: false,
-          defaultValue: 'null'
-        },
-        {
-          name: 'href',
-          description: 'External URL for anchor link',
-          type: 'String',
-          required: false,
-          defaultValue: 'null'
-        },
-        {
-          name: 'label',
-          description: 'Button text label (alternative to slot content)',
-          type: 'String',
-          required: false,
-          defaultValue: ''
-        },
-        {
-          name: 'size',
-          description: 'Button size: s, m, l, xl',
-          type: 'String',
-          required: false,
-          defaultValue: 'm'
-        },
-        {
-          name: 'color',
-          description: 'Color theme: primary, secondary, base, accent, white, success, fail, warning, info',
-          type: 'String',
-          required: false,
-          defaultValue: 'base'
-        },
-        {
-          name: 'variant',
-          description: 'Visual style variant: primary, secondary, ghost, link, unstyled',
-          type: 'String',
-          required: false,
-          defaultValue: 'primary'
-        },
-        {
-          name: 'disabled',
-          description: 'Disable the button and prevent interactions',
-          type: 'Boolean',
-          required: false,
-          defaultValue: 'false'
-        }
-      ],
-      examples: [
-        {
-          title: 'Basic Usage',
-          code: '<ccmButton>Click me</ccmButton>'
-        },
-        {
-          title: 'Variants',
-          code: '<ccmButton variant="primary">Primary</ccmButton>\n<ccmButton variant="secondary">Secondary</ccmButton>\n<ccmButton variant="ghost">Ghost</ccmButton>'
-        },
-        {
-          title: 'Sizes',
-          code: '<ccmButton size="s">Small</ccmButton>\n<ccmButton size="m">Medium</ccmButton>\n<ccmButton size="l">Large</ccmButton>'
-        },
-        {
-          title: 'Colors',
-          code: '<ccmButton color="primary">Primary</ccmButton>\n<ccmButton color="success">Success</ccmButton>\n<ccmButton color="warning">Warning</ccmButton>'
-        }
-      ],
+  // Check cache first (development mode)
+  if (cache.has(componentName)) {
+    return cache.get(componentName)!
+  }
+
+  try {
+    // Try different filename variations
+    const possibleNames = [
+      componentName,                    // as-is (ccmButton)
+      componentName.charAt(0).toUpperCase() + componentName.slice(1), // capitalize first letter
+      componentName.replace(/-([a-z])/g, (g) => g[1].toUpperCase()), // kebab to Pascal (ccm-button -> ccmButton)
+    ]
+    
+    let componentPath = null
+    let parsed = null
+    
+    for (const name of possibleNames) {
+      const path = resolve(process.cwd(), 'src/components/ds', `${name}.vue`)
+      try {
+        // Check if file exists by trying to read it
+        readFileSync(path)
+        componentPath = path
+        parsed = await parse(componentPath)
+        break
+      } catch {
+        // File doesn't exist, try next variation
+        continue
+      }
+    }
+    
+    if (!parsed) {
+      throw new Error(`Component file not found for: ${componentName}`)
+    }
+    
+    // Extract custom tags
+    const customTags = extractCustomTags(parsed.tags || {})
+    
+    // Transform props
+    const props = parsed.props?.map(prop => ({
+      name: prop.name,
+      description: prop.description || '',
+      type: formatType(prop.type),
+      required: prop.required || false,
+      defaultValue: prop.defaultValue?.value
+    })) || []
+
+    // Transform examples
+    const examples = customTags.examples || []
+
+    // Build component doc
+    const componentDoc: ComponentDoc = {
+      displayName: parsed.displayName || componentName,
+      description: parsed.description || '',
+      props,
+      examples,
       tags: {
-        component: 'ccmButton',
+        component: customTags.component,
+        category: customTags.category,
+        standards: customTags.standards
+      }
+    }
+
+    // Cache the result
+    cache.set(componentName, componentDoc)
+    
+    return componentDoc
+  } catch (error) {
+    console.error(`Failed to parse component ${componentName}:`, error)
+    
+    // Return fallback data
+    return {
+      displayName: componentName,
+      description: `Component documentation for ${componentName}`,
+      props: [],
+      examples: [],
+      tags: {
+        component: componentName,
         category: 'ds-component',
         standards: 'all-10'
       }
     }
   }
+}
 
-  const componentData = mockData[componentName] || {
-    displayName: componentName,
-    description: `Component documentation for ${componentName}`,
-    props: [],
-    examples: [],
-    tags: {
-      component: componentName,
-      category: 'ds-component',
-      standards: 'all-10'
-    }
+function extractCustomTags(tags: Record<string, any[]>): {
+  component?: string
+  category?: string
+  standards?: string
+  examples: ExampleDoc[]
+} {
+  const result: {
+    component?: string
+    category?: string
+    standards?: string
+    examples: ExampleDoc[]
+  } = {
+    examples: []
   }
 
-  return componentData
+  // Extract standard tags
+  if (tags.component) {
+    result.component = tags.component[0]?.description
+  }
+  
+  if (tags.category) {
+    result.category = tags.category[0]?.description
+  }
+  
+  if (tags.standards) {
+    result.standards = tags.standards[0]?.description
+  }
+
+  // Extract examples
+  if (tags.example) {
+    result.examples = tags.example.map((example: any) => ({
+      title: example.title || 'Example',
+      description: example.description,
+      code: example.code || example.description || ''
+    }))
+  }
+
+  return result
+}
+
+function formatType(type: any): string {
+  if (!type) return 'unknown'
+  
+  if (type.name) {
+    if (type.name === 'Array') {
+      return `${type.name}<${type.elements?.map((e: any) => e.name).join(' | ') || 'any'}>`
+    }
+    
+    if (type.name === 'union') {
+      return type.elements?.map((e: any) => e.name).join(' | ') || 'unknown'
+    }
+    
+    return type.name
+  }
+  
+  return 'unknown'
 }

@@ -72,7 +72,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick, watch, useSlots, PropType } from 'vue'
+import { ref, computed, onMounted, nextTick, watch, useSlots } from 'vue'
+import type { PropType } from 'vue'
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true

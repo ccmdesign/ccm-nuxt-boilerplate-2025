@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { parseComponentDocs, type ComponentDoc } from '~/utils/parseComponentDocs'
+import type { ComponentDoc } from '~/utils/parseComponentDocs'
 
 const route = useRoute()
 const componentName = route.params.component as string
 
-// Parse component using vue-docgen-api
-const metadata = ref<ComponentDoc | null>(null)
-const error = ref<string | null>(null)
-const loading = ref(true)
+// Fetch component docs from API
+const { data: metadata, error: fetchError, pending: loading } = await useFetch<ComponentDoc>(
+  `/api/component-docs/${componentName}`
+)
+
+const error = computed(() => fetchError.value?.message || null)
 
 // Tab state
 const activeTab = ref(0)
@@ -15,15 +17,15 @@ const activeTab = ref(0)
 // Tab configuration
 const tabConfig = computed(() => {
   if (!metadata.value) return []
-  
+
   const tabs = []
-  
+
   // Code tab
   tabs.push({
     id: 'code',
     label: 'Code'
   })
-  
+
   // Docs tab
   if (metadata.value.props.length > 0) {
     tabs.push({
@@ -31,7 +33,7 @@ const tabConfig = computed(() => {
       label: 'Docs'
     })
   }
-  
+
   // Example tab
   if (metadata.value.examples.length > 0) {
     tabs.push({
@@ -39,17 +41,9 @@ const tabConfig = computed(() => {
       label: 'Example'
     })
   }
-  
+
   return tabs
 })
-
-try {
-  metadata.value = await parseComponentDocs(componentName)
-} catch (err) {
-  error.value = err instanceof Error ? err.message : 'Failed to load component documentation'
-} finally {
-  loading.value = false
-}
 
 // SEO meta
 useHead({
@@ -67,13 +61,10 @@ useHead({
   <div class="component-docs">
     <!-- Loading State -->
     <ccmHero v-if="loading" title="Loading..." tagline="Component documentation is loading">
-      <template #top>
-        <div class="docs-breadcrumb">
-          <NuxtLink to="/docs">Documentation</NuxtLink>
-          <span class="separator">/</span>
-          <NuxtLink to="/docs/components">Components</NuxtLink>
-        </div>
-      </template>
+      <hgroup>
+        <h1>Loading...</h1>
+        <p>Component documentation is loading</p>
+      </hgroup>
     </ccmHero>
 
     <!-- Error State -->
@@ -95,20 +86,14 @@ useHead({
     <template v-else-if="metadata">
       <!-- Hero Header -->
       <ccmHero 
-        :title="metadata.displayName" 
-        :tagline="metadata.description"
-        :brow="`${metadata.tags.category} ${metadata.tags.standards ? '• ' + metadata.tags.standards : ''}`"
         backgroundColor="color-primary-tint-20"
       >
-        <template #top>
-          <div class="docs-breadcrumb">
-            <NuxtLink to="/docs">Documentation</NuxtLink>
-            <span class="separator">/</span>
-            <NuxtLink to="/docs/components">Components</NuxtLink>
-            <span class="separator">/</span>
-            <span class="current">{{ metadata.displayName }}</span>
-          </div>
-        </template>
+        <hgroup>
+          <h4>{{ metadata.tags.category }} {{ metadata.tags.standards ? '• ' + metadata.tags.standards : '' }}</h4>
+          <h2>{{ metadata.displayName }}</h2>
+          <p v-if="metadata.description">{{ metadata.description }}</p>
+        </hgroup>
+
         <template #bottom>
           <div class="docs-meta">
             <ccmChip v-if="metadata.tags.category" color="primary" variant="filled" size="xs">
@@ -121,14 +106,24 @@ useHead({
         </template>
       </ccmHero>
 
+      <ccm-section size="xs">
+        <div class="docs-breadcrumb">
+          <NuxtLink to="/docs">Documentation</NuxtLink>
+          <span class="separator">/</span>
+          <NuxtLink to="/docs/components">Components</NuxtLink>
+          <span class="separator">/</span>
+          <span class="current">{{ metadata.displayName }}</span>
+        </div>
+      </ccm-section>
+
       <!-- Tabs -->
       <ccmSection size="l">
         <ccmTabs :default-tab="activeTab" @change="activeTab = $event">
           <!-- Tab Navigation -->
           <template #navigation>
-            <ul class="ccm-tabs__navigation">
+            <ul class="ccm-tabs__navigation cluster">
               <li v-for="tab in tabConfig" :key="tab.id" role="tab" :aria-selected="activeTab === tabConfig.indexOf(tab)">
-                <ccmButton variant="link" @click="activeTab = tabConfig.indexOf(tab)">
+                <ccmButton :variant="activeTab === tabConfig.indexOf(tab) ? 'primary' : 'secondary'" @click="activeTab = tabConfig.indexOf(tab)">
                   {{ tab.label }}
                 </ccmButton>
               </li>
@@ -167,77 +162,5 @@ useHead({
 </template>
 
 <style scoped>
-.component-docs {
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
-.docs-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  font-size: var(--size--1);
-  color: var(--color-secondary);
-}
-
-.separator {
-  color: var(--color-base);
-}
-
-.current {
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
-}
-
-.docs-meta {
-  display: flex;
-  gap: var(--space-s);
-  margin-top: var(--space-m);
-}
-
-/* Tab content styles */
-:deep(.code-content h3),
-:deep(.docs-content h3),
-:deep(.examples-content h3) {
-  font-size: var(--size-2);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
-  margin-bottom: var(--space-m);
-  border-bottom: 2px solid var(--color-primary);
-  padding-bottom: var(--space-2xs);
-}
-
-:deep(.examples-content) {
-  display: grid;
-  gap: var(--space-l);
-}
-
-:deep(.examples-content .example) {
-  border: 1px solid var(--color-base);
-  border-radius: var(--border-radius-md);
-  padding: var(--space-m);
-  background-color: var(--color-white);
-}
-
-:deep(.examples-content .example h3) {
-  font-size: var(--size-1);
-  font-weight: var(--font-weight-bold);
-  margin-bottom: var(--space-2xs);
-  color: var(--color-primary);
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-:deep(.examples-content .example-description) {
-  margin-bottom: var(--space-s);
-  color: var(--color-secondary);
-}
-
-:deep(.examples-content .demo-container) {
-  margin: var(--space-s) 0;
-  padding: var(--space-m);
-  background-color: var(--color-background);
-  border-radius: var(--border-radius-sm);
-  border: 1px solid var(--color-base);
-}
 </style>

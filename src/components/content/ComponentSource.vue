@@ -63,15 +63,16 @@ onMounted(() => {
     </div>
 
     <div v-else class="source-container">
-      <div class="source-header">
-        <h4>{{ name }}.vue</h4>
-        <button 
-          class="copy-button"
+      <div class="source-header | cluster">
+        <h4 split-right>{{ name }}.vue</h4>
+        <ccm-button 
+          variant="ghost"
+          size="s"
           @click="copyToClipboard(sourceCode)"
           title="Copy source code"
         >
           Copy
-        </button>
+        </ccm-button>
       </div>
       
       <pre class="source-code"><code>{{ sourceCode }}</code></pre>
@@ -94,23 +95,18 @@ onMounted(() => {
 .source-container {
   display: grid;
   gap: 0;
+  background-color: var(--color-base-tint-05);
+  border-bottom: 1px solid var(--color-base-tint-10);
+  border-radius: var(--radius-m);
 }
 
 .source-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: var(--space-s) var(--space-m);
-  background-color: var(--color-base);
-  border-bottom: 1px solid var(--color-base);
 }
 
 .source-header h4 {
   margin: 0;
-  font-size: var(--size-0);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-white);
-  font-family: var(--font-family-mono);
+  color: var(--color-base-60-tint);
 }
 
 .copy-button {

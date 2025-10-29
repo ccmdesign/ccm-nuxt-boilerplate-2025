@@ -1,6 +1,8 @@
+import { parseComponentDocs } from '../../../utils/parseComponentDocs'
+
 export default defineEventHandler(async (event) => {
   const componentName = getRouterParam(event, 'component')
-  
+
   if (!componentName) {
     throw createError({
       statusCode: 400,
@@ -8,29 +10,13 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // For now, return a simple mock response
-  return {
-    displayName: componentName,
-    description: `Mock description for ${componentName}`,
-    props: [
-      {
-        name: 'example',
-        description: 'Example prop',
-        type: 'String',
-        required: false,
-        defaultValue: 'default'
-      }
-    ],
-    examples: [
-      {
-        title: 'Basic Usage',
-        code: `<${componentName}>Example</${componentName}>`
-      }
-    ],
-    tags: {
-      component: componentName,
-      category: 'ds-component',
-      standards: 'all-10'
-    }
+  try {
+    const docs = await parseComponentDocs(componentName)
+    return docs
+  } catch (error) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: `Failed to parse component ${componentName}: ${error instanceof Error ? error.message : 'Unknown error'}`
+    })
   }
 })
