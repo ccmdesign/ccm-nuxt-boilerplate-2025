@@ -19,31 +19,92 @@
 <script setup>
 import { computed, resolveComponent } from 'vue'
 
+/**
+ * Primary button component following all 10 Component Standards.
+ *
+ * A versatile button component that supports multiple variants, sizes, and colors.
+ * Can render as button, link (NuxtLink), or anchor based on props. Includes full
+ * accessibility support with proper ARIA attributes and keyboard navigation.
+ *
+ * Uses semantic color tokens for variants. Sizes follow s/m/l/xl scale.
+ * See Component Design Decisions for full rationale.
+ *
+ * @component ccmButton
+ * @category ds-component
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * <ccmButton>Click me</ccmButton>
+ *
+ * @example Variants
+ * <ccmButton variant="primary">Primary</ccmButton>
+ * <ccmButton variant="secondary">Secondary</ccmButton>
+ * <ccmButton variant="ghost">Ghost</ccmButton>
+ * <ccmButton variant="link">Link</ccmButton>
+ *
+ * @example Sizes
+ * <ccmButton size="s">Small</ccmButton>
+ * <ccmButton size="m">Medium</ccmButton>
+ * <ccmButton size="l">Large</ccmButton>
+ * <ccmButton size="xl">Extra Large</ccmButton>
+ *
+ * @example Colors
+ * <ccmButton color="primary">Primary</ccmButton>
+ * <ccmButton color="secondary">Secondary</ccmButton>
+ * <ccmButton color="success">Success</ccmButton>
+ * <ccmButton color="warning">Warning</ccmButton>
+ *
+ * @example Links
+ * <ccmButton href="https://example.com">External Link</ccmButton>
+ * <ccmButton to="/about">Internal Link</ccmButton>
+ *
+ * @example Disabled State
+ * <ccmButton disabled>Disabled Button</ccmButton>
+ *
+ * @example With Icons
+ * <ccmButton>
+ *   <Icon name="plus" />
+ *   Add Item
+ * </ccmButton>
+ */
+
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 const props = defineProps({
   // Structural props
+  /** HTML tag to render when not using to/href */
   is: { type: String, default: 'button' },
+  /** Internal route for NuxtLink navigation */
   to: { type: [String, Object], default: null },
+  /** External URL for anchor link */
   href: { type: String, default: null },
 
   // Content props
+  /** Button text label (alternative to slot content) */
   label: { type: String, default: '' },
 
   // Visual props
+  /** Button size: s, m, l, xl */
   size: { type: String, default: 'm' },
+  /** Color theme: primary, secondary, base, accent, white, success, fail, warning, info */
   color: { type: String, default: 'base' },
+  /** Custom background color override (CSS custom property name) */
   backgroundColor: { type: String, default: 'transparent' },
+  /** Visual style variant: primary, secondary, ghost, link, unstyled */
   variant: { type: String, default: 'primary' },
 
   // Accessibility props
+  /** Custom aria-label for screen readers */
   ariaLabel: { type: String, default: null },
+  /** Toggle button pressed state (null = not a toggle) */
   isPressed: { type: Boolean, default: null },
+  /** Expandable button expanded state (null = not expandable) */
   isExpanded: { type: Boolean, default: null },
 
   // Behavior props
+  /** Disable the button and prevent interactions */
   disabled: { type: Boolean, default: false }
 })
 
