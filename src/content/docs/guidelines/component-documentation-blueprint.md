@@ -40,7 +40,7 @@ last_updated: 2025-10-30
 
 ### Component-Level JSDoc Block
 
-Place a single `/** … */` block immediately after `<script setup>` (and before any logic). The block provides the human + machine readable overview for the component.
+Place a single `/** … */` block after imports and before any `defineOptions/defineProps/defineEmits` calls. Keep it near the top of `<script setup>`. The block provides the human + machine readable overview for the component.
 
 ```vue
 <script setup lang="ts">

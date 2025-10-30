@@ -1264,7 +1264,7 @@ const computedAriaLabel = computed(() =>
 ```
 
 ### See Also
-- [Component Standards](./component-standards.md) - All 8 standards must be met for DS components
+- [Component Standards](./component-standards.md) - All 10 standards must be met for DS components
 
 ---
 

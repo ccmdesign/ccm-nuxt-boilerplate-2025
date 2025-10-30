@@ -61,7 +61,7 @@ Canonical standards for all components in `src/components/ds/`. These rules MUST
   </ccmCard>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // Customize internal variables of child components
 const cardCustomization = {
   '--_ccm-card-padding': 'var(--space-xl)',
@@ -108,7 +108,7 @@ const buttonCustomization = {
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const props = defineProps({
   size: { type: String, default: 'm' },
   backgroundColor: { type: String, default: 'transparent' },
@@ -153,7 +153,7 @@ const cssVars = computed(() => ({
 
 **Pattern:**
 ```vue
-<script setup>
+<script setup lang="ts">
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })

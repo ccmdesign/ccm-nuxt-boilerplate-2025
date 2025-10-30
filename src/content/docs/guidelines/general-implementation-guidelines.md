@@ -102,6 +102,8 @@ All components follow **consistent prop patterns**:
 - `l` → `--space-s`, `--space-m`, `--size-1`
 - `xl` → `--space-m`, `--space-l`, `--size-2`
 
+Note: The canonical DS scale is `s | m | l | xl`. Micro-components (e.g., chips, badges) may add `xs` when UI density requires it. If you deviate, explicitly document allowed values in the prop JSDoc and include examples covering the exception.
+
 #### Universal Variant Prop
 ```vue
 <ccmButton variant="primary">Filled</ccmButton>
@@ -181,6 +183,8 @@ All components follow **consistent prop patterns**:
 ## 2. Utility Classes Second
 
 Use utility classes for **spacing, colors, and typography** adjustments.
+
+Note: In design system components (`src/components/ds/`), utilities are exceptions, not defaults. Prefer CSS variables mapped via `:style` and component styles. In pages, content components, and project wrappers, utilities are encouraged for layout and spacing tweaks.
 
 ### Spacing Utilities
 

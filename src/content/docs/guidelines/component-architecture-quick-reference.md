@@ -90,7 +90,7 @@ Need to use a DS component?
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
@@ -131,7 +131,7 @@ const cssVars = computed(() => ({
   </ccmCard>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import ccmCard from '~/components/ds/ccmCard.vue'
 
 interface ProjectData {
@@ -186,7 +186,7 @@ const projectVars = computed(() => ({
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const props = defineProps({
   title: { type: String, required: true },
   description: { type: String, default: '' }
@@ -266,7 +266,7 @@ DS components use `inheritAttrs: false` in production. This means:
   <ccmCard :size="size" :variant="variant" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 const props = defineProps({
   size: { type: String, default: 'l' },
   variant: { type: String, default: 'default' }
@@ -355,7 +355,7 @@ src/components/content/
 - [ ] Props organized by category (Structural, Content, Visual, A11y, Behavior)
 - [ ] ARIA attributes with fallbacks
 - [ ] Scoped styles with root `.ccm-{name}` class
-- [ ] All 8 Component Standards met
+ - [ ] All 10 Component Standards met
 
 ### Creating a Project Wrapper
 - [ ] Lives in `src/components/` root
@@ -467,7 +467,7 @@ const customButtonStyles = {
 ## Related Documentation
 
 - [Component Development Guide](./component-development-guide.md) - Full comprehensive guide
-- [Component Standards](./component-standards.md) - 8 required standards for DS components
+- [Component Standards](./component-standards.md) - 10 required standards for DS components
 - [Component Design Decisions](./component-design-decisions.md) - Architecture rationale
 
 ---
