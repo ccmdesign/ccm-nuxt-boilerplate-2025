@@ -11,7 +11,7 @@
     :aria-label="computedAriaLabel"
     v-bind="$attrs"
   >
-    <!-- Primary action (default slot) -->
+    <!-- Slot: default — primary action button(s) -->
     <div class="ccm-button-group__primary">
       <slot />
     </div>
@@ -27,6 +27,7 @@
       @click="togglePopup"
       @keydown.escape="closePopup"
     >
+      <!-- Slot: trigger-icon — icon content for the split trigger button -->
       <slot name="trigger-icon">
         <span class="ccm-button-group__chevron material-symbols-outlined icon">expand_more</span>
       </slot>
@@ -42,14 +43,42 @@
       @focusin="handlePopupFocusIn"
       @focusout="handlePopupFocusOut"
     >
-      <slot name="popup">
-        <!-- Popup content -->
-      </slot>
+      <!-- Slot: popup — menu content for split variant (rendered within <ul role="menu">) -->
+      <slot name="popup"></slot>
     </ul>
   </div>
 </template>
 
 <script setup>
+/**
+ * Flexible group container for related action buttons, including split-button and toolbar patterns.
+ *
+ * Provides layout, spacing, and optional split-trigger popup for secondary actions. Supports
+ * horizontal/vertical orientations and multiple presentation variants (default, attached,
+ * split, toolbar). Leverages design tokens for spacing, color, and radius.
+ *
+ * Use with `ccmButton` children. For split variant, place the primary action in the default slot
+ * and menu content in the `popup` slot; an optional `trigger-icon` slot customizes the chevron.
+ *
+ * @component ccmButtonGroup
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Basic Group
+ * <ccmButtonGroup>
+ *   <ccmButton>Primary</ccmButton>
+ *   <ccmButton variant="secondary">Secondary</ccmButton>
+ * </ccmButtonGroup>
+ *
+ * @example Split Button
+ * <ccmButtonGroup variant="split" aria-label="Actions">
+ *   <ccmButton>Run</ccmButton>
+ *   <template #popup>
+ *     <li role="menuitem"><button type="button">Run again</button></li>
+ *     <li role="menuitem"><button type="button">Schedule</button></li>
+ *   </template>
+ * </ccmButtonGroup>
+ */
 import { ref, computed } from 'vue'
 
 defineOptions({
@@ -58,18 +87,27 @@ defineOptions({
 
 const props = defineProps({
   // Structural props
+  /** Root element tag for the group container. Common: 'div', 'nav', 'section'. */
   is: { type: String, default: 'div' },
 
   // Visual props
+  /** Padding scale for the split trigger; uses space tokens (e.g., 2xs, xs, s, m, l). */
   size: { type: String, default: 'm' },
+  /** Presentation style: 'default' | 'attached' | 'split' | 'toolbar'. */
   variant: { type: String, default: 'default' },
+  /** Layout direction: 'horizontal' or 'vertical'. */
   orientation: { type: String, default: 'horizontal' },
+  /** Gap between grouped buttons; uses space tokens (e.g., 2xs, xs, s, m, l). */
   gap: { type: String, default: 'xs' },
+  /** Background color token for container/trigger (e.g., surface-subtle, color-brand-500). */
   backgroundColor: { type: String, default: 'transparent' },
+  /** Border radius token for outer corners (e.g., s, m, l, pill). */
   borderRadius: { type: String, default: 'm' },
 
   // Accessibility props
+  /** Accessible label for the group when no visible label exists (recommended for toolbar/split). */
   ariaLabel: { type: String, default: null },
+  /** ARIA role for the container. Common: 'group', 'toolbar'. */
   role: { type: String, default: null }
 })
 
