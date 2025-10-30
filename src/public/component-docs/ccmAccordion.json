@@ -1,0 +1,127 @@
+{
+  "displayName": "ccmAccordion",
+  "description": "",
+  "props": [
+    {
+      "name": "content",
+      "description": "Data-driven items when slot is empty. Provides summary/content and optional open state.",
+      "type": "AccordionItem[]",
+      "required": false,
+      "defaultValue": "() => []"
+    },
+    {
+      "name": "name",
+      "description": "Shared group name for native exclusive-open via details[name]. Auto when omitted.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "ariaLabel",
+      "description": "Accessible label for the accordion container.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "unstyled",
+      "description": "Hides icons and keeps minimal spacing; layout-only mode.",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "variant",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'secondary'"
+    },
+    {
+      "name": "size",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    },
+    {
+      "name": "color",
+      "description": "Semantic text/icon color token key (e.g., color-base, color-primary).",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'color-base'"
+    },
+    {
+      "name": "backgroundColor",
+      "description": "Background token for container/panels.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'transparent'"
+    },
+    {
+      "name": "borderWidth",
+      "description": "Outer border width (e.g., 1px).",
+      "type": "string|number",
+      "required": false,
+      "defaultValue": "0"
+    },
+    {
+      "name": "borderColor",
+      "description": "Outer border color token.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'color-base-tint-85'"
+    },
+    {
+      "name": "separatorWidth",
+      "description": "Separator width between details.",
+      "type": "string|number",
+      "required": false,
+      "defaultValue": "'1px'"
+    },
+    {
+      "name": "separatorColor",
+      "description": "Separator color token.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'color-base-tint-85'"
+    },
+    {
+      "name": "icon",
+      "description": "Icon preset: chevron | plus-minus | none. Overridden by custom icon props.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "undefined"
+    },
+    {
+      "name": "iconClosed",
+      "description": "Closed-state Material Symbols glyph name (e.g., \"keyboard_arrow_right\").",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "iconOpen",
+      "description": "Open-state Material Symbols glyph name (e.g., \"expand_more\").",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "iconPosition",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'start'"
+    },
+    {
+      "name": "startOpened",
+      "description": "Initial open control: true → first; number N → index; false → honor per-item open.",
+      "type": "boolean | number",
+      "required": false,
+      "defaultValue": "false"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

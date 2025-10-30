@@ -1,0 +1,127 @@
+{
+  "displayName": "ccmToggleButton",
+  "description": "",
+  "props": [
+    {
+      "name": "mode",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'pressed'"
+    },
+    {
+      "name": "label",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "''"
+    },
+    {
+      "name": "onLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'on'"
+    },
+    {
+      "name": "offLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'off'"
+    },
+    {
+      "name": "onIcon",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'check_circle'"
+    },
+    {
+      "name": "offIcon",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'cancel'"
+    },
+    {
+      "name": "pressed",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "checked",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "modelValue",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "size",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    },
+    {
+      "name": "variant",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'default'"
+    },
+    {
+      "name": "showStateLabels",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "showIcon",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "name": "iconPosition",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'before'"
+    },
+    {
+      "name": "ariaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "ariaDescribedBy",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "disabled",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

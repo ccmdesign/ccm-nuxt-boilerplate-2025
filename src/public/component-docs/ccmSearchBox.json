@@ -1,0 +1,141 @@
+{
+  "displayName": "ccmSearchBox",
+  "description": "",
+  "props": [
+    {
+      "name": "modelValue",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "''"
+    },
+    {
+      "name": "placeholder",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Search...'"
+    },
+    {
+      "name": "inputType",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'text'"
+    },
+    {
+      "name": "size",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    },
+    {
+      "name": "variant",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'default'"
+    },
+    {
+      "name": "showIcon",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "name": "showClearButton",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "name": "showSearchButton",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "searchButtonVariant",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'primary'"
+    },
+    {
+      "name": "searchButtonSize",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    },
+    {
+      "name": "searchButtonText",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Search'"
+    },
+    {
+      "name": "searchButtonIcon",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "searchButtonIconSize",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'s'"
+    },
+    {
+      "name": "disabled",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "autofocus",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "ariaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Search input'"
+    },
+    {
+      "name": "iconAriaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Search'"
+    },
+    {
+      "name": "clearButtonAriaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Clear search'"
+    },
+    {
+      "name": "searchButtonAriaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Submit search'"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

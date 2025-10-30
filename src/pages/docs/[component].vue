@@ -4,9 +4,9 @@ import type { ComponentDoc } from '~/utils/parseComponentDocs'
 const route = useRoute()
 const componentName = route.params.component as string
 
-// Fetch component docs from API
+// Fetch component docs from static build output (avoid /docs/* route conflicts)
 const { data: metadata, error: fetchError, pending: loading } = await useFetch<ComponentDoc>(
-  `/api/component-docs/${componentName}`
+  `/component-docs/${componentName}.json`
 )
 
 const error = computed(() => fetchError.value?.message || null)

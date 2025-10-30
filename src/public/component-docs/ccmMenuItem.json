@@ -1,0 +1,64 @@
+{
+  "displayName": "ccmMenuItem",
+  "description": "",
+  "props": [
+    {
+      "name": "label",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "''"
+    },
+    {
+      "name": "icon",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "shortcut",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "type",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'button'"
+    },
+    {
+      "name": "name",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "value",
+      "description": "",
+      "type": "string|number|boolean",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "checked",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "disabled",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

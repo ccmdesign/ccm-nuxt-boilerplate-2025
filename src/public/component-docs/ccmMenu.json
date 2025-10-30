@@ -1,0 +1,43 @@
+{
+  "displayName": "ccmMenu",
+  "description": "",
+  "props": [
+    {
+      "name": "onClose",
+      "description": "",
+      "type": "func",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "onSelect",
+      "description": "",
+      "type": "func",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "buttonRef",
+      "description": "",
+      "type": "object",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "placement",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'bottom-start'"
+    },
+    {
+      "name": "size",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}
