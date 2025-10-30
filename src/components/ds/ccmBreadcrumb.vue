@@ -18,6 +18,7 @@
           </nuxt-link>
 
           <span aria-hidden="true">
+            <!-- Slot: separator — Separator between items. Use chevron/slash via prop or provide custom content. -->
             <slot name="separator">
               <span v-if="separator === 'chevron'" class="icon">{{ iconName }}</span>
               <span v-else-if="separator === 'slash'">/</span>

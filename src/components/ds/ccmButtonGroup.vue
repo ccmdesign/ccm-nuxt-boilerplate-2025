@@ -49,7 +49,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Flexible group container for related action buttons, including split-button and toolbar patterns.
  *
@@ -113,8 +113,8 @@ const props = defineProps({
 
 // Split button state
 const isExpanded = ref(false)
-const triggerRef = ref(null)
-const popupRef = ref(null)
+const triggerRef = ref<HTMLButtonElement | null>(null)
+const popupRef = ref<HTMLElement | null>(null)
 
 const cssVars = computed(() => ({
   '--_ccm-button-group-gap': `var(--space-${props.gap})`,
@@ -141,10 +141,10 @@ const handlePopupFocusIn = () => {
   isExpanded.value = true
 }
 
-const handlePopupFocusOut = (event) => {
+const handlePopupFocusOut = (event: FocusEvent) => {
   // Check if focus is moving outside the component
-  const relatedTarget = event.relatedTarget
-  if (!popupRef.value?.contains(relatedTarget) && relatedTarget !== triggerRef.value) {
+  const relatedTarget = event.relatedTarget as Node | null
+  if (!popupRef.value?.contains(relatedTarget as Node) && relatedTarget !== triggerRef.value) {
     isExpanded.value = false
   }
 }

@@ -7,7 +7,7 @@
   </footer>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Site footer component providing a consistent bottom section for pages.
  *

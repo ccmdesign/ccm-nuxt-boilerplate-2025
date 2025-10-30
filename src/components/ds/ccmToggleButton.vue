@@ -17,10 +17,10 @@
       class="ccm-toggle-button"
       :mode="mode"
       :variant="variant"
-      :aria-checked="computedState.toString()"
-      :aria-labelledby="label ? generatedId : null"
-      :aria-label="!label ? computedAriaLabel : null"
-      :aria-describedby="ariaDescribedBy || null"
+      :aria-checked="computedState"
+      :aria-labelledby="label ? generatedId : undefined"
+      :aria-label="!label ? (computedAriaLabel || undefined) : undefined"
+      :aria-describedby="ariaDescribedBy || undefined"
       :disabled="disabled"
       @click="handleToggle"
     >
@@ -55,9 +55,9 @@
     :mode="mode"
     :variant="variant"
     :style="cssVars"
-    :aria-pressed="computedState.toString()"
-    :aria-label="computedAriaLabel"
-    :aria-describedby="ariaDescribedBy || null"
+    :aria-pressed="computedState"
+    :aria-label="computedAriaLabel || undefined"
+    :aria-describedby="ariaDescribedBy || undefined"
     :disabled="disabled"
     @click="handleToggle"
   >
@@ -71,7 +71,7 @@
       {{ currentIcon }}
     </span>
 
-    <!-- Label content -->
+    <!-- Slot: default — Text label content for pressed mode. Falls back to `label` prop. -->
     <span class="ccm-toggle-button__label-text">
       <slot>{{ label }}</slot>
     </span>
@@ -88,8 +88,25 @@
   </button>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+
+/**
+ * Toggle button supporting pressed and switch modes with a11y.
+ *
+ * Provides ARIA `pressed` or `checked` state based on mode. Emits `toggle` and
+ * supports v-model via `modelValue`. Visuals controlled by tokens and variants.
+ *
+ * @component ccmToggleButton
+ * @category atom
+ * @standards all-10
+ *
+ * @example Pressed Mode
+ * <ccmToggleButton mode="pressed" label="Bold" />
+ *
+ * @example Switch Mode with External Label
+ * <ccmToggleButton mode="switch" label="Enable feature" />
+ */
 
 // Environment-based inheritAttrs
 defineOptions({
@@ -101,7 +118,7 @@ const props = defineProps({
   mode: {
     type: String,
     default: 'pressed',
-    validator: (value) => ['pressed', 'switch'].includes(value)
+    validator: (value: unknown) => ['pressed', 'switch'].includes(value as string)
   },
 
   // Content props
@@ -117,11 +134,11 @@ const props = defineProps({
   modelValue: { type: Boolean, default: null },
 
   // Visual props
-  size: { type: String, default: 'm' },
+  size: { type: String as PropType<'s' | 'm' | 'l' | 'xl'>, default: 'm' },
   variant: { type: String, default: 'default' },
   showStateLabels: { type: Boolean, default: false },
   showIcon: { type: Boolean, default: true },
-  iconPosition: { type: String, default: 'before' },
+  iconPosition: { type: String as PropType<'before' | 'after'>, default: 'before' },
 
   // Accessibility props
   ariaLabel: { type: String, default: null },
@@ -131,6 +148,10 @@ const props = defineProps({
   disabled: { type: Boolean, default: false }
 })
 
+/**
+ * @event toggle Emits the toggled boolean state
+ * @event update:modelValue v-model sync (boolean)
+ */
 const emit = defineEmits(['toggle', 'update:modelValue'])
 
 // Generate stable ID for aria-labelledby
@@ -168,7 +189,7 @@ const cssVars = computed(() => {
     'xl': { padding: 'm', fontSize: '2', gap: 's', indicatorSize: 'm' }
   }
 
-  const size = sizeMap[props.size] || sizeMap.m
+  const size = sizeMap[props.size as keyof typeof sizeMap] || sizeMap.m
 
   return {
     '--_ccm-toggle-button-padding-block': `var(--space-${size.padding})`,

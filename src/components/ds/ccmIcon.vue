@@ -7,12 +7,30 @@
     :aria-label="ariaLabel"
     role="img"
   >
+    <!-- Slot: default — Override icon text/glyph rendering. Falls back to name-derived text. -->
     <slot>{{ iconText }}</slot>
   </span>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+
+/**
+ * Token-driven icon renderer (Material Symbols by default).
+ *
+ * Displays an icon glyph derived from the `name` prop (camelCase → kebab-case).
+ * Size and color map to design tokens; supports an override slot.
+ *
+ * @component ccmIcon
+ * @category atom
+ * @standards all-10
+ *
+ * @example Basic
+ * <ccmIcon name="chevronRight" />
+ *
+ * @example With Slot Override
+ * <ccmIcon><svg aria-hidden="true" /></ccmIcon>
+ */
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
@@ -29,7 +47,7 @@ const props = defineProps({
   size: {
     type: String,
     default: 'm',
-    validator: (value) => ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl'].includes(value)
+    validator: (value: unknown) => ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl'].includes(value as string)
   },
   
   color: {
@@ -61,10 +79,9 @@ const iconClass = computed(() => ({
 
 const iconText = computed(() => {
   if (!props.name) return ''
-  
   // Handle Material Icons naming convention
   // Convert camelCase to kebab-case for Material Icons
-  return props.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
+  return String(props.name).replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 })
 </script>
 

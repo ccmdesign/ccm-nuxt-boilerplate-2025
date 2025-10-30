@@ -10,12 +10,15 @@
     >
 
     <div class="ccm-section-container | center">
+      <!-- Slot: left — Left-side content area. Defaults to imageLeft when provided. -->
       <slot name="left">
         <img v-if="imageLeft" :src="imageLeft" :alt="imageLeftAlt" />
       </slot>
 
+      <!-- Slot: default — Main content area. Place headings, copy, CTAs here. -->
       <slot />
       
+      <!-- Slot: right — Right-side content area. Defaults to imageRight when provided. -->
       <slot name="right">
         <img v-if="imageRight" :src="imageRight" :alt="imageRightAlt" />
       </slot>
@@ -23,7 +26,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 
 /**

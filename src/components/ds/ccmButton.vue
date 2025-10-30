@@ -17,7 +17,7 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, resolveComponent } from 'vue'
 import { useRouter } from '#app'
 

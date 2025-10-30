@@ -1,6 +1,7 @@
 <template>
   <div class="topbar | cluster">
     <h1 class="topbar__title | h3">
+      <!-- Slot: logo — Branding/logo area. Defaults to a site name link. -->
       <slot name="logo"><nuxt-link to="/">site name</nuxt-link></slot>
     </h1>
     <nav role="navigation" class="margin-left:auto">
@@ -14,7 +15,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Topbar navigation component providing site header with logo and main navigation.
  *

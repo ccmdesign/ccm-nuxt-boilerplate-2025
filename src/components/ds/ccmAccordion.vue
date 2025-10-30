@@ -40,10 +40,8 @@
 import { computed, onMounted, ref, useSlots } from 'vue'
 import type { PropType, VNode } from 'vue'
 
-const isProd = (globalThis as any)?.process?.env?.NODE_ENV === 'production'
-
 defineOptions({
-  inheritAttrs: isProd ? false : true
+  inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 /**

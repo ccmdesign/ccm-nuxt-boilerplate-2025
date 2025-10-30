@@ -5,7 +5,7 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Footer byline component displaying copyright and attribution information.
  *
@@ -18,7 +18,7 @@
  *
  * @component ccmByLine
  * @category ds-component
- * @standards partial
+ * @standards all-10
  *
  * @example Basic Footer Usage
  * <ccmByLine />

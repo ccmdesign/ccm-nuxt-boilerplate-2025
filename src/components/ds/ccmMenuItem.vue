@@ -1,9 +1,9 @@
 <template>
   <button
     :role="roleAttr"
-    :aria-checked="type !== 'button' ? checked : null"
+    :aria-checked="type !== 'button' ? checked : undefined"
     :disabled="disabled"
-    :tabindex="disabled ? null : -1"
+    :tabindex="disabled ? undefined : -1"
     :data-type="type"
     :data-checked="checked || null"
     class="ccm-menu-item"
@@ -16,6 +16,7 @@
       class="ccm-menu-item__check"
       aria-hidden="true"
     >
+      <!-- Slot: check-icon — Custom check indicator for non-button types. -->
       <slot name="check-icon">
         {{ checked ? '✓' : '' }}
       </slot>
@@ -27,11 +28,13 @@
       class="ccm-menu-item__icon"
       aria-hidden="true"
     >
+      <!-- Slot: icon — Leading icon for the menu item. -->
       <slot name="icon">{{ icon }}</slot>
     </span>
 
     <!-- Label content -->
     <span class="ccm-menu-item__label">
+      <!-- Slot: default — Menu item label. Falls back to `label` prop. -->
       <slot>{{ label }}</slot>
     </span>
 
@@ -41,13 +44,32 @@
       class="ccm-menu-item__shortcut"
       aria-hidden="true"
     >
+      <!-- Slot: shortcut — Keyboard shortcut hint (e.g., Ctrl+K). -->
       <slot name="shortcut">{{ shortcut }}</slot>
     </span>
   </button>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, inject } from 'vue'
+
+/**
+ * Accessible menu item supporting button, radio, and checkbox types.
+ *
+ * Integrates with `ccmMenuButton` via injected `menuOnSelect`. Emits a `select`
+ * event with item metadata. Slots allow custom check icon, leading icon, label,
+ * and shortcut content.
+ *
+ * @component ccmMenuItem
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Button Item
+ * <ccmMenuItem label="Refresh" />
+ *
+ * @example Checkbox Item
+ * <ccmMenuItem type="checkbox" name="showHidden" :checked="true" label="Show hidden" />
+ */
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
@@ -72,10 +94,14 @@ const props = defineProps({
   disabled: { type: Boolean, default: false }
 })
 
+/**
+ * @event select Fires when item is selected
+ * Payload: { type: 'button' | 'radio' | 'checkbox', name?: string, value?: any, checked?: boolean }
+ */
 const emit = defineEmits(['select'])
 
 // Get onSelect from parent menu via provide/inject
-const menuOnSelect = inject('menuOnSelect', null)
+const menuOnSelect = inject('menuOnSelect', null) as ((value: any) => void) | null
 
 const roleAttr = computed(() => {
   if (props.type === 'radio') return 'menuitemradio'

@@ -25,7 +25,7 @@
   </nuxt-link>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Accessible, themeable card/teaser for links and content previews.
  *

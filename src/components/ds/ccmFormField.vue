@@ -19,7 +19,7 @@
 
     <!-- Input wrapper with slot -->
     <div class="ccm-form-field__input-wrapper">
-``      <!-- Default slot: place input/textarea/select here. Receives scoped bindings { inputProps, labelProps, fieldState } -->
+      <!-- Default slot: place input/textarea/select here. Receives scoped bindings { inputProps, labelProps, fieldState } -->
       <slot v-bind="slotBindings">
         <!-- Fallback: Default text input for graceful degradation -->
         <input
@@ -85,8 +85,9 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { PropType } from 'vue'
 
 /**
  * Slot-first form field wrapper with labels, validation messages, and a11y wiring.
@@ -161,7 +162,7 @@ const props = defineProps({
 
   // Visual props
   /** Control spacing and typography scale. Valid values: s, m, l, xl */
-  size: { type: String, default: 'm' },
+  size: { type: String as PropType<'s' | 'm' | 'l' | 'xl'>, default: 'm' },
   /** Visual and a11y state. Valid values: default, success, error, warning */
   validationState: { type: String, default: 'default' },
 
@@ -183,7 +184,7 @@ const helpTextId = computed(() => `${computedId.value}-help`)
 const messageId = computed(() => `${computedId.value}-message`)
 
 // Compute aria-describedby
-const computedAriaDescribedBy = computed(() => {
+const computedAriaDescribedBy = computed<string | undefined>(() => {
   const ids = []
 
   if (props.helpText && props.validationState === 'default') {
@@ -202,7 +203,7 @@ const computedAriaDescribedBy = computed(() => {
     ids.push(messageId.value)
   }
 
-  return ids.length > 0 ? ids.join(' ') : null
+  return ids.length > 0 ? ids.join(' ') : undefined
 })
 
 // Scoped slot bindings
@@ -210,7 +211,7 @@ const slotBindings = computed(() => ({
   inputProps: {
     id: computedId.value,
     'aria-describedby': computedAriaDescribedBy.value,
-    'aria-invalid': props.validationState === 'error' || null
+    'aria-invalid': (props.validationState === 'error') || undefined
   },
   labelProps: {
     for: computedId.value

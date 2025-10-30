@@ -41,6 +41,30 @@ import ccmButton from './ccmButton.vue'
 import ccmIcon from './ccmIcon.vue'
 import { useCookie } from '#app'
 
+/**
+ * Cookie consent banner with accept/reject actions and persistence.
+ *
+ * Renders a fixed banner near the bottom of the viewport until the user chooses
+ * accept or reject. Choice is persisted via Nuxt `useCookie`. A11y-friendly with
+ * clear roles, labels, and distinct buttons. Style via CSS variables.
+ *
+ * @component ccmCookieConsent
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Basic
+ * <ccmCookieConsent :content="{ title: 'Cookies', message: 'We use cookies for analytics.' }" />
+ *
+ * @example Custom Icons and Labels
+ * <ccmCookieConsent
+ *   :content="{ title: 'Cookies', message: 'Pick your preference', actions: { yesIcon: 'done', noIcon: 'close', yesAria: 'Allow cookies', noAria: 'Disallow cookies' } }"
+ * />
+ */
+
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
 type ActionsConfig = {
   yesIcon?: string
   noIcon?: string

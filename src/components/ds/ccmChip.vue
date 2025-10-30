@@ -41,7 +41,7 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
 /**
  * Compact label component for status, taxonomy, and quick actions.
  *
@@ -88,6 +88,7 @@
  * <ccmChip to="/docs/ccm-chip" label="Docs" />
  */
 import { computed } from 'vue'
+import type { PropType } from 'vue'
 
 // Environment-based inheritAttrs
 defineOptions({
@@ -130,19 +131,19 @@ const props = defineProps({
    * Visual size preset.
    * Valid values: 'xs' | 's' | 'm'. Defaults to 'm'.
    */
-  size: { type: String, default: 'm' },
+  size: { type: String as PropType<'xs' | 's' | 'm'>, default: 'm' },
 
   /**
    * Visual style variant.
    * Valid values: 'filled' | 'outlined' | 'minimal'. Defaults to 'filled'.
    */
-  variant: { type: String, default: 'filled' },
+  variant: { type: String as PropType<'filled' | 'outlined' | 'minimal'>, default: 'filled' },
 
   /**
    * Semantic color token name.
    * Valid values: 'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info'.
    */
-  color: { type: String, default: 'neutral' },
+  color: { type: String as PropType<'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info'>, default: 'neutral' },
 
   /**
    * Custom background color token name (without leading --). When set, overrides
@@ -225,10 +226,10 @@ const colorMap = {
 
 // CSS Variables
 const cssVars = computed(() => {
-  const currentSize = sizeMap[props.size] || sizeMap.m
+  const currentSize = sizeMap[props.size as keyof typeof sizeMap] || sizeMap.m
   const currentColors = props.customColor
     ? { bg: props.customColor, color: 'color-neutral-tint-100' }
-    : colorMap[props.variant]?.[props.color] || colorMap.filled.neutral
+    : (colorMap as any)[props.variant]?.[props.color] || colorMap.filled.neutral
 
   return {
     '--_ccm-chip-padding-block': `var(--space-${currentSize.paddingBlock})`,
@@ -249,13 +250,13 @@ const computedAriaLabel = computed(() => {
 })
 
 // Event handlers
-const handleClick = (event) => {
+const handleClick = (event: MouseEvent) => {
   if (!props.disabled && (props.interactive || props.to)) {
     emit('click', event)
   }
 }
 
-const handleDismiss = (event) => {
+const handleDismiss = (event: MouseEvent) => {
   if (!props.disabled) {
     emit('dismiss', event)
   }

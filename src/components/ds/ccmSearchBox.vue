@@ -48,8 +48,28 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref, nextTick } from 'vue'
+
+/**
+ * Search input with optional icon, clear, and submit button.
+ *
+ * Provides a controlled input via v-model, optional clear control, and
+ * configurable submit button. Emits search, clear, and input lifecycle events.
+ *
+ * @component ccmSearchBox
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Basic
+ * <ccmSearchBox v-model="q" />
+ *
+ * @example With Submit Button
+ * <ccmSearchBox v-model="q" :showSearchButton="true" searchButtonText="Go" />
+ *
+ * @example Compact Variant
+ * <ccmSearchBox v-model="q" variant="compact" />
+ */
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
@@ -159,6 +179,14 @@ const props = defineProps({
   }
 })
 
+/**
+ * @event update:modelValue Emits the updated input value (string)
+ * @event search Fires when user submits search (payload: string)
+ * @event clear Fires when input is cleared
+ * @event input Fires on input events (payload: string)
+ * @event focus Forwards focus event
+ * @event blur Forwards blur event
+ */
 const emit = defineEmits([
   'update:modelValue',
   'search',

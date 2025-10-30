@@ -45,6 +45,10 @@ type MenuItem = {
   children?: MenuItem[]
 }
 
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
 type Props = {
   // Data
   /** Menu items to render. Each item may include an optional single-level `children` array. */
@@ -158,7 +162,7 @@ onMounted(() => {
     :aria-label="props.ariaLabel"
     class="ccm-menu"
     :style="cssVars"
-    :role="isApplicationMenu ? 'menu' : null"
+    :role="isApplicationMenu ? 'menu' : undefined"
     ref="menuRef"
     @keydown="handleKeydown"
   >

@@ -6,8 +6,8 @@
     :style="cssVars"
   >
     <caption v-if="caption">{{ caption }}</caption>
-
-    <!-- Slot-first API: if consumer provides structure, we render it as-is -->
+    
+    <!-- Slot: default — Provide full table markup (thead/tbody/etc.). Falls back to 2D array renderer when empty. -->
     <slot v-if="hasSlot" />
 
     <!-- Default renderer from 2D arrays -->
@@ -40,10 +40,33 @@
 import { computed, ref, useSlots } from 'vue'
 import type { PropType } from 'vue'
 
-const isProd = (globalThis as any)?.process?.env?.NODE_ENV === 'production'
+/**
+ * Accessible, token-driven table with slot-first API and data-driven fallback.
+ *
+ * Renders semantic table markup. When the default slot is provided, it renders
+ * the given table structure as-is. Otherwise, it can render a simple table from
+ * a 2D data structure via the `data` prop. Visuals are controlled via CSS tokens.
+ *
+ * @component ccmTable
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Data-driven
+ * <ccmTable :data="{ headers: ['Name','Age'], rows: [['Ada', 36], ['Linus', 55]] }" />
+ *
+ * @example Slot-first
+ * <ccmTable>
+ *   <thead>
+ *     <tr><th>Col A</th><th>Col B</th></tr>
+ *   </thead>
+ *   <tbody>
+ *     <tr><td>A1</td><td>B1</td></tr>
+ *   </tbody>
+ * </ccmTable>
+ */
 
 defineOptions({
-  inheritAttrs: isProd ? false : true
+  inheritAttrs: import.meta.env.PROD ? false : true
 })
 
 interface TableData {

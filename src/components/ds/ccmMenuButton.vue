@@ -48,7 +48,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, provide, nextTick } from 'vue'
 
 /**
@@ -172,9 +172,9 @@ const emit = defineEmits(['open', 'close', 'select'])
 
 // State
 const isOpen = ref(props.defaultOpen)
-const buttonRef = ref(null)
-const containerRef = ref(null)
-const _menuRef = ref(null)
+const buttonRef = ref<HTMLButtonElement | null>(null)
+const containerRef = ref<HTMLDivElement | null>(null)
+const _menuRef = ref<HTMLElement | null>(null)
 
 // Methods
 const open = () => {
@@ -184,7 +184,7 @@ const open = () => {
 
     // Focus first menu item on next tick
     nextTick(() => {
-      const firstItem = containerRef.value?.querySelector('[role^="menuitem"]')
+      const firstItem = containerRef.value?.querySelector('[role^="menuitem"]') as HTMLElement | null
       firstItem?.focus()
     })
   }
@@ -210,7 +210,7 @@ const toggle = () => {
   }
 }
 
-const handleSelect = (value) => {
+const handleSelect = (value: unknown) => {
   emit('select', value)
   if (props.closeOnSelect) {
     close()
@@ -218,7 +218,7 @@ const handleSelect = (value) => {
 }
 
 // Keyboard handling for button
-const handleButtonKeydown = (event) => {
+const handleButtonKeydown = (event: KeyboardEvent) => {
   switch (event.key) {
     case 'Enter':
     case ' ':
@@ -235,7 +235,7 @@ const handleButtonKeydown = (event) => {
       // Focus last item
       nextTick(() => {
         const items = Array.from(
-          containerRef.value?.querySelectorAll('[role^="menuitem"]') || []
+          (containerRef.value?.querySelectorAll('[role^="menuitem"]') || []) as NodeListOf<HTMLElement>
         )
         items[items.length - 1]?.focus()
       })
@@ -244,8 +244,8 @@ const handleButtonKeydown = (event) => {
 }
 
 // Click outside to close
-const handleClickOutside = (event) => {
-  if (isOpen.value && containerRef.value && !containerRef.value.contains(event.target)) {
+const handleClickOutside = (event: MouseEvent) => {
+  if (isOpen.value && containerRef.value && !containerRef.value.contains(event.target as Node)) {
     close()
   }
 }
@@ -264,9 +264,9 @@ provide('menuOnSelect', handleSelect)
 
 // Computed props for slots
 const buttonProps = computed(() => ({
-  'aria-haspopup': 'true',
+  'aria-haspopup': true,
   'aria-expanded': isOpen.value,
-  'aria-label': props.ariaLabel || props.label || null,
+  'aria-label': props.ariaLabel || props.label || undefined,
   onClick: toggle,
   onKeydown: handleButtonKeydown
 }))
@@ -301,7 +301,7 @@ const cssVars = computed(() => {
     }
   }
 
-  const size = sizeMap[props.size] || sizeMap.m
+  const size = sizeMap[props.size as keyof typeof sizeMap] || sizeMap.m
 
   return {
     '--_ccm-menu-button-font-size': size.fontSize,

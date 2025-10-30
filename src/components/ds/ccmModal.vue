@@ -10,7 +10,7 @@
     @cancel="onNativeCancel"
     @click="onBackdropClick"
   >
-    <!-- Slot-first API: if default slot provided, render as-is -->
+    <!-- Slot: default — Provide complete modal content to fully customize layout. Fallback form is used when slot is empty. -->
     <slot v-if="hasSlot" />
 
     <!-- Data-driven fallback layout -->
@@ -69,6 +69,29 @@ import type { PropType } from 'vue'
  *
  * Reference: USWDS Modal guidance (focus handling, forced action)
  * https://designsystem.digital.gov/components/modal/
+ *
+ * @component ccmModal
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Fallback Layout
+ * <ccmModal
+ *   v-model:open="isOpen"
+ *   title="Confirm delete"
+ *   message="Are you sure? This cannot be undone."
+ *   :actions="[
+ *     { label: 'Cancel', value: 'cancel', variant: 'secondary' },
+ *     { label: 'Delete', value: 'delete', variant: 'primary', color: 'fail' }
+ *   ]"
+ * />
+ *
+ * @example Custom Slot Content
+ * <ccmModal v-model:open="isOpen">
+ *   <div style="padding: var(--space-m);">
+ *     <h2>Custom Content</h2>
+ *     <p>Place any markup here.</p>
+ *   </div>
+ * </ccmModal>
  */
 
 defineOptions({
