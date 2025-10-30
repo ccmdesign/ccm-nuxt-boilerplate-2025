@@ -7,30 +7,23 @@
     :aria-label="ariaLabel || 'Breadcrumbs'"
     role="navigation"
   >
-    <ol class="ccm-breadcrumb__list">
-      <li
-        v-for="(item, index) in items"
-        :key="index"
-        class="ccm-breadcrumb__item"
-      >
+    <ol class="cluster">
+      <li v-for="(item, index) in items" :key="index">
         <template v-if="index < items.length - 1">
-          <ccmButton
-            variant="link"
-            :size="size"
+          <nuxt-link
             :to="item.to"
-            :href="item.href"
             :aria-label="item.ariaLabel || item.label"
-            :style="{ '--_ccm-button-padding-inline': `var(--space-${itemPaddingInline})` }"
           >
             {{ item.label }}
-          </ccmButton>
+          </nuxt-link>
 
-          <span class="ccm-breadcrumb__separator" aria-hidden="true">
+          <span aria-hidden="true">
             <slot name="separator">
               <span v-if="separator === 'chevron'" class="icon">{{ iconName }}</span>
               <span v-else-if="separator === 'slash'">/</span>
             </slot>
           </span>
+
         </template>
 
         <template v-else>
@@ -178,36 +171,30 @@ useHead(() => ({
 <style scoped>
 .ccm-breadcrumb {
   display: block;
-  white-space: nowrap;
+  color: var(--color-primary);
+  padding-top: var(--space-2xs);
 }
 
-.ccm-breadcrumb[variant='wrap'] {
-  white-space: normal;
+.cluster { 
+  --_cluster-space: 0; 
+  align-items: baseline !important;
 }
 
-.ccm-breadcrumb__list {
-  display: flex;
-  align-items: center;
-  gap: var(--_ccm-breadcrumb-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.icon {
+  vertical-align: middle;
+  opacity: 0.5;
+  transform: translateY(-2px);
 }
 
-.ccm-breadcrumb__item {
-  display: inline-flex;
-  align-items: center;
-}
 
-.ccm-breadcrumb__separator {
-  display: inline-flex;
-  align-items: center;
-  color: var(--_ccm-breadcrumb-separator-color);
-  margin-inline: var(--_ccm-breadcrumb-gap);
+li > a {
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+  &:visited { color: var(--color-primary); }
 }
 
 .ccm-breadcrumb__current {
-  color: currentColor;
+  font-weight: var(--font-weight-bold);
 }
 </style>
 

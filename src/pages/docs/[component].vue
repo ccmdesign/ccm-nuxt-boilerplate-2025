@@ -2,14 +2,68 @@
 import type { ComponentDoc } from '~/utils/parseComponentDocs'
 
 const route = useRoute()
-const componentName = route.params.component as string
+const componentParam = route.params.component as string
 
-// Fetch component docs from static build output (avoid /docs/* route conflicts)
-const { data: metadata, error: fetchError, pending: loading } = await useFetch<ComponentDoc>(
-  `/component-docs/${componentName}.json`
+const toComponentName = (value: string) => {
+  if (!value) return ''
+  if (!value.includes('-')) return value
+  return value
+    .split('-')
+    .map((segment, index) => index === 0 ? segment : segment.charAt(0).toUpperCase() + segment.slice(1))
+    .join('')
+}
+
+const fallbackComponentName = toComponentName(componentParam)
+const resolvedComponentName = ref(fallbackComponentName)
+const componentCandidates = Array.from(new Set([componentParam, fallbackComponentName].filter(Boolean)))
+
+const fetchComponentDoc = async (): Promise<ComponentDoc> => {
+  for (const name of componentCandidates) {
+    try {
+      const doc = await $fetch<ComponentDoc>(`/component-docs/${name}.json`)
+      resolvedComponentName.value = doc?.tags?.component || name
+      return doc
+    } catch {}
+  }
+
+  for (const name of componentCandidates) {
+    try {
+      const doc = await $fetch<ComponentDoc>(`/api/component-docs/${name}`)
+      resolvedComponentName.value = doc?.tags?.component || name
+      return doc
+    } catch {}
+  }
+
+  throw createError({
+    statusCode: 404,
+    statusMessage: `Component documentation not found for "${componentParam}"`
+  })
+}
+
+const { data: metadata, error: fetchError, pending: loading } = await useAsyncData(
+  `docs-component-${componentParam}`,
+  fetchComponentDoc
 )
 
 const error = computed(() => fetchError.value?.message || null)
+const currentComponentLabel = computed(() =>
+  metadata.value?.displayName || resolvedComponentName.value || componentParam
+)
+const breadcrumbItems = computed(() => {
+  const items = [
+    {
+      label: 'Documentation',
+      to: '/docs'
+    }
+  ]
+
+  const current = currentComponentLabel.value
+  if (current) {
+    items.push({ label: current })
+  }
+
+  return items
+})
 
 // Tab state
 const activeTab = ref(0)
@@ -27,7 +81,7 @@ const tabConfig = computed(() => {
   })
 
   // Docs tab
-  if (metadata.value.props.length > 0) {
+  if ((metadata.value.props?.length || 0) > 0) {
     tabs.push({
       id: 'docs',
       label: 'Docs'
@@ -35,7 +89,7 @@ const tabConfig = computed(() => {
   }
 
   // Example tab
-  if (metadata.value.examples.length > 0) {
+  if ((metadata.value.examples?.length || 0) > 0) {
     tabs.push({
       id: 'example',
       label: 'Example'
@@ -70,9 +124,7 @@ useHead({
     <!-- Error State -->
     <ccmHero v-else-if="error" title="Error" tagline="Failed to load component documentation">
       <template #top>
-        <div class="docs-breadcrumb">
-          <NuxtLink to="/docs">Documentation</NuxtLink>
-        </div>
+        <ccmBreadcrumb :items="breadcrumbItems" size="xs" />
       </template>
       <template #bottom>
         <p>{{ error }}</p>
@@ -87,29 +139,25 @@ useHead({
         backgroundColor="color-primary-tint-20"
       >
         <hgroup>
-          <h4>{{ metadata.tags.category }} {{ metadata.tags.standards ? '• ' + metadata.tags.standards : '' }}</h4>
+          <h4>{{ metadata.tags?.category }} {{ metadata.tags?.standards ? '• ' + metadata.tags?.standards : '' }}</h4>
           <h2>{{ metadata.displayName }}</h2>
           <p v-if="metadata.description">{{ metadata.description }}</p>
         </hgroup>
 
         <template #bottom>
           <div class="docs-meta">
-            <ccmChip v-if="metadata.tags.category" color="primary" variant="filled" size="xs">
-              {{ metadata.tags.category }}
+            <ccmChip v-if="metadata.tags?.category" color="primary" variant="filled" size="xs">
+              {{ metadata.tags?.category }}
             </ccmChip>
-            <ccmChip v-if="metadata.tags.standards" color="success" variant="filled" size="xs">
-              {{ metadata.tags.standards }}
+            <ccmChip v-if="metadata.tags?.standards" color="success" variant="filled" size="xs">
+              {{ metadata.tags?.standards }}
             </ccmChip>
           </div>
         </template>
       </ccmHero>
 
-      <ccm-section size="xs">
-        <div class="docs-breadcrumb">
-          <NuxtLink to="/docs">Documentation</NuxtLink>
-          <span class="separator">/</span>
-          <span class="current">{{ metadata.displayName }}</span>
-        </div>
+      <ccm-section size="xs" background-color="color-primary-tint-05">
+        <ccmBreadcrumb :items="breadcrumbItems" />
       </ccm-section>
 
       <!-- Tabs -->
@@ -131,18 +179,22 @@ useHead({
             <!-- Code Tab -->
             <section v-if="activeTab === 0" role="tabpanel" class="code-content">
               <h3>Component Source</h3>
-              <ComponentSource :name="componentName" />
+              <ComponentSource :name="resolvedComponentName" />
             </section>
             
             <!-- Docs Tab -->
-            <section v-else-if="activeTab === 1 && metadata.props.length > 0" role="tabpanel" class="docs-content">
+            <section v-else-if="activeTab === 1 && (metadata.props?.length || 0) > 0" role="tabpanel" class="docs-content">
               <h3>Props</h3>
               <PropsTable :props="metadata.props" />
             </section>
             
             <!-- Example Tab -->
-            <section v-else-if="activeTab === (metadata.props.length > 0 ? 2 : 1) && metadata.examples.length > 0" role="tabpanel" class="examples-content">
-              <div v-for="(example, index) in metadata.examples" :key="index" class="example">
+            <section
+              v-else-if="activeTab === ((metadata.props?.length || 0) > 0 ? 2 : 1) && (metadata.examples?.length || 0) > 0"
+              role="tabpanel"
+              class="examples-content"
+            >
+              <div v-for="(example, index) in metadata.examples || []" :key="index" class="example">
                 <h3>{{ example.title }}</h3>
                 <p v-if="example.description" class="example-description">{{ example.description }}</p>
                 <div class="demo-container">

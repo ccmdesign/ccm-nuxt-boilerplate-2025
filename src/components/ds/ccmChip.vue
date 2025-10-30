@@ -85,7 +85,7 @@
  * <ccmChip dismissible interactive label="Remove me" />
  *
  * @example As Link
- * <ccmChip to="/docs/components" label="Docs" />
+ * <ccmChip to="/docs/ccm-chip" label="Docs" />
  */
 import { computed } from 'vue'
 
@@ -104,7 +104,7 @@ const props = defineProps({
 
   /**
    * NuxtLink target. When provided, chip renders as `NuxtLink` and emits `click` on activation.
-   * Example: '/docs/components'.
+   * Example: '/docs/ccm-chip'.
    */
   to: { type: String, default: null },
 

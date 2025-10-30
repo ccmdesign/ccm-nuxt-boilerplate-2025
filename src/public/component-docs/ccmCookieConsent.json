@@ -1,0 +1,63 @@
+{
+  "displayName": "ccmCookieConsent",
+  "description": "",
+  "props": [
+    {
+      "name": "content",
+      "description": "",
+      "type": "Object as () => ContentConfig",
+      "required": true
+    },
+    {
+      "name": "answered",
+      "description": "",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "null"
+    },
+    {
+      "name": "cookieKey",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'cookie-consent'"
+    },
+    {
+      "name": "cookieMaxAge",
+      "description": "",
+      "type": "number",
+      "required": false,
+      "defaultValue": "31536000"
+    },
+    {
+      "name": "inset",
+      "description": "",
+      "type": "string|number",
+      "required": false,
+      "defaultValue": "'16px'"
+    },
+    {
+      "name": "offset",
+      "description": "",
+      "type": "string|number",
+      "required": false,
+      "defaultValue": "'16px'"
+    },
+    {
+      "name": "zIndex",
+      "description": "",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1000"
+    },
+    {
+      "name": "ariaLabel",
+      "description": "",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Cookie consent'"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

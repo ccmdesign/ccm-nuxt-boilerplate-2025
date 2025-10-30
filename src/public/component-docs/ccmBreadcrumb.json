@@ -1,0 +1,78 @@
+{
+  "displayName": "ccmBreadcrumb",
+  "description": "",
+  "props": [
+    {
+      "name": "is",
+      "description": "Root element tag (navigation landmark recommended).",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'nav'"
+    },
+    {
+      "name": "items",
+      "description": "Ordered list of breadcrumb items. Last item is treated as current page.",
+      "type": "BreadcrumbItem[]",
+      "required": false,
+      "defaultValue": "() => []"
+    },
+    {
+      "name": "size",
+      "description": "Control link size; forwarded to ccmButton.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'s'"
+    },
+    {
+      "name": "variant",
+      "description": "Visual variant: default (no wrap) or wrap (allow line wrap).",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'default'"
+    },
+    {
+      "name": "separator",
+      "description": "Separator style: chevron, slash, or custom via #separator slot.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'chevron'"
+    },
+    {
+      "name": "iconName",
+      "description": "Icon name for chevron separator, used with .icon utility.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'chevron_right'"
+    },
+    {
+      "name": "itemPaddingInline",
+      "description": "Inline padding for link items (space token key).",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'2xs'"
+    },
+    {
+      "name": "ariaLabel",
+      "description": "Aria-label for the nav landmark.",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Breadcrumbs'"
+    },
+    {
+      "name": "includeJsonLd",
+      "description": "Include schema.org JSON-LD BreadcrumbList in document head.",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "name": "baseUrl",
+      "description": "Absolute base URL for JSON-LD items (e.g., https://example.com).",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

@@ -3,36 +3,70 @@
   "description": "",
   "props": [
     {
-      "name": "onClose",
-      "description": "",
-      "type": "func",
+      "name": "items",
+      "description": "Menu items to render. Each item may include an optional single-level `children` array.",
+      "type": "Array<MenuItem>",
+      "required": false
+    },
+    {
+      "name": "bgColor",
+      "description": "Background color. Applied to `--_ccm-menu-bg`.",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "color",
+      "description": "Text color. Applied to `--_ccm-menu-color`.",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "padding",
+      "description": "Padding for the nav container. Applied to `--_ccm-menu-padding`.",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "activePath",
+      "description": "Current path used to mark the active item or its child as active.",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "ariaLabel",
+      "description": "Accessible label for the nav region.",
+      "type": "string",
       "required": false,
-      "defaultValue": "null"
+      "defaultValue": "'Main'"
+    },
+    {
+      "name": "onClose",
+      "description": "Close callback provided by ccmMenuButton. Presence enables application-menu mode.",
+      "type": "TSParenthesizedType | null",
+      "required": false
     },
     {
       "name": "onSelect",
-      "description": "",
-      "type": "func",
-      "required": false,
-      "defaultValue": "null"
+      "description": "Select callback provided by ccmMenuButton. Presence enables application-menu mode.",
+      "type": "TSParenthesizedType | null",
+      "required": false
     },
     {
       "name": "buttonRef",
-      "description": "",
-      "type": "object",
-      "required": false,
-      "defaultValue": "null"
+      "description": "Reference to trigger button provided by ccmMenuButton (optional).",
+      "type": "any",
+      "required": false
     },
     {
       "name": "placement",
-      "description": "",
+      "description": "Placement hint for positioning; forwarded as data attribute in app mode.",
       "type": "string",
       "required": false,
       "defaultValue": "'bottom-start'"
     },
     {
       "name": "size",
-      "description": "",
+      "description": "Size hint (s|m|l) used for spacing in app mode.",
       "type": "string",
       "required": false,
       "defaultValue": "'m'"

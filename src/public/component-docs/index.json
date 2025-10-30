@@ -5,6 +5,11 @@
     "description": ""
   },
   {
+    "name": "ccmBreadcrumb",
+    "displayName": "ccmBreadcrumb",
+    "description": ""
+  },
+  {
     "name": "ccmButton",
     "displayName": "ccmButton",
     "description": "Primary button component following all 10 Component Standards.\n\nA versatile button component that supports multiple variants, sizes, and colors.\nCan render as button, link (NuxtLink), or anchor based on props. Includes full\naccessibility support with proper ARIA attributes and keyboard navigation.\n\nUses semantic color tokens for variants. Sizes follow s/m/l/xl scale.\nSee Component Design Decisions for full rationale."
@@ -27,6 +32,11 @@
   {
     "name": "ccmChip",
     "displayName": "ccmChip",
+    "description": ""
+  },
+  {
+    "name": "ccmCookieConsent",
+    "displayName": "ccmCookieConsent",
     "description": ""
   },
   {
@@ -65,6 +75,11 @@
     "description": ""
   },
   {
+    "name": "ccmModal",
+    "displayName": "ccmModal",
+    "description": "Accessible modal built on the native <dialog> element.\n\n- Slot-first API: provide full custom content in the default slot\n- Data-driven fallback via { title, message, actions }\n- v-model:open controls visibility; also exposes open()/close()\n- ESC/backdrop close with optional forced-action mode\n- Style control through CSS variables: padding and box-shadow\n\nReference: USWDS Modal guidance (focus handling, forced action)\nhttps://designsystem.digital.gov/components/modal/"
+  },
+  {
     "name": "ccmSearchBox",
     "displayName": "ccmSearchBox",
     "description": ""
@@ -73,6 +88,11 @@
     "name": "ccmSection",
     "displayName": "ccmSection",
     "description": "Layout section component with flexible content areas and optional side images.\n\nProvides a structured container for page sections with configurable padding and background.\nSupports three content slots (default, left, right) for flexible layouts. When image props\nare provided, they render in the left/right slots automatically. Uses semantic design tokens\nfor consistent spacing and theming across the application.\n\nFollows all 10 Component Standards with positional slot naming and CSS variable patterns."
+  },
+  {
+    "name": "ccmTable",
+    "displayName": "ccmTable",
+    "description": ""
   },
   {
     "name": "ccmTabs",

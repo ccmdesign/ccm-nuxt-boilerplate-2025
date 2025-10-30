@@ -1,0 +1,71 @@
+{
+  "displayName": "ccmModal",
+  "description": "Accessible modal built on the native <dialog> element.\n\n- Slot-first API: provide full custom content in the default slot\n- Data-driven fallback via { title, message, actions }\n- v-model:open controls visibility; also exposes open()/close()\n- ESC/backdrop close with optional forced-action mode\n- Style control through CSS variables: padding and box-shadow\n\nReference: USWDS Modal guidance (focus handling, forced action)\nhttps://designsystem.digital.gov/components/modal/",
+  "props": [
+    {
+      "name": "open",
+      "description": "v-model for modal visibility",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "forceAction",
+      "description": "When true, prevent ESC/backdrop/close button from closing",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "name": "showClose",
+      "description": "Show the floating close button in fallback layout",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "name": "closeLabel",
+      "description": "Accessible close label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Close this window'"
+    },
+    {
+      "name": "title",
+      "description": "Fallback layout title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "''"
+    },
+    {
+      "name": "message",
+      "description": "Fallback layout message",
+      "type": "string",
+      "required": false,
+      "defaultValue": "''"
+    },
+    {
+      "name": "actions",
+      "description": "Fallback layout actions",
+      "type": "ModalAction[]",
+      "required": false,
+      "defaultValue": "() => []"
+    },
+    {
+      "name": "boxShadow",
+      "description": "CSS shadow token or any CSS value (e.g., shadow-soft, 0 1rem 2rem rgba(...))",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'shadow-soft'"
+    },
+    {
+      "name": "padding",
+      "description": "Padding scale token from space scale (e.g., s, m, l) or any CSS length",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'m'"
+    }
+  ],
+  "examples": [],
+  "tags": {}
+}

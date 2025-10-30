@@ -43,6 +43,7 @@ export default defineContentConfig({
       type: 'page',
       source: {
         include: 'docs/**/*.md',
+        // Component API docs are generated from src/components/ds/*.vue
         exclude: ['docs/components/**/*.md'],
         cwd: contentDir
       },

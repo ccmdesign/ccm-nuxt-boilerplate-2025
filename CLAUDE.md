@@ -86,7 +86,7 @@ When implementing features, follow the **composition-first** approach:
 **Quick Reference:**
 - **DS components**: All available components are in [`src/components/ds/`](src/components/ds/) - each prefixed with `ccm`
 - **Component demos**: Interactive demos at [`src/pages/docs/`](src/pages/docs/)
-- **Component docs**: Official documentation in [`src/content/docs/components/`](src/content/docs/components/)
+- **Component docs**: Auto-generated JSON in [`src/public/component-docs/`](src/public/component-docs/) served via `/docs/<component>`
 - **Utility classes**: Spacing (`.padding-block\:m`), colors (`.color\:primary`), typography (`.font-size\:1`)
 - **Design tokens**: 800+ tokens for colors, spacing, typography (use semantic tokens first: `--color-primary`, `--space-m`)
 - **Composables**: `useContentStream()`, `useContentItem()`, `useSlugify()`

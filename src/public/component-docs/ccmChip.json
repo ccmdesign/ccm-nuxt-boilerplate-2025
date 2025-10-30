@@ -11,7 +11,7 @@
     },
     {
       "name": "to",
-      "description": "NuxtLink target. When provided, chip renders as `NuxtLink` and emits `click` on activation.\nExample: '/docs/components'.",
+      "description": "NuxtLink target. When provided, chip renders as `NuxtLink` and emits `click` on activation.\nExample: '/docs/ccm-chip'.",
       "type": "string",
       "required": false,
       "defaultValue": "null"
