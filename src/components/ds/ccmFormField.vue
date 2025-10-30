@@ -19,7 +19,7 @@
 
     <!-- Input wrapper with slot -->
     <div class="ccm-form-field__input-wrapper">
-      <!-- Default slot: place input/textarea/select here. Receives scoped bindings { inputProps, labelProps, fieldState } -->
+``      <!-- Default slot: place input/textarea/select here. Receives scoped bindings { inputProps, labelProps, fieldState } -->
       <slot v-bind="slotBindings">
         <!-- Fallback: Default text input for graceful degradation -->
         <input
