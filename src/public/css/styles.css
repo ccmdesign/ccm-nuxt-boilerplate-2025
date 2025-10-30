@@ -6,6 +6,9 @@
 @import "base/typography.css";
 @import "base/forms.css";
 
+/* Defaults Layer */
+@import "base/tables.css";
+
 /* Tokens Layer */
 @import 'tokens/fonts.css';
 @import 'tokens/primitive-colors.css';

@@ -1,3 +1,4 @@
+@layer defaults {
 /*==========
 #Table #Variables
 ==========*/
@@ -65,26 +66,26 @@ table {
   /*===== 
       #Spacing
   =====*/ 
-  --tableCellVertPadding: var(--space-2xs, 0.375rem);
-  --tableCellHorzPadding: var(--space-xs, 0.6875rem);
-  --tableTextAlign: left;
-  --tableVertAlign: middle;
+  --_table-cell-padding-block: var(--theme-table-cell-padding-block, var(--space-2xs, 0.375rem));
+  --_table-cell-padding-inline: var(--theme-table-cell-padding-inline, var(--space-xs, 0.6875rem));
+  --_table-text-align: var(--theme-table-text-align, left);
+  --_table-vertical-align: var(--theme-table-vertical-align, middle);
 
 
   /*=====
       #Colors
   =====*/
-  --tableBaseTextColor: var(--color-text, #373737);
+  --_table-text-color: var(--theme-table-text-color, var(--color-text, #373737));
 
 
   /*===== 
       #Background
   =====*/ 
-  --tableBodyPrimaryBgColor: transparent;
-  --tableBodyAlternatingBgColor: var(--color-base-super-light, #f3f3f3);
+  --_table-body-bg: var(--theme-table-body-bg, transparent);
+  --_table-body-bg-alt: var(--theme-table-body-bg-alt, var(--color-base-super-light, #f3f3f3));
 
-  --tablePrimaryBgColor: var(--tableBodyPrimaryBgColor);
-  --tableAlternatingBgColor: var(--tableBodyAlternatingBgColor);
+  --_table-row-bg: var(--_table-body-bg);
+  --_table-row-bg-alt: var(--_table-body-bg-alt);
 }
 
 
@@ -96,32 +97,32 @@ we have the ability to change styles by changing values of the variables
 thead,
 tfoot,
 tbody {
-  --borderWidth: var(--tableCellBorderWidth);
+  --_table-section-border-width: var(--_table-cell-border-width);
 }
 
 /* Not Necessary, but in case we want the header rows to be different from the body rows*/
 thead,
 tfoot {
-  --tablePrimaryBgColor: var(--tableBodyAlternatingBgColor);
-  --tableAlternatingBgColor: var(--tableBodyPrimaryBgColor);
+  --_table-row-bg: var(--_table-body-bg-alt);
+  --_table-row-bg-alt: var(--_table-body-bg);
 }
 
 /* thead will have bigger th and td*/
 thead {
-  --tableHeaderSize: var(--tableColHeaderSize);
-  --tableCellSize: var(--tableBiggerTextSize);
+  --_table-header-size: var(--_table-col-header-size);
+  --_table-cell-font-size: var(--_table-text-size-bigger);
 }
 
 /* tfoot will have smaller th and td*/
 tfoot {
-  --tableHeaderSize: var(--tableSmallestTitleSize);
-  --tableCellSize: var(--tableSmallerTextSize);
+  --_table-header-size: var(--_table-title-size-smallest);
+  --_table-cell-font-size: var(--_table-text-size-smaller);
 }
 
 /* tbody is the standard*/
 tbody {
-  --tableHeaderSize: var(--tableRowHeaderSize);
-  --tableCellSize: var(--tableCellSize);
+  --_table-header-size: var(--_table-row-header-size);
+  --_table-cell-font-size: var(--_table-cell-font-size);
 }
 
 /*=====
@@ -131,17 +132,17 @@ tbody {
 /* intentionally separate the settings from the application for readability */ 
 /* stylelint-disable no-duplicate-selectors */
 table {
-  color: var(--tableBaseTextColor);
-  font-family: var(--tableBaseFontFamily);
-  border-collapse: var(--tableBorderCollapse);
+  color: var(--_table-text-color);
+  font-family: var(--_table-font-family-base);
+  border-collapse: var(--_table-border-collapse);
 }
 
 /* stylelint-enable no-duplicate-selectors */
 
 caption {
-  font-style: var(--tableCaptionFontStyle);
-  text-transform: var(--tableCaptionTransform);
-  font-size:  var(--tableSmallestTextSize);
+  font-style: var(--_table-caption-font-style);
+  text-transform: var(--_table-caption-transform);
+  font-size:  var(--_table-text-size-smallest);
 }
 
 
@@ -150,46 +151,46 @@ caption {
 =====*/
 th,
 td {
-  text-align: var(--tableTextAlign);
-  vertical-align: var(--tableVertAlign);
-  line-height: var(--tableBaseLineHeight);
-  padding: var(--tableCellVertPadding) var(--tableCellHorzPadding);
-  border-style: var(--tableBorderStyle);
-  border-color: var(--tableBorderColor);
-  background-color: var(--tableCellBgColor);
+  text-align: var(--_table-text-align);
+  vertical-align: var(--_table-vertical-align);
+  line-height: var(--_table-line-height-base);
+  padding: var(--_table-cell-padding-block) var(--_table-cell-padding-inline);
+  border-style: var(--_table-border-style);
+  border-color: var(--_table-border-color);
+  background-color: var(--_table-cell-bg);
 }
 
 td {
-  font-size: var(--tableCellSize);
-  border-width: var(--borderWidth);
+  font-size: var(--_table-cell-font-size);
+  border-width: var(--_table-section-border-width);
 }
 
 th {
-  font-family: var(--tableTitleFontFamily);
+  font-family: var(--_table-font-family-title);
   font-weight: var(--font-weight-bold, 700);
-  font-size: var(--tableHeaderSize);
-  border-width: var(--tableHeaderBorderWidth);
+  font-size: var(--_table-header-size);
+  border-width: var(--_table-header-border-width);
 }
 
 th[scope="rowgroup"] {
-  font-size: var(--tableBiggestTitleSize);
-  padding: var(--tableCellVertPadding);
+  font-size: var(--_table-title-size-biggest);
+  padding: var(--_table-cell-padding-block);
   border-width: 0;
 }
 
 thead th {
-  border-bottom-width: var(--borderWidth);
+  border-bottom-width: var(--_table-section-border-width);
 }
 
 tfoot th {
-border-top-width: var(--borderWidth);
+border-top-width: var(--_table-section-border-width);
 }
 
 th:empty,
 td:empty {
   padding: 0;
   border-width: 0;
-  --tableCellBgColor: transparent;
+  --_table-cell-bg: transparent;
 }
 
 /*=====
@@ -206,9 +207,10 @@ This also means that setting a color based on nth column has lower specificity:
 */
 
 tr {
-  --tableCellBgColor: var(--tablePrimaryBgColor);;
+  --_table-cell-bg: var(--_table-row-bg);
 }
 
 tr:nth-child(even) {
-  --tableCellBgColor: var(--tableAlternatingBgColor);
+  --_table-cell-bg: var(--_table-row-bg-alt);
+}
 }
