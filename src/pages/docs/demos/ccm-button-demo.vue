@@ -149,6 +149,17 @@
       </div>
     </div>
   </ccm-section>
+  <ccm-section>
+    <div class="stack">
+      <h2>Button Groups</h2>
+      <ccmButtonGroup>
+        <ccmButton color="primary" variant="primary">Button 1</ccmButton>
+        <ccmButton color="primary" variant="secondary">Button 2</ccmButton>
+        <ccmButton color="fail" variant="secondary" disabled>Button 3</ccmButton>
+        <ccmButton color="primary" variant="secondary" disabled>Button 4</ccmButton>
+      </ccmButtonGroup>
+    </div>
+  </ccm-section>
 </template>
 
 <script setup lang="ts">
