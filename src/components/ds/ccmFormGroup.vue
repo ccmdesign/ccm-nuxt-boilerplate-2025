@@ -4,7 +4,7 @@
 <template>
   <div
     :is="is"
-    class="ccm-button-group"
+    class="ccm-form-group"
     :variant="variant"
     :style="cssVars"
     :role="role"
@@ -30,29 +30,29 @@ import { computed } from 'vue'
  * Use for action groups, toolbar-style controls, or any context where buttons
  * should appear as a single cohesive unit.
  *
- * @component ccmButtonGroup
+ * @component ccmFormGroup
  * @category molecule
  * @standards all-10
  *
- * @example Basic Button Group
- * <ccmButtonGroup>
+ * @example Basic Form Group
+ * <ccmFormGroup>
  *   <ccmButton>Cancel</ccmButton>
  *   <ccmButton variant="primary">Save</ccmButton>
- * </ccmButtonGroup>
+ * </ccmFormGroup>
  *
  * @example Multiple Buttons
- * <ccmButtonGroup>
+ * <ccmFormGroup>
  *   <ccmButton size="s">Edit</ccmButton>
  *   <ccmButton size="s">Delete</ccmButton>
  *   <ccmButton size="s">Share</ccmButton>
- * </ccmButtonGroup>
+ * </ccmFormGroup>
  *
  * @example With Toolbar Role
- * <ccmButtonGroup role="toolbar" aria-label="Text formatting">
+ * <ccmFormGroup role="toolbar" aria-label="Text formatting">
  *   <ccmButton variant="ghost" size="s">Bold</ccmButton>
  *   <ccmButton variant="ghost" size="s">Italic</ccmButton>
  *   <ccmButton variant="ghost" size="s">Underline</ccmButton>
- * </ccmButtonGroup>
+ * </ccmFormGroup>
  */
 
 defineOptions({
@@ -65,15 +65,15 @@ const props = defineProps({
   is: { type: String, default: 'div' },
 
   // Visual props
-  /** Padding scale for the group container; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-button-group-padding. */
+  /** Padding scale for the group container; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-form-group-padding. */
   size: { type: String, default: 'm' },
   /** Presentation style variant. Use attribute selectors in CSS to style variants (e.g., [variant='attached']). */
   variant: { type: String, default: 'default' },
-  /** Gap spacing between grouped buttons; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-button-group-gap. */
+  /** Gap spacing between grouped buttons; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-form-group-gap. */
   gap: { type: String, default: 'xs' },
-  /** Background color design token name (without -- prefix). Example: 'color-surface-subtle' or 'color-brand-500'. Maps to --_ccm-button-group-background-color. */
+  /** Background color design token name (without -- prefix). Example: 'color-surface-subtle' or 'color-brand-500'. Maps to --_ccm-form-group-background-color. */
   backgroundColor: { type: String, default: 'transparent' },
-  /** Border radius token for outer corners (e.g., s, m, l, pill). Maps to --_ccm-button-group-border-radius. */
+  /** Border radius token for outer corners (e.g., s, m, l, pill). Maps to --_ccm-form-group-border-radius. */
   borderRadius: { type: String, default: 'm' },
 
   // Accessibility props
@@ -84,7 +84,7 @@ const props = defineProps({
 })
 
 const cssVars = computed(() => ({
-  '--_ccm-button-group-border-radius': `var(--radius-${props.borderRadius})`
+  '--_ccm-form-group-border-radius': `var(--radius-${props.borderRadius})`
 }))
 
 const computedAriaLabel = computed(() => {
@@ -93,26 +93,27 @@ const computedAriaLabel = computed(() => {
 </script>
 
 <style scoped>
-.ccm-button-group {
+.ccm-form-group {
   display: inline-flex;
   gap: 0;
 }
 
-.ccm-button-group > :deep(button:not(:first-child, :last-child)) {
+.ccm-form-group > :deep(button:not(:first-child, :last-child)) {
   border-radius: 0;
 }
 
-.ccm-button-group > :deep(button:not(:first-child)) {
+.ccm-form-group > :deep(button:not(:first-child)) {
   margin-inline-start: -1px;
 }
 
-.ccm-button-group > :deep(button:first-child) {
+.ccm-form-group > :deep(button:first-child) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-.ccm-button-group > :deep(button:last-child) {
+.ccm-form-group > :deep(button:last-child) {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
 </style>
+

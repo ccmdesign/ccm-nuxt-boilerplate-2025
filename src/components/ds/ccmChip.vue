@@ -131,7 +131,7 @@ const props = defineProps({
    * Visual size preset.
    * Valid values: 'xs' | 's' | 'm'. Defaults to 'm'.
    */
-  size: { type: String as PropType<'xs' | 's' | 'm'>, default: 'm' },
+  size: { type: String as PropType<'xs' | 's' | 'm'>, default: 's' },
 
   /**
    * Visual style variant.
