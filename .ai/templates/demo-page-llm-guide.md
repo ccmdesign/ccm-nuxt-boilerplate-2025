@@ -41,6 +41,17 @@ definePageMeta({
 - **Stateful Props:** For booleans like `disabled`, show both true/false versions side by side in the same cluster/stack.
 - **ARIA / A11y Flags:** If the component exposes ARIA-related props, include at least one example highlighting them and note their effect in surrounding text.
 
+## Documentation Sync
+- After all example sections, append one `ccmSection` dedicated to source documentation (title it `Documentation`).
+- Copy JSDoc verbatim from the component file:
+  - The top-level `/** ... */` block attached to the component export.
+  - Any `/** ... */` blocks attached to props, emits, exposes, or composables that are part of the public API.
+- Preserve original ordering and spacing. Do **not** paraphrase, translate, or merge lines; treat it as snapshot text.
+- Render each distinct JSDoc block inside its own `<pre><code class="language-text">` so the markdown formatting survives untouched.
+- Prepend the block with a small `<h3>` that names the scope (`Component`, `Prop: ariaLabel`, `Event: dismiss`, etc.) so readers can scan quickly.
+- If a prop lacks a `/** ... */` block in source, skip it (do not attempt to synthesize text).
+- Use a script utility (e.g. Node snippet or `rg` command) when available to extract the comment to avoid transcription errors; otherwise copy/paste exactly as written.
+
 ## Content Rules
 - Keep headings sequential (`<h2>` inside each `ccmSection`). Name sections after the prop or concept you are demonstrating.
 - Example labels should be literal and explain the state, e.g. `Disabled (primary)` or `Size: xl`.
