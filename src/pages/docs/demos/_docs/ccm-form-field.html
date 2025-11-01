@@ -1,0 +1,120 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmFormField</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Slot-first form field wrapper with labels, validation messages, and a11y wiring.
+ *
+ * Wraps any input/textarea/select via the default slot and provides automatic
+ * label association, aria-describedby wiring for help/validation messages, and
+ * consistent styles across sizes and validation states. Gracefully degrades by
+ * rendering a default text input when no slot content is provided.
+ *
+ * @component ccmFormField
+ * @category ds-form
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmFormField label=&quot;Name&quot; helpText=&quot;Your full legal name&quot; /&gt;
+ *
+ * @example With Scoped Slot
+ * &lt;ccmFormField label=&quot;Email&quot; v-slot=&quot;{ inputProps }&quot;&gt;
+ *   &lt;input v-bind=&quot;inputProps&quot; type=&quot;email&quot; required /&gt;
+ * &lt;/ccmFormField&gt;
+ *
+ * @example Validation States
+ * &lt;ccmFormField label=&quot;Username&quot; validationState=&quot;success&quot; successMessage=&quot;Looks good&quot; /&gt;
+ * &lt;ccmFormField label=&quot;Username&quot; validationState=&quot;error&quot; errorMessage=&quot;Already taken&quot; /&gt;
+ * &lt;ccmFormField label=&quot;Username&quot; validationState=&quot;warning&quot; warningMessage=&quot;Uncommon pattern&quot; /&gt;
+ *
+ * @example Label Positions
+ * &lt;ccmFormField label=&quot;Agree to terms&quot; labelPosition=&quot;inline&quot; v-slot=&quot;{ inputProps }&quot;&gt;
+ *   &lt;input v-bind=&quot;inputProps&quot; type=&quot;checkbox&quot; /&gt;
+ * &lt;/ccmFormField&gt;
+ * &lt;ccmFormField label=&quot;Search&quot; labelPosition=&quot;hidden&quot; v-slot=&quot;{ inputProps }&quot;&gt;
+ *   &lt;input v-bind=&quot;inputProps&quot; type=&quot;search&quot; aria-label=&quot;Search&quot; /&gt;
+ * &lt;/ccmFormField&gt;
+ *
+ * @example Sizes
+ * &lt;ccmFormField label=&quot;Small&quot; size=&quot;s&quot; /&gt;
+ * &lt;ccmFormField label=&quot;Medium&quot; size=&quot;m&quot; /&gt;
+ * &lt;ccmFormField label=&quot;Large&quot; size=&quot;l&quot; /&gt;
+ * &lt;ccmFormField label=&quot;XL&quot; size=&quot;xl&quot; /&gt;
+ *
+ * @example Custom Icon Slot
+ * &lt;ccmFormField label=&quot;Phone&quot; validationState=&quot;success&quot; v-slot=&quot;{ inputProps }&quot;&gt;
+ *   &lt;input v-bind=&quot;inputProps&quot; type=&quot;tel&quot; /&gt;
+ *   &lt;template #icon&gt;
+ *     &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;8&quot;/&gt;&lt;/svg&gt;
+ *   &lt;/template&gt;
+ * &lt;/ccmFormField&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: id</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Custom element id for the input. If omitted, a stable id is auto-generated and associated with the label. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: labelPosition</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Label placement. Valid values: top (default), inline, hidden */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: label</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Visible label text. When labelPosition=&quot;hidden&quot;, keep for a11y but hide visually; also consider aria-label on the input. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: helpText</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Helper text shown only in the default validation state. Included in aria-describedby. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: errorMessage</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Error message shown when validationState=&quot;error&quot;. Included in aria-describedby and sets aria-invalid. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: successMessage</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Success message shown when validationState=&quot;success&quot;. Included in aria-describedby. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: warningMessage</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Warning message shown when validationState=&quot;warning&quot;. Included in aria-describedby. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Control spacing and typography scale. Valid values: s, m, l, xl */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: validationState</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Visual and a11y state. Valid values: default, success, error, warning */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: required</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Adds a visual asterisk in the label. Use native required on the input to enforce validation. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: showValidationIcon</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Toggle the inline validation icon for non-default states. */
+    </code></pre>
+  </article>
+</div>

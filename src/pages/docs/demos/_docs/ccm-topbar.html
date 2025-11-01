@@ -1,0 +1,42 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmTopbar</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Topbar navigation component providing site header with logo and main navigation.
+ *
+ * A horizontal navigation bar component that displays the site logo/branding on the left
+ * and primary navigation links on the right. Uses CUBE CSS cluster utility for flexible
+ * layout. Includes semantic HTML with proper navigation role for accessibility.
+ *
+ * The logo slot allows custom branding content, defaulting to a site name link. Navigation
+ * menu items use semantic link styling with hover states. Designed to work seamlessly
+ * within layout components like ccmHero or standalone in page headers.
+ *
+ * @component ccmTopbar
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmTopbar /&gt;
+ *
+ * @example Custom Logo
+ * &lt;ccmTopbar&gt;
+ *   &lt;template #logo&gt;
+ *     &lt;nuxt-link to=&quot;/&quot;&gt;
+ *       &lt;img src=&quot;/logo.svg&quot; alt=&quot;Site Logo&quot; /&gt;
+ *     &lt;/nuxt-link&gt;
+ *   &lt;/template&gt;
+ * &lt;/ccmTopbar&gt;
+ *
+ * @example In Hero Layout
+ * &lt;ccmHero&gt;
+ *   &lt;template #top-bar&gt;
+ *     &lt;ccmTopbar /&gt;
+ *   &lt;/template&gt;
+ *   &lt;h1&gt;Page Title&lt;/h1&gt;
+ * &lt;/ccmHero&gt;
+ */
+    </code></pre>
+  </article>
+</div>

@@ -1,0 +1,103 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmSection</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Layout section component with flexible content areas and optional side images.
+ *
+ * Provides a structured container for page sections with configurable padding and background.
+ * Supports three content slots (default, left, right) for flexible layouts. When image props
+ * are provided, they render in the left/right slots automatically. Uses semantic design tokens
+ * for consistent spacing and theming across the application.
+ *
+ * Follows all 10 Component Standards with positional slot naming and CSS variable patterns.
+ *
+ * @component ccmSection
+ * @category ds-layout
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmSection&gt;
+ *   &lt;h2&gt;Section Title&lt;/h2&gt;
+ *   &lt;p&gt;Section content goes here.&lt;/p&gt;
+ * &lt;/ccmSection&gt;
+ *
+ * @example With Background Color
+ * &lt;ccmSection background-color=&quot;color-surface&quot; size=&quot;xl&quot;&gt;
+ *   &lt;h2&gt;Featured Section&lt;/h2&gt;
+ *   &lt;p&gt;This section has a colored background.&lt;/p&gt;
+ * &lt;/ccmSection&gt;
+ *
+ * @example With Side Images
+ * &lt;ccmSection
+ *   image-left=&quot;/images/left.jpg&quot;
+ *   image-left-alt=&quot;Left decorative image&quot;
+ *   image-right=&quot;/images/right.jpg&quot;
+ *   image-right-alt=&quot;Right decorative image&quot;
+ * &gt;
+ *   &lt;h2&gt;Center Content&lt;/h2&gt;
+ *   &lt;p&gt;Content between images.&lt;/p&gt;
+ * &lt;/ccmSection&gt;
+ *
+ * @example Custom Slot Layout
+ * &lt;ccmSection size=&quot;l&quot;&gt;
+ *   &lt;template #left&gt;
+ *     &lt;aside&gt;Left sidebar content&lt;/aside&gt;
+ *   &lt;/template&gt;
+ *   &lt;main&gt;Main content area&lt;/main&gt;
+ *   &lt;template #right&gt;
+ *     &lt;aside&gt;Right sidebar content&lt;/aside&gt;
+ *   &lt;/template&gt;
+ * &lt;/ccmSection&gt;
+ *
+ * @example Full Width Section
+ * &lt;ccmSection full-width background-color=&quot;color-primary&quot; size=&quot;2xl&quot;&gt;
+ *   &lt;h2&gt;Full Width Hero&lt;/h2&gt;
+ *   &lt;p&gt;This section spans the full viewport width.&lt;/p&gt;
+ * &lt;/ccmSection&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Padding size using design token scale (s, m, l, xl, 2xl). Controls vertical padding via --space-{size} token. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Background color token name (e.g., 'color-surface', 'color-primary'). Maps to --{backgroundColor} CSS variable. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: fullWidth</h3>
+    <pre class="doc-code"><code class="language-text">
+/** When true, section spans full viewport width. When false, content is constrained to container max-width. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: imageLeft</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Source URL for left-side image. Renders in #left slot when provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: imageLeftAlt</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Alt text for left-side image. Required for accessibility when imageLeft is provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: imageRight</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Source URL for right-side image. Renders in #right slot when provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: imageRightAlt</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Alt text for right-side image. Required for accessibility when imageRight is provided. */
+    </code></pre>
+  </article>
+</div>

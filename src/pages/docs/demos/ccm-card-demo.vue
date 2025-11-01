@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import documentationHtml from './_docs/ccm-card.html?raw'
+
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Card demos',
@@ -8,6 +10,8 @@ definePageMeta({
     size: 'l'
   }
 })
+
+const documentationFragment = documentationHtml
 </script>
 
 <template>
@@ -48,7 +52,12 @@ definePageMeta({
       </ccmCard>
     </div>
   </ccmSection>
-  
+  <ccmSection>
+    <div class="stack">
+      <h2>Documentation</h2>
+      <div v-html="documentationFragment" />
+    </div>
+  </ccmSection>
 </template>
 
 <style lang="css" scoped>

@@ -37,6 +37,12 @@
       </ccmFormField>
     </div>
   </ccmSection>
+  <ccmSection>
+    <div class="stack">
+      <h2>Documentation</h2>
+      <div v-html="documentationFragment" />
+    </div>
+  </ccmSection>
 </template>
 
 <style lang="css" scoped>
@@ -44,8 +50,10 @@
 </style>
 
 <script setup lang="ts">
+import documentationHtml from './_docs/ccm-form-field.html?raw'
+
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Form Field demos',
@@ -53,5 +61,7 @@ definePageMeta({
     size: 'l'
   }
 })
+
+const documentationFragment = documentationHtml
 
 </script>

@@ -1,0 +1,110 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmHero</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Hero section component for page headers and landing sections.
+ *
+ * A flexible banner component that provides structured slots for top navigation, main content,
+ * and bottom metadata. Supports multiple layout variants (default, minimal, full-screen) and
+ * size-based spacing. Uses semantic HTML with role=&quot;banner&quot; for accessibility.
+ *
+ * Default variant uses 16:7 aspect ratio. Minimal removes aspect ratio constraints.
+ * Full-screen variant stretches to 100vh for immersive landing experiences.
+ *
+ * @component ccmHero
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmHero
+ *   brow=&quot;Welcome&quot;
+ *   title=&quot;Hero Title&quot;
+ *   tagline=&quot;A compelling tagline that captures attention&quot;
+ * /&gt;
+ *
+ * @example With Slots
+ * &lt;ccmHero&gt;
+ *   &lt;template #top-bar&gt;
+ *     &lt;ccm-topbar /&gt;
+ *   &lt;/template&gt;
+ *   &lt;template #top&gt;
+ *     &lt;nav&gt;Breadcrumbs&lt;/nav&gt;
+ *   &lt;/template&gt;
+ *   &lt;h1&gt;Custom Heading&lt;/h1&gt;
+ *   &lt;template #bottom&gt;
+ *     &lt;ccm-byline author=&quot;John Doe&quot; date=&quot;2025-01-01&quot; /&gt;
+ *   &lt;/template&gt;
+ * &lt;/ccmHero&gt;
+ *
+ * @example Variants
+ * &lt;ccmHero variant=&quot;default&quot; title=&quot;Default Hero&quot; /&gt;
+ * &lt;ccmHero variant=&quot;minimal&quot; title=&quot;Minimal Hero&quot; /&gt;
+ * &lt;ccmHero variant=&quot;full-screen&quot; title=&quot;Full Screen Hero&quot; /&gt;
+ *
+ * @example Custom Background
+ * &lt;ccmHero
+ *   title=&quot;Custom Background&quot;
+ *   backgroundColor=&quot;color-secondary&quot;
+ * /&gt;
+ *
+ * @example Size Variations
+ * &lt;ccmHero size=&quot;s&quot; title=&quot;Small Padding&quot; /&gt;
+ * &lt;ccmHero size=&quot;m&quot; title=&quot;Medium Padding&quot; /&gt;
+ * &lt;ccmHero size=&quot;l&quot; title=&quot;Large Padding&quot; /&gt;
+ *
+ * @example Hidden Sections
+ * &lt;ccmHero hide-top title=&quot;No Top Section&quot; /&gt;
+ * &lt;ccmHero hide-bottom title=&quot;No Bottom Section&quot; /&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: brow</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Optional eyebrow text displayed above the main title. Renders as h4 when provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: title</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Main hero heading text. Renders as h1 when provided. Falls back to default slot if not provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: tagline</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Supporting tagline text displayed below the title. Renders as h3 when provided. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Custom background color using CSS custom property name (without -- prefix). Overrides default background. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Padding size following the s/m/l/xl scale. Controls vertical padding via --space-{size} token. Valid values: s, m, l, xl */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: variant</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Layout variant affecting aspect ratio and height. Valid values: default (16:7 aspect), minimal (auto height), full-screen (100vh) */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: hideTop</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Hide the top section (top-bar and top slots). When true, top navigation and related content is hidden. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: hideBottom</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Hide the bottom section (bottom slot). When true, bottom metadata and CTAs are hidden. Defaults to true. */
+    </code></pre>
+  </article>
+</div>

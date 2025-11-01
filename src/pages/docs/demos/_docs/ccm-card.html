@@ -1,0 +1,88 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmCard</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Accessible, themeable card/teaser for links and content previews.
+ *
+ * The entire card is a single interactive link (NuxtLink) with keyboard-focus styles,
+ * optional media via an image slot, and a CTA string/slot referenced by aria-describedby.
+ * Spacing and visuals are driven by semantic design tokens exposed as CSS custom properties.
+ *
+ * @component ccmCard
+ * @category ds-component
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccm-card to=&quot;/blog/my-post&quot; title=&quot;My Post&quot;&gt;
+ *   &lt;h3&gt;My Post&lt;/h3&gt;
+ *   &lt;p&gt;Short description of the post…&lt;/p&gt;
+ *   &lt;template #action&gt;Read more →&lt;/template&gt;
+ * &lt;/ccm-card&gt;
+ *
+ * @example With Custom Image Slot
+ * &lt;ccm-card to=&quot;/docs&quot; title=&quot;Documentation&quot;&gt;
+ *   &lt;h3&gt;Documentation&lt;/h3&gt;
+ *   &lt;p&gt;Explore the guides and API reference.&lt;/p&gt;
+ *   &lt;template #image&gt;
+ *     &lt;img src=&quot;/cover.jpg&quot; alt=&quot;Documentation cover&quot; /&gt;
+ *   &lt;/template&gt;
+ *   &lt;template #action&gt;Explore docs →&lt;/template&gt;
+ * &lt;/ccm-card&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: to</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Destination path or absolute URL for the card link.
+   * Use app-relative routes (e.g., &quot;/blog/post&quot;) or full URLs (e.g., &quot;https://example.com&quot;).
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: title</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Human-readable title used for the link's aria-label and the image alt text.
+   * Also used to generate a stable id for the CTA description.
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: image</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Image URL used by the default image rendering. Provide this when not supplying the #image slot.
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: action</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * CTA copy rendered in the `action` area and referenced by aria-describedby.
+   * Provide a short, imperative phrase (e.g., &quot;Read more →&quot;).
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Spacing scale key controlling internal padding and gaps.
+   * Valid values typically include: &quot;s&quot;, &quot;m&quot;, &quot;l&quot;, &quot;xl&quot;. Default is &quot;l&quot;.
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Design token name (without the var(--) wrapper) controlling the image area's background color.
+   * Example: &quot;color-neutral-tint-90&quot; → applied as var(--color-neutral-tint-90).
+   */
+    </code></pre>
+  </article>
+</div>

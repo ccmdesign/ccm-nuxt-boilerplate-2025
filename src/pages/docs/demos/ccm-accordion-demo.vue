@@ -35,7 +35,7 @@ import {
 } from 'vue'
 
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Accordion demos',

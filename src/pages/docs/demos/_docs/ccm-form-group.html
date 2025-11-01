@@ -1,0 +1,90 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmFormGroup</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Container component for grouping related buttons with shared borders and spacing.
+ *
+ * Groups multiple button elements together, removing border radius between them
+ * and applying negative margins to create a visually connected button group.
+ * Supports semantic variants via attribute selectors and customizable spacing
+ * through design tokens. Includes accessibility support with ARIA roles and labels.
+ *
+ * Use for action groups, toolbar-style controls, or any context where buttons
+ * should appear as a single cohesive unit.
+ *
+ * @component ccmFormGroup
+ * @category molecule
+ * @standards all-10
+ *
+ * @example Basic Form Group
+ * &lt;ccmFormGroup&gt;
+ *   &lt;ccmButton&gt;Cancel&lt;/ccmButton&gt;
+ *   &lt;ccmButton variant=&quot;primary&quot;&gt;Save&lt;/ccmButton&gt;
+ * &lt;/ccmFormGroup&gt;
+ *
+ * @example Multiple Buttons
+ * &lt;ccmFormGroup&gt;
+ *   &lt;ccmButton size=&quot;s&quot;&gt;Edit&lt;/ccmButton&gt;
+ *   &lt;ccmButton size=&quot;s&quot;&gt;Delete&lt;/ccmButton&gt;
+ *   &lt;ccmButton size=&quot;s&quot;&gt;Share&lt;/ccmButton&gt;
+ * &lt;/ccmFormGroup&gt;
+ *
+ * @example With Toolbar Role
+ * &lt;ccmFormGroup role=&quot;toolbar&quot; aria-label=&quot;Text formatting&quot;&gt;
+ *   &lt;ccmButton variant=&quot;ghost&quot; size=&quot;s&quot;&gt;Bold&lt;/ccmButton&gt;
+ *   &lt;ccmButton variant=&quot;ghost&quot; size=&quot;s&quot;&gt;Italic&lt;/ccmButton&gt;
+ *   &lt;ccmButton variant=&quot;ghost&quot; size=&quot;s&quot;&gt;Underline&lt;/ccmButton&gt;
+ * &lt;/ccmFormGroup&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: is</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Root HTML element tag for the group container. Common values: 'div', 'nav', 'section'. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Padding scale for the group container; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-form-group-padding. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: variant</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Presentation style variant. Use attribute selectors in CSS to style variants (e.g., [variant='attached']). */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: gap</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Gap spacing between grouped buttons; uses space tokens (e.g., 2xs, xs, s, m, l). Maps to --_ccm-form-group-gap. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Background color design token name (without -- prefix). Example: 'color-surface-subtle' or 'color-brand-500'. Maps to --_ccm-form-group-background-color. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: borderRadius</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Border radius token for outer corners (e.g., s, m, l, pill). Maps to --_ccm-form-group-border-radius. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: ariaLabel</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Accessible label for the group when no visible label exists. Recommended for toolbar or split button variants. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: role</h3>
+    <pre class="doc-code"><code class="language-text">
+/** ARIA role for the container. Common values: 'group', 'toolbar'. Use 'toolbar' for action toolbars. */
+    </code></pre>
+  </article>
+</div>

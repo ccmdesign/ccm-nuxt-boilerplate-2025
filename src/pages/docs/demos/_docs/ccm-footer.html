@@ -1,0 +1,52 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmFooter</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Site footer component providing a consistent bottom section for pages.
+ *
+ * Renders a simple, token-driven footer area with configurable padding size and
+ * background color via design tokens. Uses CUBE CSS conventions and semantic
+ * tokens for theming. Intended as a base footer wrapper to compose richer
+ * footer content as the design system evolves.
+ *
+ * @component ccmFooter
+ * @category organism
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmFooter /&gt;
+ *
+ * @example Sizes
+ * &lt;div&gt;
+ *   &lt;ccmFooter size=&quot;s&quot; /&gt;
+ *   &lt;ccmFooter size=&quot;m&quot; /&gt;
+ *   &lt;ccmFooter size=&quot;l&quot; /&gt;
+ * &lt;/div&gt;
+ *
+ * @example Custom Background (Design Token)
+ * &lt;ccmFooter backgroundColor=&quot;color-neutral-950&quot; /&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Background color token name (without var()). When provided, the footer
+   * background will use the CSS variable `--&lt;token&gt;` via `var(--&lt;token&gt;)`.
+   * Examples: `color-neutral-950`, `color-primary-tint-20`.
+   * Default `transparent` leaves background unchanged.
+   */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+   * Vertical padding size scale applied via CSS variables.
+   * Valid values: `xs`, `s`, `m`, `l`, `xl`, `2xl`, `3xl`.
+   */
+    </code></pre>
+  </article>
+</div>

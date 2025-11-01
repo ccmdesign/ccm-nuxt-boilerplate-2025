@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Search Box demos',

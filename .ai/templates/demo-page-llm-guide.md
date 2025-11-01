@@ -42,15 +42,22 @@ definePageMeta({
 - **ARIA / A11y Flags:** If the component exposes ARIA-related props, include at least one example highlighting them and note their effect in surrounding text.
 
 ## Documentation Sync
-- After all example sections, append one `ccmSection` dedicated to source documentation (title it `Documentation`).
-- Copy JSDoc verbatim from the component file:
-  - The top-level `/** ... */` block attached to the component export.
-  - Any `/** ... */` blocks attached to props, emits, exposes, or composables that are part of the public API.
-- Preserve original ordering and spacing. Do **not** paraphrase, translate, or merge lines; treat it as snapshot text.
-- Render each distinct JSDoc block inside its own `<pre><code class="language-text">` so the markdown formatting survives untouched.
-- Prepend the block with a small `<h3>` that names the scope (`Component`, `Prop: ariaLabel`, `Event: dismiss`, etc.) so readers can scan quickly.
-- If a prop lacks a `/** ... */` block in source, skip it (do not attempt to synthesize text).
-- Use a script utility (e.g. Node snippet or `rg` command) when available to extract the comment to avoid transcription errors; otherwise copy/paste exactly as written.
+- Generated fragments live in `src/pages/docs/demos/_docs/ccm-<component>.html`. Treat them as build artifacts—never edit by hand.
+- Regenerate a fragment with `npm run docs:sync -- <component>` (accepts names like `ccm-button`, `ccmButton`, or a path). Use `npm run docs:sync -- --all` when you need a full refresh.
+- `npm run dev` runs the docs watcher in parallel, so fragments refresh automatically while you work. The manual command is mainly for CI or one-off updates.
+- In a demo page:
+  - Import the fragment: `import documentationHtml from './_docs/ccm-button.html?raw'`
+  - Expose it in `<script setup>`: `const documentationFragment = documentationHtml`
+  - Render it inside a final section:
+```
+<ccmSection>
+  <div class="stack">
+    <h2>Documentation</h2>
+    <div v-html="documentationFragment" />
+  </div>
+</ccmSection>
+```
+- The fragment already wraps each JSDoc block in `<article>` with escaped content. Just inject it; do not parse, reorder, or reformat the comment text.
 
 ## Content Rules
 - Keep headings sequential (`<h2>` inside each `ccmSection`). Name sections after the prop or concept you are demonstrating.

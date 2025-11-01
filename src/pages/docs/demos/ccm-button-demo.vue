@@ -160,13 +160,20 @@
       </ccmFormGroup>
     </div>
   </ccm-section>
+  <ccm-section>
+    <div class="stack">
+      <h2>Documentation</h2>
+      <div v-html="documentationFragment" />
+    </div>
+  </ccm-section>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+import documentationHtml from './_docs/ccm-button.html?raw'
 
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Button demos',
@@ -275,5 +282,6 @@ const toggleExpanded = () => {
 }
 
 const hasEvents = computed(() => events.value.length > 0)
+const documentationFragment = documentationHtml
 </script>
 

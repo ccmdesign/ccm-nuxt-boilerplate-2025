@@ -1,0 +1,133 @@
+<div class="stack" data-space="xs">
+  <article class="stack" data-space="2xs">
+    <h3>Component: ccmButton</h3>
+    <pre class="doc-code"><code class="language-text">
+/**
+ * Primary button component following all 10 Component Standards.
+ *
+ * A versatile button component that supports multiple variants, sizes, and colors.
+ * Can render as button, link (NuxtLink), or anchor based on props. Includes full
+ * accessibility support with proper ARIA attributes and keyboard navigation.
+ *
+ * Uses semantic color tokens for variants. Sizes follow s/m/l/xl scale.
+ * See Component Design Decisions for full rationale.
+ *
+ * @component ccmButton
+ * @category atom
+ * @standards all-10
+ *
+ * @example Basic Usage
+ * &lt;ccmButton&gt;Click me&lt;/ccmButton&gt;
+ *
+ * @example Variants
+ * &lt;ccmButton variant=&quot;primary&quot;&gt;Primary&lt;/ccmButton&gt;
+ * &lt;ccmButton variant=&quot;secondary&quot;&gt;Secondary&lt;/ccmButton&gt;
+ * &lt;ccmButton variant=&quot;ghost&quot;&gt;Ghost&lt;/ccmButton&gt;
+ * &lt;ccmButton variant=&quot;link&quot;&gt;Link&lt;/ccmButton&gt;
+ *
+ * @example Sizes
+ * &lt;ccmButton size=&quot;s&quot;&gt;Small&lt;/ccmButton&gt;
+ * &lt;ccmButton size=&quot;m&quot;&gt;Medium&lt;/ccmButton&gt;
+ * &lt;ccmButton size=&quot;l&quot;&gt;Large&lt;/ccmButton&gt;
+ * &lt;ccmButton size=&quot;xl&quot;&gt;Extra Large&lt;/ccmButton&gt;
+ *
+ * @example Colors
+ * &lt;ccmButton color=&quot;primary&quot;&gt;Primary&lt;/ccmButton&gt;
+ * &lt;ccmButton color=&quot;secondary&quot;&gt;Secondary&lt;/ccmButton&gt;
+ * &lt;ccmButton color=&quot;success&quot;&gt;Success&lt;/ccmButton&gt;
+ * &lt;ccmButton color=&quot;warning&quot;&gt;Warning&lt;/ccmButton&gt;
+ *
+ * @example Links
+ * &lt;ccmButton href=&quot;https://example.com&quot;&gt;External Link&lt;/ccmButton&gt;
+ * &lt;ccmButton to=&quot;/about&quot;&gt;Internal Link&lt;/ccmButton&gt;
+ *
+ * @example Disabled State
+ * &lt;ccmButton disabled&gt;Disabled Button&lt;/ccmButton&gt;
+ *
+ * @example With Icons
+ * &lt;ccmButton&gt;
+ *   &lt;Icon name=&quot;plus&quot; /&gt;
+ *   Add Item
+ * &lt;/ccmButton&gt;
+ *
+ * @example Custom Background
+ * &lt;ccmButton backgroundColor=&quot;color-accent&quot;&gt;Custom Background&lt;/ccmButton&gt;
+ *
+ * @example Unstyled Variant
+ * &lt;ccmButton variant=&quot;unstyled&quot;&gt;Unstyled Button&lt;/ccmButton&gt;
+ */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: is</h3>
+    <pre class="doc-code"><code class="language-text">
+/** HTML tag to render when not using to/href. Defaults to 'button' for standard button behavior. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: to</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Internal route for NuxtLink navigation. When provided, renders as NuxtLink component. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: href</h3>
+    <pre class="doc-code"><code class="language-text">
+/** External URL for anchor link. When provided, renders as &lt;a&gt; tag with href attribute. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: label</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Button text label used as fallback when slot is empty. Takes precedence over slot content for accessibility. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: size</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Button size following the s/m/l/xl scale. Controls padding and font size. Valid values: s, m, l, xl */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: color</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Color theme using semantic design tokens. Valid values: primary, secondary, base, accent, white, success, fail, warning, info */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: backgroundColor</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Custom background color override using CSS custom property name (without -- prefix). Use 'transparent' for default behavior. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: variant</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Visual style variant affecting appearance. Valid values: primary (filled), secondary (outlined), ghost (no border), link (text-only), unstyled (no styles) */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: ariaLabel</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Custom aria-label for screen readers. Overrides automatic label generation. Use for buttons with icon-only content. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: isPressed</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Toggle button pressed state. Set to true/false for toggle buttons, null for non-toggle buttons. Controls aria-pressed attribute. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: isExpanded</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Expandable button expanded state. Set to true/false for expandable buttons, null for non-expandable buttons. Controls aria-expanded attribute. */
+    </code></pre>
+  </article>
+  <article class="stack" data-space="2xs">
+    <h3>Prop: disabled</h3>
+    <pre class="doc-code"><code class="language-text">
+/** Disable the button and prevent all interactions. Sets aria-disabled and removes pointer events. */
+    </code></pre>
+  </article>
+</div>

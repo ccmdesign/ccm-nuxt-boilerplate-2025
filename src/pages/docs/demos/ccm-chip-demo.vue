@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import documentationHtml from './_docs/ccm-chip.html?raw'
+
 definePageMeta({
-  layout: 'default',
+  layout: 'docs2',
   hero: {
     brow: 'Component demos',
     title: 'Chip demos',
@@ -8,6 +10,8 @@ definePageMeta({
     size: 'l'
   }
 })
+
+const documentationFragment = documentationHtml
 </script>
 
 <template>
@@ -36,6 +40,12 @@ definePageMeta({
       <ccmChip size="xs" label="Chip" color="primary" />
       <ccmChip size="s" label="Chip" color="secondary" />
       <ccmChip size="m" label="Chip" color="success" />
+    </div>
+  </ccmSection>
+  <ccmSection>
+    <div class="stack">
+      <h2>Documentation</h2>
+      <div v-html="documentationFragment" />
     </div>
   </ccmSection>
 </template>
