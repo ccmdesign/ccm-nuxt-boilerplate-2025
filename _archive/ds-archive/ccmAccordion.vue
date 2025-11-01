@@ -274,10 +274,15 @@ onMounted(() => {
 </script>
 
 <style scoped>
+
+.ccm-accordion {
+  display: block;
+}
+
 .ccm-accordion {
   /* Defaults */
-  --_ccm-accordion-gap: var(--space-s);
-  --_ccm-accordion-summary-padding-block: var(--space-s);
+  --_ccm-accordion-gap: var(--space-xs);
+  --_ccm-accordion-summary-padding-block: var(--space-2xs);
   --_ccm-accordion-summary-padding-inline: var(--space-s);
   --_ccm-accordion-color: currentColor;
   --_ccm-accordion-background-color: transparent;
@@ -287,20 +292,28 @@ onMounted(() => {
   --_ccm-accordion-separator-color: color-mix(in oklab, currentColor 10%, transparent);
   --_ccm-accordion-icon-size: var(--space-s);
   --_ccm-accordion-icon-gap: var(--space-s);
-
-  color: var(--_ccm-accordion-color);
-  background-color: var(--_ccm-accordion-background-color);
-  border: var(--_ccm-accordion-border-width) solid var(--_ccm-accordion-border-color);
-  display: block;
 }
 
-.ccm-accordion > details + details {
-  border-top: var(--_ccm-accordion-separator-width) solid var(--_ccm-accordion-separator-color);
+.ccm-accordion > details {
+  color: var(--_ccm-accordion-color);
+  background-color: var(--_ccm-accordion-background-color);  
+  border-top: var(--_ccm-accordion-border-width) solid var(--_ccm-accordion-border-color);
+  border-bottom: var(--_ccm-accordion-separator-width) solid var(--_ccm-accordion-separator-color);
+  border-right: var(--_ccm-accordion-border-width) solid var(--_ccm-accordion-border-color);
+  border-left: var(--_ccm-accordion-border-width) solid var(--_ccm-accordion-border-color);
+
+  &:last-child { border-bottom: 0; }
+}
+
+.ccm-accordion > details {
+  padding-block: var(--_ccm-accordion-summary-padding-block);
+  padding-inline: var(--_ccm-accordion-summary-padding-inline);
+  list-style: none;
+  cursor: pointer;
 }
 
 .ccm-accordion > details > summary {
   padding-block: var(--_ccm-accordion-summary-padding-block);
-  padding-inline: var(--_ccm-accordion-summary-padding-inline);
   list-style: none;
   cursor: pointer;
 }
@@ -322,6 +335,33 @@ onMounted(() => {
   line-height: 1;
   text-rendering: optimizeLegibility;
 }
+
+/* Variant aliases */
+.ccm-accordion[variant='primary'] > details {
+  --_ccm-accordion-border-width: 2px;
+  --_ccm-accordion-separator-width: 2px;
+  --_ccm-accordion-border-color: var(--color-primary);
+  --_ccm-accordion-separator-color: var(--color-primary);
+}
+
+.ccm-accordion[variant='secondary'] > details {
+  --_ccm-accordion-border-width: 1px;
+  --_ccm-accordion-separator-width: 1px;
+  --_ccm-accordion-border-color: none;
+  --_ccm-accordion-separator-color: var(--color-primary-tint-20);
+}
+
+/* Unstyled: hide icons and icon gaps */
+.ccm-accordion[unstyled] {
+  --_ccm-accordion-icon-size: 0px;
+  --_ccm-accordion-icon-gap: 0px;
+}
+
+.ccm-accordion__panel {
+  padding-inline: calc(var(--_ccm-accordion-summary-padding-inline) *2);
+  padding-block-end: var(--_ccm-accordion-summary-padding-block);
+}
+
 
 /* Remove extra gap when icon at end */
 .ccm-accordion:not([unstyled]):not([data-icon='none'])[data-icon-position='end'] > details > summary::before { display: none }
@@ -356,26 +396,6 @@ onMounted(() => {
 .ccm-accordion:not([unstyled])[data-icon='plus-minus'] > details[open] > summary::before,
 .ccm-accordion:not([unstyled])[data-icon='plus-minus'][data-icon-position='end'] > details[open] > summary::after {
   content: 'remove';
-}
-
-/* Variant aliases */
-.ccm-accordion[variant='primary'] {
-  --_ccm-accordion-border-width: max(var(--_ccm-accordion-border-width), 1px);
-  --_ccm-accordion-separator-width: max(var(--_ccm-accordion-separator-width), 1px);
-}
-.ccm-accordion[variant='secondary'] {
-  --_ccm-accordion-border-width: 0;
-}
-
-/* Unstyled: hide icons and icon gaps */
-.ccm-accordion[unstyled] {
-  --_ccm-accordion-icon-size: 0px;
-  --_ccm-accordion-icon-gap: 0px;
-}
-
-.ccm-accordion__panel {
-  padding-inline: var(--_ccm-accordion-summary-padding-inline);
-  padding-block-end: var(--_ccm-accordion-summary-padding-block);
 }
 </style>
 

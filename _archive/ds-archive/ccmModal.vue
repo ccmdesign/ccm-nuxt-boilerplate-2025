@@ -24,7 +24,7 @@
       </div>
 
       <footer v-if="actions && actions.length" class="ccm-modal__footer">
-        <ccmButtonGroup>
+        <ccmFormGroup>
           <template v-for="(action, idx) in actions" :key="idx">
             <!-- Use native dialog submit to set returnValue; wire click for emit -->
             <ccmButton
@@ -38,7 +38,7 @@
               >{{ action.label }}</ccmButton
             >
           </template>
-        </ccmButtonGroup>
+        </ccmFormGroup>
       </footer>
 
       <button
