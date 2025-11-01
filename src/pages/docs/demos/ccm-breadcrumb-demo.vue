@@ -28,7 +28,7 @@
           <p>Swap the root element to align with your layout while keeping nav semantics when needed.</p>
         </div>
 
-        <ccmButtonGroup aria-label="Breadcrumb landmark" variant="attached" gap="2xs">
+        <ccmFormGroup aria-label="Breadcrumb landmark" variant="attached" gap="2xs">
           <ccmButton
             v-for="option in structureOptions"
             :key="option.id"
@@ -40,7 +40,7 @@
           >
             {{ option.label }}
           </ccmButton>
-        </ccmButtonGroup>
+        </ccmFormGroup>
 
         <p class="stack" data-space="5xs">
           <span><strong>Rendered as:</strong> <code>{{ structureTag }}</code></span>
@@ -58,7 +58,7 @@
           <p>Single content object containing ordered items; last entry becomes the current page automatically.</p>
         </div>
 
-        <ccmButtonGroup aria-label="Breadcrumb content presets" gap="2xs">
+        <ccmFormGroup aria-label="Breadcrumb content presets" gap="2xs">
           <ccmButton
             v-for="preset in contentPresets"
             :key="preset.id"
@@ -70,7 +70,7 @@
           >
             {{ preset.label }}
           </ccmButton>
-        </ccmButtonGroup>
+        </ccmFormGroup>
 
         <p>{{ currentContentPreset.description }}</p>
 
@@ -98,7 +98,7 @@
 
         <div class="stack" data-space="3xs">
           <strong>Size</strong>
-          <ccmButtonGroup aria-label="Breadcrumb size" gap="2xs">
+          <ccmFormGroup aria-label="Breadcrumb size" gap="2xs">
             <ccmButton
               v-for="sizeOption in sizeOptions"
               :key="sizeOption"
@@ -110,12 +110,12 @@
             >
               {{ sizeOption.toUpperCase() }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
         </div>
 
         <div class="stack" data-space="3xs">
           <strong>Variant</strong>
-          <ccmButtonGroup aria-label="Breadcrumb variant" gap="2xs">
+          <ccmFormGroup aria-label="Breadcrumb variant" gap="2xs">
             <ccmButton
               v-for="variantOption in variantOptions"
               :key="variantOption"
@@ -127,12 +127,12 @@
             >
               {{ variantOption }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
         </div>
 
         <div class="stack" data-space="3xs">
           <strong>Separator</strong>
-          <ccmButtonGroup aria-label="Separator style" gap="2xs">
+          <ccmFormGroup aria-label="Separator style" gap="2xs">
             <ccmButton
               v-for="separatorOption in separatorOptions"
               :key="separatorOption"
@@ -144,9 +144,9 @@
             >
               {{ separatorOption }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
 
-          <ccmButtonGroup
+          <ccmFormGroup
             v-if="showCustomSeparator"
             aria-label="Custom separator glyph"
             gap="2xs"
@@ -162,9 +162,9 @@
             >
               {{ glyph }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
 
-          <ccmButtonGroup
+          <ccmFormGroup
             v-if="isChevronSeparator"
             aria-label="Chevron icon"
             gap="2xs"
@@ -180,12 +180,12 @@
             >
               {{ icon.replace('_', ' ') }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
         </div>
 
         <div class="stack" data-space="3xs">
           <strong>Inline padding</strong>
-          <ccmButtonGroup aria-label="Item padding" gap="2xs">
+          <ccmFormGroup aria-label="Item padding" gap="2xs">
             <ccmButton
               v-for="paddingOption in paddingOptions"
               :key="paddingOption"
@@ -197,7 +197,7 @@
             >
               {{ paddingOption }}
             </ccmButton>
-          </ccmButtonGroup>
+          </ccmFormGroup>
         </div>
 
         <ccmBreadcrumb
@@ -324,10 +324,10 @@ import { computed, ref } from 'vue'
 
 import ccmBreadcrumb from '~/components/ds/ccmBreadcrumb.vue'
 import ccmButton from '~/components/ds/ccmButton.vue'
-import ccmButtonGroup from '~/components/ds/ccmButtonGroup.vue'
+import ccmFormGroup from '~/components/ds/ccmFormGroup.vue'
 import ccmFormField from '~/components/ds/ccmFormField.vue'
 import ccmSection from '~/components/ds/ccmSection.vue'
-import ccmToggleButton from '~/components/ds/ccmToggleButton.vue'
+import ccmToggleButton from '~~/_archive/ds-archive/ccmToggleButton.vue'
 
 definePageMeta({
   layout: 'default',

@@ -14,6 +14,15 @@
           <div class="doc-info | stack" data-space="3xs">
             <NuxtLink :to="`/docs/${item.slug}`" class="doc-title">{{ item.displayName || item.name }}</NuxtLink>
             <span v-if="item.description" class="doc-description">{{ item.description }}</span>
+            <ccmButton
+              v-if="item.slug"
+              size="s"
+              variant="secondary"
+              :to="`/docs/demos/${item.slug}-demo`"
+              label="View demos"
+            >
+              View demos
+            </ccmButton>
           </div>
         </li>
       </ul>
