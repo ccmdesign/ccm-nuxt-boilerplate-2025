@@ -23,7 +23,7 @@ This page tracks the status of all design system components across three key are
 | Component | Implementation | Documentation | Demo |
 |-----------|----------------|----------------|------|
 | ccmButton | Implemented | Implemented | Implemented |
-| ccmButtonGroup | Implemented | Draft | To Do |
+| ccmFormGroup | Implemented | Draft | To Do |
 | ccmByLine | Implemented | Draft | To Do |
 | ccmCard | Implemented | Draft | To Do |
 | ccmChip | Implemented | Implemented | Implemented |
@@ -49,7 +49,7 @@ This page tracks the status of all design system components across three key are
 ## Next Priorities
 
 1. **Complete Documentation** for high-priority components:
-   - ccmButtonGroup
+   - ccmFormGroup
    - ccmCard
    - ccmFormField (demo needed)
    - ccmHero
@@ -61,7 +61,7 @@ This page tracks the status of all design system components across three key are
    - ccmFormField
 
 3. **Review and Refine** existing documentation:
-   - ccmButtonGroup
+   - ccmFormGroup
    - ccmMenu components
    - ccmToggleButton
 
