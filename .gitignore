@@ -26,3 +26,5 @@ logs
 /content/
 
 package-lock.json
+
+_archive/
