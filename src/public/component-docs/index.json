@@ -15,8 +15,8 @@
     "description": "Primary button component following all 10 Component Standards.\n\nA versatile button component that supports multiple variants, sizes, and colors.\nCan render as button, link (NuxtLink), or anchor based on props. Includes full\naccessibility support with proper ARIA attributes and keyboard navigation.\n\nUses semantic color tokens for variants. Sizes follow s/m/l/xl scale.\nSee Component Design Decisions for full rationale."
   },
   {
-    "name": "ccmButtonGroup",
-    "displayName": "ccmButtonGroup",
+    "name": "ccmFormGroup",
+    "displayName": "ccmFormGroup",
     "description": ""
   },
   {

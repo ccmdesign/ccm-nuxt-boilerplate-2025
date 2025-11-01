@@ -1,5 +1,5 @@
 {
-  "displayName": "ccmButtonGroup",
+  "displayName": "ccmFormGroup",
   "description": "",
   "props": [
     {
@@ -69,3 +69,4 @@
   "examples": [],
   "tags": {}
 }
+

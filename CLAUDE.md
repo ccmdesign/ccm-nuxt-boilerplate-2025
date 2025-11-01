@@ -124,7 +124,7 @@ When creating or updating components in `src/components/ds/`:
 - **Tabs**: ccmTabs + ccmTab + ccmTabPanel
 - **Accordion**: ccmAccordion + ccmAccordionItem
 - **Menu**: ccmMenu + ccmMenuItem + ccmMenuButton
-- **Button Group**: ccmButtonGroup + buttons
+- **Button Group**: ccmFormGroup + buttons
 
 **Requirements:**
 1. Create ALL child components together with parent
