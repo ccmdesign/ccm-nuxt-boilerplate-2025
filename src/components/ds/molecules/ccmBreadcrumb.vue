@@ -42,7 +42,7 @@
 import { computed } from 'vue'
 import type { PropType } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
-import ccmButton from '~/components/ds/ccmButton.vue'
+import ccmButton from '~/components/ds/molecules/ccmButton.vue'
 
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
