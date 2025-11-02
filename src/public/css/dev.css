@@ -3,10 +3,7 @@
     
   }
 
-  
-}
-
-.component-card {
+  .component-card {
     background-color: var(--color-white);
     box-shadow: var(--shadow-soft);
     border-radius: var(--radius-s);
@@ -21,3 +18,4 @@
       }
     }
   }
+}
