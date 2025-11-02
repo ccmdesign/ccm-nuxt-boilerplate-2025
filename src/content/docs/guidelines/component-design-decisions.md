@@ -1,324 +1,296 @@
 ---
 title: Component Design Decisions
-description: Documentation of architectural decisions and patterns for the Design System components.
-published: true
-status: Ready
-priority: High
+description: Architectural decision record (ADR) log for CCM design system components.
 category: Guidelines
+type: adr
+status: canonical
+published: true
+priority: High
+version: 2025.11
+last_updated: 2025-11-02
+author: Design System Team
+tags:
+  - adr
+  - architecture
+  - decision-log
 hero:
   brow: Guidelines
   title: Component Design Decisions
-  tagline: Architectural decisions and patterns for the Design System
+  tagline: Why the CCM component system is designed the way it is
+related_docs:
+  - component-standards.md
+  - component-development.md
+  - styling-cube-css.md
+  - tokens-governance.md
 ---
 
 # Component Design Decisions
 
-Documentation of architectural decisions and patterns for the Design System components (`src/components/ds/`).
+This log captures the architectural choices that shape `${PATH_DS_COMPONENTS}`. Each entry records context, the decision taken, rationale, and consequences so future maintainers and agents understand why patterns exist. Add new entries whenever guidance changes in a way that impacts multiple components or workflows.
 
 ---
 
-## Decision Log
+## 1. How to Use This Log
 
-### DD-001: inheritAttrs Configuration Strategy
+- **IDs** – Decisions use the `DD-###` format (`DD-001`, `DD-002`, …). IDs never change; superseded entries retain the original number with updated status.
+- **Statuses** – `Proposed`, `Accepted`, `Superseded`, `Deprecated`. Only `Accepted` decisions are normative.
+- **When to log** – Any change that affects standards, component APIs, styling strategy, tooling expectations, or doc automation. Minor implementation tweaks do not need an ADR—update component documentation instead.
+- **Where to reference** – Link decisions from `${PATH_DOCS_GUIDELINES}/component-development`, `${PATH_DOCS_GUIDELINES}/component-standards`, and relevant `_process/spec-drafts/` to provide traceability.
 
-**Date:** 2025-10-22
-**Status:** Accepted
-**Context:** Component configurations vs DOM cleanliness
+---
+
+## 2. Decision Index
+
+| ID | Title | Category | Status | Affected Areas |
+| --- | --- | --- | --- | --- |
+| [DD-001](#dd-001-inheritattrs-configuration-strategy) | `inheritAttrs` configuration strategy | Architecture | Accepted | All DS components |
+| [DD-002](#dd-002-css-variable-composition-strategy) | CSS variable composition strategy | Styling | Accepted | DS components, wrappers, demos |
+| [DD-003](#dd-003-slot-priority-over-props) | Slot priority over props | API Design | Accepted | Components exposing slots & props |
+| [DD-004](#dd-004-component-docs-generated-from-jsdoc) | Component docs generation from JSDoc | Tooling | Accepted | Docs generator, DocsTabs |
+
+Categories: **Architecture**, **Styling**, **Accessibility**, **API Design**, **Tooling**, **Documentation**. Add new tags as needed for future decisions.
+
+---
+
+## 3. Decision Entries
+
+### DD-001: `inheritAttrs` Configuration Strategy
+
+- **Date:** 2025-10-22
+- **Status:** Accepted
+- **Category:** Architecture
+- **Context:** Design system components expose configuration props (`size`, `backgroundColor`, `variant`) that map to CSS variables. Vue’s default behavior mirrors props onto the DOM, cluttering markup in production.
 
 #### Problem
 
-Design system components accept configuration props like `size`, `backgroundColor`, `variant` that map to CSS custom properties. By default, Vue passes these props as HTML attributes to the root element, which:
-- **In development**: Provides valuable debugging visibility in browser inspector
-- **In production**: Creates unnecessary DOM pollution
+We need clear diagnostics in development without shipping noisy attributes or risking hydration mismatches in production.
 
 #### Decision
 
-Configure `inheritAttrs` at the **component level** (not project-wide) with environment-based toggling:
+Configure every DS component with environment-aware `inheritAttrs`:
 
-```vue
-<script setup>
+```ts
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
-
-const props = defineProps({
-  size: { type: String, default: 'l' },
-  backgroundColor: { type: String, default: 'transparent' }
-})
-
-const cssVars = computed(() => ({
-  '--_ccm-component-padding': `var(--space-${props.size})`,
-  '--_ccm-component-background-color': `var(--${props.backgroundColor})`
-}))
-</script>
-
-<template>
-  <div class="ccm-component" :style="cssVars">
-    <slot />
-  </div>
-</template>
 ```
+
+- Development (`npm run dev`): attributes visible for debugging.
+- Production (`npm run build`): attributes stripped, leaving only computed CSS variables.
 
 #### Rationale
 
-1. **Developer Experience**: Configuration props remain visible as attributes during `npm run dev`, making debugging intuitive
-2. **Production Cleanliness**: Attributes are removed during `npm run build`, reducing HTML payload
-3. **Component-Level Control**: Each component explicitly declares this behavior, making the pattern clear and allowing exceptions if needed
-4. **No Magic**: Avoids global mixins or complex build plugins; the behavior is visible in component code
+1. **Developer experience** – Inspecting props in DevTools stays effortless.
+2. **Performance** – Production DOM stays lean.
+3. **Explicitness** – Each component controls its own behavior without hidden mixins.
+4. **Compatibility** – Avoids hydration issues because the flag is deterministic per environment.
 
 #### Consequences
 
-**Positive:**
-- Clean separation: development debugging vs production optimization
-- Explicit per-component configuration
-- No hydration mismatches (environment is consistent)
-- Simple to understand and maintain
+- Wrappers must forward props explicitly (`v-bind="$attrs"` no longer works when `inheritAttrs: false`).
+- Boilerplate appears in each component, but consistency outweighs repetition.
+- Reviewers can easily spot components missing the pattern.
 
-**Negative:**
-- Requires adding `defineOptions` to each component (2 lines of boilerplate)
-- Cannot be configured globally (deliberate trade-off for clarity)
+#### Related
 
-**Neutral:**
-- Boolean props appear as `prop="true"` in dev (acceptable for debugging)
-
-#### Examples
-
-**Development DOM (`npm run dev`):**
-```html
-<section
-  class="ccm-section"
-  size="xl"
-  background-color="color-primary"
-  style="--_ccm-section-padding-block: var(--space-xl); ..."
->
-```
-
-**Production DOM (`npm run build`):**
-```html
-<section
-  class="ccm-section"
-  style="--_ccm-section-padding-block: var(--space-xl); ..."
->
-```
-
-#### Related Decisions
-- See DD-002 for CSS variable naming conventions
-- See DD-003 for style binding strategy
+- `${PATH_DOCS_GUIDELINES}/component-standards` (Standard 3).
+- `${PATH_DOCS_GUIDELINES}/component-development` (inheritAttrs guidance).
 
 ---
 
-## Pattern Templates
+### DD-002: CSS Variable Composition Strategy
 
-### Standard Component Structure
-
-```vue
-<template>
-  <component
-    :is="componentTag"
-    class="ccm-{name}"
-    :style="cssVars"
-  >
-    <slot />
-  </component>
-</template>
-
-<script setup>
-import { computed } from 'vue'
-
-// Environment-based inheritAttrs
-defineOptions({
-  inheritAttrs: import.meta.env.PROD ? false : true
-})
-
-const props = defineProps({
-  // Visual configuration props
-  size: { type: String, default: 'm' },
-  backgroundColor: { type: String, default: 'transparent' },
-  variant: { type: String, default: 'default' }
-})
-
-// Auto-map props to CSS variables
-const cssVars = computed(() => ({
-  '--_ccm-{name}-padding': `var(--space-${props.size})`,
-  '--_ccm-{name}-background-color': `var(--${props.backgroundColor})`
-}))
-</script>
-
-<style scoped>
-.ccm-{name} {
-  /* Default CSS variable values */
-  --_ccm-{name}-padding: var(--space-m);
-  --_ccm-{name}-background-color: transparent;
-
-  /* Apply variables */
-  padding: var(--_ccm-{name}-padding);
-  background-color: var(--_ccm-{name}-background-color);
-}
-
-/* Variant attribute selectors (for semantic variants) */
-.ccm-{name}[variant='minimal'] {
-  padding: 0;
-}
-</style>
-```
-
----
-
-### DD-002: CSS Variable Manipulation as Composition Strategy
-
-**Date:** 2025-10-24
-**Status:** Accepted
-**Context:** Component reuse and composition patterns
+- **Date:** 2025-10-24
+- **Status:** Accepted
+- **Category:** Styling
+- **Context:** We needed a middle ground between prop explosion and wrapper proliferation for customizing appearances.
 
 #### Problem
 
-Design systems often face tension between two approaches:
-
-**Approach A: Minimal components + many wrappers**
-- Pros: Each use case has dedicated component
-- Cons: Proliferation of similar components, maintenance burden, inconsistency
-
-**Approach B: Feature-rich components**
-- Pros: One component handles many use cases
-- Cons: Prop bloat, complex APIs, tight coupling
-
-Both approaches have significant drawbacks. We need a middle path that enables flexible composition without requiring a wrapper component for every variation.
+Either we add props for every visual tweak (API bloat) or force teams to create wrappers for each variation (maintenance burden).
 
 #### Decision
 
-Leverage the CSS variable architecture to enable **composition through variable manipulation**. Internal CSS variables (prefixed with `_`) are designed to be manipulable from parent components for composition purposes.
+Embrace CSS variable manipulation as the sanctioned composition strategy:
 
-**Pattern:**
 ```vue
-<template>
-  <ccmCard :style="cardCustomization">
-    <ccmButton :style="buttonCustomization">
-      Submit
-    </ccmButton>
-  </ccmCard>
-</template>
-
-<script setup>
-const cardCustomization = {
-  '--_ccm-card-padding': 'var(--space-xl)',
-  '--_ccm-card-border-radius': '0'
-}
-
-const buttonCustomization = {
-  '--_ccm-button-padding-inline': 'var(--space-2xl)'
-}
-</script>
-```
-
-#### Rationale
-
-1. **Flexible Composition**: Enables fine-tuned customization without creating wrapper components for one-off use cases
-2. **Leverages CSS Cascade**: Works with the natural CSS cascade rather than against it
-3. **Explicit Customization**: Style objects make customizations visible and auditable
-4. **Maintains Encapsulation**: Components still control their internal structure and behavior
-5. **Progressive Enhancement**: Start with DS components directly, add customizations only when needed
-6. **Common Sense Boundary**: Self-limiting pattern - if you need more than 5-6 variable overrides, create a proper component
-
-#### Guidelines
-
-**When to use:**
-- ✅ Creating composite components with context-specific styling
-- ✅ Building page-specific compositions (landing pages, feature sections)
-- ✅ One-off variations that don't warrant dedicated components
-- ✅ Adjusting child component appearance within specific contexts
-
-**When NOT to use:**
-- ❌ When a component prop exists for the same purpose (prefer props)
-- ❌ When overriding more than 5-6 variables (create wrapper instead)
-- ❌ When the pattern will be reused across multiple contexts (create wrapper)
-- ❌ As a workaround for missing component features (add the feature or create proper component)
-
-#### Consequences
-
-**Positive:**
-- Reduces need for wrapper components in many cases
-- Enables rapid iteration and prototyping
-- Maintains design system consistency (still using DS components)
-- Clear, explicit customization in code
-- Leverages existing CSS architecture
-
-**Negative:**
-- Requires awareness of available internal CSS variables
-- Can be misused to create brittle, tightly-coupled code
-- May tempt developers to over-customize instead of abstracting patterns
-
-**Neutral:**
-- Developers must use common sense to balance composition vs abstraction
-- Component documentation should list available internal variables
-- Requires discipline to extract patterns to proper components when appropriate
-
-#### Examples
-
-**Good usage:**
-```vue
-<!-- Landing page hero with custom spacing -->
-<ccmSection :style="{ '--_ccm-section-padding-block': 'var(--space-4xl)' }">
-  <ccmHero size="2xl">...</ccmHero>
-</ccmSection>
-```
-
-**Borderline usage:**
-```vue
-<!-- Many customizations - consider wrapper -->
 <ccmCard :style="{
-  '--_ccm-card-padding': 'var(--space-2xl)',
-  '--_ccm-card-border-radius': 'var(--border-radius-xl)',
-  '--_ccm-card-background-color': 'var(--surface-emphasis)',
-  '--_ccm-card-box-shadow': 'var(--shadow-lg)',
-  '--_ccm-card-border': '2px solid var(--color-accent)'
+  '--_ccm-card-padding': 'var(--space-xl)',
+  '--_ccm-card-background-color': 'var(--surface-emphasis)'
 }">
+  <ccmButton :style="{
+    '--_ccm-button-padding-inline': 'var(--space-2xl)'
+  }">Save</ccmButton>
+</ccmCard>
 ```
-*Note: 5+ customizations suggests this pattern should be extracted to a wrapper component*
 
-**Anti-pattern:**
+Rules:
+
+- Override up to ~5 internal variables before extracting a wrapper.
+- Prefer existing props; use variable overrides when props cannot express the need.
+- Document notable overrides in demos or content components.
+
+#### Rationale
+
+1. **Flexibility** – Unlocks one-off visual adjustments without new components.
+2. **Encapsulation** – Internal variables remain private (`--_ccm-*`) yet intentionally overrideable.
+3. **Performance** – No extra render cost; leverages native CSS cascade.
+4. **Migration path** – Patterns can graduate to wrappers when they repeat.
+
+#### Consequences
+
+- Developers must understand available internal variables (list them in DocsTabs).
+- Excessive overrides indicate a missing component variant; escalate to maintainers.
+- Demos must highlight sanctioned override patterns to keep consumers aligned.
+
+#### Related
+
+- `${PATH_DOCS_GUIDELINES}/styling-cube-css`
+- `${PATH_DOCS_GUIDELINES}/component-standards` (Standard 1 & 2)
+
+---
+
+### DD-003: Slot Priority Over Props
+
+- **Date:** 2025-10-18
+- **Status:** Accepted
+- **Category:** API Design
+- **Context:** DS components expose simple props for ease-of-use but must allow deep customization when consumers need bespoke markup.
+
+#### Problem
+
+Without a deterministic precedence order, developers risk conflicting content when both props and slots are provided.
+
+#### Decision
+
+Slots always override props. Each component’s default slot (and any named slots) render prop fallbacks only when the slot is absent.
+
 ```vue
-<!-- DON'T: Overriding prop-controllable values -->
-<ccmButton
-  size="m"
-  :style="{ '--_ccm-button-padding-block': 'var(--space-xl)' }"
-/>
-<!-- Instead: Use size="xl" prop -->
+<template>
+  <button class="ccm-button">
+    <slot>{{ label }}</slot>
+  </button>
+</template>
 ```
 
-#### Progressive Enhancement Path
+#### Rationale
 
-1. **Phase 1**: Use DS components directly
-2. **Phase 2**: Add inline `:style` customization as needed
-3. **Phase 3**: Extract to computed when logic emerges
-4. **Phase 4**: Extract to wrapper component when pattern stabilizes
+1. **Predictability** – Consumers know slot content wins without additional props.
+2. **Composable API** – Wrapper components can inject markup while preserving prop defaults for simple use cases.
+3. **Docs alignment** – Demos and DocsTabs show both prop-only and slot override patterns consistently.
 
-This progression allows organic evolution from simple to complex without premature abstraction.
+#### Consequences
 
-#### Related Standards
+- Component documentation must clearly describe slot fallback behavior.
+- Automated tests must verify both modes (prop-only, slot overrides) to catch regressions.
 
-- Standard 1 (CSS Variable Naming): Defines the `--_ccm-*` pattern
-- See [Component Development Guide - Component Composition & Reuse](./component-development-guide.md#component-composition--reuse) for implementation patterns
+#### Related
 
----
-
-## Open Questions
-
-1. Should we create a VSCode snippet for the standard component structure?
-2. Do we need a linting rule to enforce `defineOptions` presence in DS components?
-3. Should component variants (primary/secondary/ghost) use attribute selectors or classes?
+- `${PATH_DOCS_GUIDELINES}/component-standards` (Standard 6 & 7)
+- `${PATH_DOCS_GUIDELINES}/component-development` (Slot>prop pattern)
 
 ---
 
-## References
+### DD-004: Component Docs Generated from JSDoc
 
-- [Component Standards](./component-standards.md) - Canonical standards for all DS components
-- [Component Migration Checklist](../../../../_process/spec-drafts/component-migration-checklist.md) - Migration instructions
-- [Component Consistency Recommendations](../../../../_process/spec-drafts/component-consistency-recommendations.md) - Historical analysis
-- [Vue 3 defineOptions RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0040-script-setup.md)
-- [Nuxt 3 Environment Variables](https://nuxt.com/docs/guide/going-further/runtime-config)
+- **Date:** 2025-10-21
+- **Status:** Accepted
+- **Category:** Tooling
+- **Context:** Manual Markdown docs for each component drifted from implementation and were expensive to maintain.
+
+#### Problem
+
+We needed a single source of truth for component APIs that could feed DocsTabs, AI agents, and humans.
+
+#### Decision
+
+- Document every DS component with JSDoc comments inside the `<script setup>` block.
+- Use `scripts/generate-component-docs.ts` to produce JSON consumed by `${PATH_DOCS_COMPONENT_OVERVIEWS}`.
+- Author Markdown overview shells that embed `<DocsTabs>` instead of duplicating details.
+
+#### Rationale
+
+1. **Single source** – Component code remains the root of truth for props, slots, events.
+2. **Automation** – Docs generation runs in CI and local workflows, preventing drift.
+3. **Consistency** – Agents and humans consume identical structured data.
+
+#### Consequences
+
+- Component PRs must update JSDoc comments alongside code changes.
+- Documentation reviewers run the generator locally to catch schema issues.
+- Demo authors coordinate with doc maintainers to keep tabs in sync.
+
+#### Related
+
+- `${PATH_DOCS_GUIDELINES}/documentation-governance`
+- `${PATH_DOCS_GUIDELINES}/demo-playbook`
 
 ---
 
-**Document Version:** 1.0
-**Last Updated:** 2025-10-22
-**Maintainers:** Design System Team
+## 4. Submitting New Decisions
+
+1. Draft the change rationale (problem, constraints, options) in `_process/spec-drafts/`.
+2. Discuss with DS maintainers and relevant owners (tokens, docs, platform).
+3. Once accepted, assign the next sequential ID and add the decision to this log using the template below.
+4. Update cross-references (`component-standards`, `component-development`, docs/demos) to reflect the new rule.
+5. Announce the decision in release notes or team channels, noting required migrations.
+
+---
+
+## 5. Superseded Decisions
+
+When a decision is replaced:
+
+- Update the entry’s `Status` to `Superseded` and link to the new ID.
+- Add migration guidance under **Consequences** describing how to transition.
+- Keep historical context intact; do not delete the entry.
+- Archive supporting research in `_process/_archives/` and update references in active docs.
+
+---
+
+## Appendices
+
+### ADR Template Snippet
+
+```markdown
+### DD-XYZ: Concise Title
+
+- **Date:** YYYY-MM-DD
+- **Status:** Proposed | Accepted | Superseded | Deprecated
+- **Category:** Architecture | Styling | API Design | Tooling | Accessibility | Documentation
+- **Context:** Brief description of the scenario.
+
+#### Problem
+Explain the problem and constraints.
+
+#### Decision
+Explain the choice and include illustrative code if relevant.
+
+#### Rationale
+1. Reason one.
+2. Reason two.
+3. Reason three.
+
+#### Consequences
+List positive, negative, neutral impacts; include migration steps.
+
+#### Related
+Link to affected docs, specs, or tooling.
+```
+
+### Contacts & Approval Workflow
+
+| Area | Maintainer | Notes |
+| --- | --- | --- |
+| Component architecture | DS Engineering Lead | Required approver for `Architecture` and `API Design` decisions. |
+| Styling & tokens | Token Owner + Front-end Platform | Joint approval for `Styling` and token-related choices. |
+| Documentation & tooling | Docs Maintainer + Platform | Sign-off for `Tooling` and doc automation entries. |
+
+### Related References
+
+- `${PATH_DOCS_GUIDELINES}/component-development` – Lifecycle guidance referencing ADRs.
+- `${PATH_DOCS_GUIDELINES}/component-standards` – Standards that derive from the decisions above.
+- `_process/spec-drafts/` – Working area for new or evolving decisions.
+
+Keep this log current; it is the canonical explanation of why the CCM design system works the way it does.
+

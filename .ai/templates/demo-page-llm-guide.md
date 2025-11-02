@@ -57,7 +57,7 @@ definePageMeta({
   </div>
 </ccmSection>
 ```
-- The fragment already wraps each JSDoc block in `<article>` with escaped content. Just inject it; do not parse, reorder, or reformat the comment text.
+- The fragment already wraps each JSDoc block in `<article>` elements with paragraphs and description lists. Just inject it; do not parse, reorder, or reformat the content.
 
 ## Content Rules
 - Keep headings sequential (`<h2>` inside each `ccmSection`). Name sections after the prop or concept you are demonstrating.

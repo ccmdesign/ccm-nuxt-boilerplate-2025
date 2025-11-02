@@ -1,705 +1,258 @@
 ---
-title: Design System Component Standards
-description: Canonical standards for all components in src/components/ds/.
-published: true
-status: Ready
-priority: High
+title: Component Standards
+description: Canonical checklist every CCM design system component must satisfy before shipping.
 category: Guidelines
+type: standard
+status: canonical
+published: true
+priority: High
+version: 2025.11
+last_updated: 2025-11-02
+author: Design System Team
+tags:
+  - standards
+  - components
+  - checklist
 hero:
   brow: Guidelines
   title: Component Standards
-  tagline: Canonical standards for all components in src/components/ds/
+  tagline: Non-negotiable rules for `${PATH_DS_COMPONENTS}`
+related_docs:
+  - component-development.md
+  - demo-playbook.md
+  - styling-cube-css.md
+  - tokens-governance.md
 ---
 
-# Design System Component Standards
+# Component Standards
 
-Canonical standards for all components in `src/components/ds/`. These rules MUST be followed for all new components and existing components MUST be migrated to comply.
+These standards apply to every component in `${PATH_DS_COMPONENTS}`. Wrappers and content components should reference them but may introduce additional rules documented in `${PATH_DOCS_GUIDELINES}/component-development`.
 
----
-
-## Standard 1: CSS Variable Naming
-
-**Rule:** All component-scoped CSS variables MUST use the pattern `--_ccm-{component}-{property}`.
-
-**Pattern:**
-```css
---_ccm-button-padding-block: var(--space-m);
---_ccm-button-background-color: var(--color-primary);
---_ccm-card-border-radius: var(--border-radius-l);
-```
-
-**Rationale:**
-- `_` prefix indicates private/internal variable
-- `ccm-` namespace prevents collisions
-- `{component}` matches component filename (e.g., `ccmButton` → `button`)
-- Consistent pattern aids searchability and maintainability
-
-**Examples:**
-```vue
-<style scoped>
-.ccm-button {
-  --_ccm-button-padding-block: var(--space-m);
-  --_ccm-button-color: var(--color-primary);
-
-  padding-block: var(--_ccm-button-padding-block);
-  color: var(--_ccm-button-color);
-}
-</style>
-```
-
-### Composition Strategy: Variable Manipulation
-
-**Key Principle:** The `_` prefix indicates "private" but **not sealed**. Internal CSS variables are designed to be manipulable by parent components for composition.
-
-**Pattern for Component Composition:**
-```vue
-<template>
-  <ccmCard :style="cardCustomization">
-    <ccmButton :style="buttonCustomization">
-      Submit
-    </ccmButton>
-  </ccmCard>
-</template>
-
-<script setup lang="ts">
-// Customize internal variables of child components
-const cardCustomization = {
-  '--_ccm-card-padding': 'var(--space-xl)',
-  '--_ccm-card-border-radius': '0'
-}
-
-const buttonCustomization = {
-  '--_ccm-button-padding-inline': 'var(--space-2xl)',
-  '--_ccm-button-font-weight': 'var(--font-weight-bold)'
-}
-</script>
-```
-
-**When to Use:**
-- ✅ Creating composite components that need fine-tuned child styling
-- ✅ Building wrapper components with opinionated defaults
-- ✅ Adjusting child component appearance within specific contexts
-- ⚠️ Use with common sense - don't override every variable
-- ❌ Avoid when the child component provides a prop for the same purpose
-
-**Benefits:**
-- Enables powerful composition without creating wrapper components
-- Maintains encapsulation while allowing controlled customization
-- Leverages CSS cascade naturally
-- No need to expose every styling concern as props
-
-**See Also:** [Component Development Guide - Component Composition & Reuse](#) for detailed patterns
+Use these sections during implementation, code review, and maintenance. Every standard lists the rule, why it exists, examples, anti-patterns, and the validation mechanism that guards it.
 
 ---
 
-## Standard 2: Style Binding Strategy
+## 1. Structural & API Standards
 
-**Rule:** Use inline `:style` bindings with computed `cssVars` to map props to CSS custom properties. Use attribute selectors ONLY for semantic variants (primary/secondary/ghost) or boolean states.
+### Standard 1 — Script Setup + Explicit Options
 
-**Pattern:**
-```vue
-<template>
-  <div
-    class="ccm-component"
-    :variant="variant"
-    :style="cssVars"
-  >
-    <slot />
-  </div>
-</template>
+- **Rule:** Components must use `<script setup lang="ts">` and declare `inheritAttrs: import.meta.env.PROD ? false : true`.
+- **Rationale:** Guarantees consistent composition API usage and prevents attribute leakage in production while preserving dev ergonomics (DD-001).
+- **Example:**
 
-<script setup lang="ts">
-const props = defineProps({
-  size: { type: String, default: 'm' },
-  backgroundColor: { type: String, default: 'transparent' },
-  variant: { type: String, default: 'default' }
-})
-
-const cssVars = computed(() => ({
-  '--_ccm-component-padding': `var(--space-${props.size})`,
-  '--_ccm-component-background-color': `var(--${props.backgroundColor})`
-}))
-</script>
-
-<style scoped>
-/* Apply CSS variables */
-.ccm-component {
-  padding: var(--_ccm-component-padding);
-  background-color: var(--_ccm-component-background-color);
-}
-
-/* Semantic variants use attribute selectors */
-.ccm-component[variant='minimal'] {
-  padding: 0;
-}
-
-.ccm-component[variant='card'] {
-  border: 1px solid var(--color-base);
-}
-</style>
-```
-
-**Rationale:**
-- Inline styles are explicit and Vue-idiomatic
-- Reduces CSS bloat (no need to enumerate all token permutations)
-- Attribute selectors for variants provide semantic CSS targeting
-- Clear separation: variants = attributes, tokens = inline styles
-
----
-
-## Standard 3: Props as Attributes (inheritAttrs)
-
-**Rule:** Use `inheritAttrs: false` in production, `true` in development for debugging visibility.
-
-**Pattern:**
 ```vue
 <script setup lang="ts">
 defineOptions({
   inheritAttrs: import.meta.env.PROD ? false : true
 })
+```
 
+- **Anti-pattern:** Omitting `defineOptions`, causing DOM attributes to mirror props in production.
+- **Validation:** Manual code review; lint rule pending. Flag missing configuration in PR checklist.
+
+### Standard 2 — Prop Organization & Type Safety
+
+- **Rule:** Group props by category with inline comments (Structural, Content, Visual, Accessibility, Behavior). Every prop requires TypeScript typing and sensible defaults.
+- **Rationale:** Aids API discoverability and keeps contracts self-documenting.
+- **Example:**
+
+```ts
 const props = defineProps({
-  size: { type: String, default: 'm' },
-  backgroundColor: { type: String, default: 'transparent' }
-})
-
-const cssVars = computed(() => ({
-  '--_ccm-component-padding': `var(--space-${props.size})`,
-  '--_ccm-component-background-color': `var(--${props.backgroundColor})`
-}))
-</script>
-
-<template>
-  <div class="ccm-component" :style="cssVars">
-    <slot />
-  </div>
-</template>
-```
-
-**Development DOM:**
-```html
-<div
-  class="ccm-component"
-  size="xl"
-  background-color="color-primary"
-  style="--_ccm-component-padding: var(--space-xl); ..."
->
-```
-
-**Production DOM:**
-```html
-<div
-  class="ccm-component"
-  style="--_ccm-component-padding: var(--space-xl); ..."
->
-```
-
-**Rationale:**
-- Developer experience: props visible as attributes during debugging
-- Production cleanliness: reduced HTML payload
-- No hydration issues (environment is consistent)
-
----
-
-## Standard 4: Scoped Styles
-
-**Rule:** All components MUST use `<style scoped>` with a root class matching the component name pattern `.ccm-{name}`.
-
-**Pattern:**
-```vue
-<template>
-  <button class="ccm-button">
-    <slot />
-  </button>
-</template>
-
-<style scoped>
-.ccm-button {
-  /* Component styles */
-}
-
-.ccm-button:hover {
-  /* Hover state */
-}
-</style>
-```
-
-**Rationale:**
-- Prevents style leakage to global scope
-- Improves maintainability
-- Aligns with Vue 3 best practices
-- Reduces CSS specificity conflicts
-
----
-
-## Standard 5: Accessibility
-
-**Rule:** All interactive and semantic components MUST implement appropriate ARIA attributes with intelligent fallbacks.
-
-**Minimum Requirements:**
-
-### Interactive Elements (buttons, links)
-- `aria-label` with humanized fallback
-- `aria-disabled` for disabled states
-- `aria-pressed` for toggle buttons
-- `aria-expanded` for expandable controls
-
-### Landmark Regions
-- `role="banner"` for headers
-- `role="navigation"` for nav elements
-- `role="contentinfo"` for footers
-- `role="region"` with `aria-label` for major sections
-
-### Descriptive Elements
-- `aria-describedby` for supplementary information
-- Proper heading hierarchy in hero/header components
-
-**Pattern:**
-```vue
-<script setup>
-const props = defineProps({
-  label: { type: String, default: '' },
-  ariaLabel: { type: String, default: null },
-  disabled: { type: Boolean, default: false },
-  isPressed: { type: Boolean, default: null }
-})
-
-const computedAriaLabel = computed(() => {
-  if (props.ariaLabel) return props.ariaLabel
-  if (props.label) return props.label
-  // Provide intelligent fallback
-  return 'Action'
-})
-
-const computedAriaPressed = computed(() => {
-  // Only set when explicitly provided
-  return props.isPressed === null ? null : props.isPressed
-})
-</script>
-
-<template>
-  <button
-    class="ccm-button"
-    :aria-label="computedAriaLabel"
-    :aria-disabled="disabled || null"
-    :aria-pressed="computedAriaPressed"
-  >
-    <slot />
-  </button>
-</template>
-```
-
-**Rationale:**
-- Ensures components are usable by assistive technologies
-- Provides consistent accessibility across the design system
-- Intelligent fallbacks prevent missing labels
-
----
-
-## Standard 6: Prop Organization
-
-**Rule:** Props MUST be organized with inline comments by category: Structural, Content, Visual, Accessibility, Behavior.
-
-**Pattern:**
-```vue
-<script setup>
-const props = defineProps({
-  // Structural props
+  // Structural
   is: { type: String, default: 'button' },
-  to: { type: [String, Object], default: null },
-
-  // Content props
+  to: { type: [String, Object] as PropType<string | RouteLocationRaw>, default: null },
+  // Content
   label: { type: String, default: '' },
-
-  // Visual props
-  size: { type: String, default: 'm' },
-  variant: { type: String, default: 'primary' },
-  backgroundColor: { type: String, default: 'transparent' },
-
-  // Accessibility props
+  // Visual
+  size: { type: String as PropType<'s' | 'm' | 'l' | 'xl'>, default: 'm' },
+  variant: { type: String as PropType<'primary' | 'secondary' | 'ghost' | 'destructive'>, default: 'primary' },
+  // Accessibility
   ariaLabel: { type: String, default: null },
-
-  // Behavior props
+  // Behavior
   disabled: { type: Boolean, default: false }
 })
-</script>
 ```
 
-**Rationale:**
-- Improves API discoverability
-- Makes component intent clear
-- Easier onboarding for new developers
-- Consistent structure across all components
+- **Anti-pattern:** Commentless prop blobs or unused props left in place.
+- **Validation:** Code review + unit tests verifying default behavior; lint rule ensures no unused props.
+
+### Standard 3 — Slot > Prop Priority
+
+- **Rule:** Slots must fall back to prop values, and slot content always overrides props when provided.
+- **Rationale:** Ensures predictable customization while keeping prop APIs simple (DD-003).
+- **Example:**
+
+```vue
+<slot>{{ props.label }}</slot>
+```
+
+- **Anti-pattern:** Rendering both slot and prop simultaneously, causing duplicate content.
+- **Validation:** Component tests covering prop-only and slot override scenarios.
 
 ---
 
-## Standard 7: Prop Validation
+## 2. Styling Standards
 
-**Rule:** All defined props MUST be used. Remove unused props or implement their functionality.
+### Standard 4 — CSS Variable Naming & Defaults
 
-**Validation Checklist:**
-- [ ] Every prop is referenced in template or script
-- [ ] Props used in `cssVars` computed actually affect styling
-- [ ] Boolean props have meaningful effect on component behavior
-- [ ] No commented-out prop implementations
+- **Rule:** Internal variables must follow `--_ccm-{component}-{property}` with defaults declared in `<style scoped>`.
+- **Rationale:** Enables predictable composition (DD-002) and keeps overrides explicit.
+- **Example:**
 
-**Anti-pattern:**
-```vue
-// DON'T: Prop defined but never used
-const props = defineProps({
-  backgroundColor: { type: String, default: 'transparent' }
-})
+```css
+.ccm-card {
+  --_ccm-card-padding: var(--space-l);
+  padding: var(--_ccm-card-padding);
+}
+```
 
+- **Anti-pattern:** Generic names (`--padding`) or missing defaults.
+- **Validation:** Visual regression via demos; manual review to ensure naming scheme.
+
+### Standard 5 — Inline Style Binding via `cssVars`
+
+- **Rule:** Map prop-driven styling through a computed object bound to `:style`. Use attribute selectors only for semantic variants.
+- **Rationale:** Keeps CSS size manageable and ensures tokens map cleanly.
+- **Example:**
+
+```ts
 const cssVars = computed(() => ({
-  // backgroundColor prop is ignored!
+  '--_ccm-button-padding-inline': `var(--space-${props.size === 's' ? '2xs' : 's'})`,
+  ...(props.backgroundColor && {
+    '--_ccm-button-background-color': `var(--${props.backgroundColor})`
+  })
 }))
 ```
 
-**Correct pattern:**
-```vue
-// DO: All props are used
-const props = defineProps({
-  backgroundColor: { type: String, default: 'transparent' }
-})
+- **Anti-pattern:** Enumerating variants in CSS or hard-coding values in templates.
+- **Validation:** ESLint + manual review; demos highlight variant coverage.
 
-const cssVars = computed(() => ({
-  '--_ccm-component-background-color': `var(--${props.backgroundColor})`
-}))
-```
+### Standard 6 — Tokens Before Primitives
 
-**Rationale:**
-- Prevents false API contracts
-- Reduces confusion for component consumers
-- Keeps component surface area minimal
+- **Rule:** Reference semantic tokens first, component-scoped variables second, primitives last. Document any primitive usage in the component overview.
+- **Rationale:** Maintains themeability and prevents color/spacing drift.
+- **Example:** `background: var(--color-primary);`
+- **Anti-pattern:** `background: #0d6efd;`
+- **Validation:** `npm run validate:tokens` + grep checks for hex/rgb values.
 
 ---
 
-## Standard 8: Default Values
+## 3. Accessibility Standards
 
-**Rule:** All props MUST have production-ready defaults. NEVER use placeholder text.
+### Standard 7 — Accessible Names & States
 
-**Anti-pattern:**
-```vue
-// DON'T: Placeholder text
-const props = defineProps({
-  title: { type: String, default: 'Hero' },
-  brow: { type: String, default: 'Brow' },
-  tagline: { type: String, default: 'Tagline' }
-})
+- **Rule:** All interactive components must provide accessible names, roles, and state attributes with meaningful fallbacks.
+- **Rationale:** Ensures screen readers and assistive tech interpret components correctly.
+- **Example:**
+
+```ts
+const computedAriaLabel = computed(() => props.ariaLabel || props.content?.title || 'Action')
 ```
 
-**Correct pattern:**
-```vue
-// DO: Empty strings or meaningful defaults
-const props = defineProps({
-  title: { type: String, default: '' },
-  brow: { type: String, default: '' },
-  tagline: { type: String, default: '' },
-  size: { type: String, default: 'm' }  // Meaningful default
-})
-```
+- **Anti-pattern:** Leaving `aria-label` undefined or binding empty strings.
+- **Validation:** Manual keyboard + screen reader QA; component tests verifying attributes.
 
-**Rationale:**
-- Components should work correctly without configuration
-- Placeholder text is inappropriate for production
-- Empty strings/null clearly indicate optional content
-- Meaningful defaults (like `size: 'm'`) improve DX
+### Standard 8 — Keyboard Interactions
+
+- **Rule:** Components must support expected keyboard patterns (Enter/Space, Arrow keys, Escape) and expose focus indicators.
+- **Rationale:** Accessibility compliance and parity with native elements.
+- **Example:** Buttons rely on native `<button>` semantics; composite widgets (tabs, menus) manage `tabindex` and key events per WAI-ARIA Authoring Practices.
+- **Anti-pattern:** Custom divs acting as buttons without key listeners.
+- **Validation:** Manual QA + automated tests where feasible.
 
 ---
 
-## Standard 9: Graceful Degradation
+## 4. Documentation & Testing Standards
 
-**Rule:** Slot fallbacks MUST provide functional defaults. NEVER show warnings or error messages when slots are empty.
+### Standard 9 — Docs & Demos in Sync
 
-**Anti-pattern:**
-```vue
-// DON'T: Warning message as fallback
-<template>
-  <div class="component">
-    <slot>
-      <span class="warning">No content provided!</span>
-    </slot>
-  </div>
-</template>
-```
+- **Rule:** Every component change must update its demo, DocsTabs JSON, and Markdown overview in the same PR.
+- **Rationale:** Prevents drift between implementation, demos, and documentation.
+- **Example:** Run `node ${PATH_SCRIPTS_DOCS}/generate-component-docs.ts` and update `${PATH_DOCS_COMPONENT_OVERVIEWS}`.
+- **Anti-pattern:** Shipping component changes without demo coverage.
+- **Validation:** CI ensures generator output committed; reviewers verify docs/demos.
 
-**Correct pattern:**
-```vue
-// DO: Provide a sensible default that works
-<template>
-  <div class="component">
-    <slot>
-      <!-- Functional default -->
-      <input type="text" />
-    </slot>
-  </div>
-</template>
-```
+### Standard 10 — Test Coverage
 
-**Examples:**
-
-For form field components:
-```vue
-<slot v-bind="slotBindings">
-  <!-- Default to text input -->
-  <input
-    v-bind="slotBindings.inputProps"
-    type="text"
-  />
-</slot>
-```
-
-For card components with image slots:
-```vue
-<slot name="image">
-  <!-- Default to empty div with appropriate styling -->
-  <div class="card__image"></div>
-</slot>
-```
-
-For button components:
-```vue
-<slot>
-  <!-- Empty slot is acceptable if label prop exists -->
-  {{ label }}
-</slot>
-```
-
-**Rationale:**
-- Components should work out-of-the-box without configuration
-- Warnings/errors break visual design and user experience
-- Functional defaults enable rapid prototyping
-- Users can always override defaults with slot content
-- Aligns with progressive enhancement principles
-
-**Guidelines:**
-- Choose the most common/sensible default for the use case
-- Ensure default works with all component features (validation, sizing, etc.)
-- Default should be production-ready, not a placeholder
-- For optional slots (like icons), empty fallback is acceptable
+- **Rule:** Provide Vitest coverage for rendering, props, accessibility states, and domain-specific transforms. Complex logic belongs in composables with dedicated tests.
+- **Rationale:** Protects public APIs and enforces regressions checks.
+- **Example:** `src/tests/components/ds/ccm-button.spec.ts` includes prop binding and slot override tests.
+- **Anti-pattern:** Relying solely on manual QA.
+- **Validation:** `npx vitest run src/tests/components/ds --run`.
 
 ---
 
-## Standard 10: Slot Naming Convention
+## 5. Self-Assessment Checklist
 
-**Rule:** When components provide layout slots, use **positional naming** over semantic naming.
+Run through this before opening a PR:
 
-**Pattern:**
-```vue
-<template>
-  <div class="ccm-component">
-    <div class="ccm-component__top">
-      <slot name="top">
-        <!-- Default top content -->
-      </slot>
-    </div>
-
-    <div class="ccm-component__main">
-      <slot>
-        <!-- Default main content -->
-      </slot>
-    </div>
-
-    <div class="ccm-component__bottom">
-      <slot name="bottom">
-        <!-- Default bottom content -->
-      </slot>
-    </div>
-  </div>
-</template>
+```
+- [ ] Standard 1: Script setup + inheritAttrs configured
+- [ ] Standard 2: Props grouped, typed, and used
+- [ ] Standard 3: Slots override props with fallbacks
+- [ ] Standard 4: CSS variables follow --_ccm-* pattern with defaults
+- [ ] Standard 5: cssVars computed bound to :style; variants via attributes
+- [ ] Standard 6: Semantic tokens preferred over primitives
+- [ ] Standard 7: Accessible names, roles, and state fallbacks implemented
+- [ ] Standard 8: Keyboard interactions and focus indicators verified
+- [ ] Standard 9: Demo, DocsTabs JSON, and Markdown updated
+- [ ] Standard 10: Tests cover props, slots, and accessibility scenarios
+- [ ] Validation commands executed and recorded in PR
 ```
 
-**Usage:**
-```vue
-<ccmComponent>
-  <template #top>
-    <nav>Navigation here</nav>
-  </template>
-
-  <!-- Default slot content -->
-  <h1>Main Content</h1>
-
-  <template #bottom>
-    <footer>Footer content</footer>
-  </template>
-</ccmComponent>
-```
-
-**Standard Positional Slots:**
-- `#top` - Upper/header area
-- `#default` - Primary content area (implicit, unnamed)
-- `#bottom` - Lower/footer area
-- `#left` / `#right` - For sidebars or split layouts (when needed)
-- `#aside` - For tangential content (when needed)
-
-**Anti-pattern:**
-```vue
-<!-- DON'T: Semantic slot names that limit flexibility -->
-<template #navigation>...</template>
-<template #metadata>...</template>
-<template #actions>...</template>
-```
-
-**Correct pattern:**
-```vue
-<!-- DO: Positional slots that work across variants -->
-<template #top>
-  <!-- Can be nav, breadcrumbs, metadata, etc. -->
-</template>
-```
-
-**Rationale:**
-- **Variant-agnostic:** Same slots work regardless of `variant` prop value
-- **Predictable:** Developers instantly know where content will render
-- **Flexible:** `#top` can contain navigation today, breadcrumbs tomorrow
-- **Consistent:** Same pattern across all container-style components
-- **Discoverable:** Easy to guess without reading documentation
-
-**Exception:** Use semantic slots ONLY when the slot has a specific, unchanging purpose across all variants and contexts:
-```vue
-<!-- Acceptable semantic slots -->
-<slot name="icon">...</slot>     <!-- Button/link icon -->
-<slot name="prefix">...</slot>   <!-- Input prefix -->
-<slot name="suffix">...</slot>   <!-- Input suffix -->
-```
-
-**Real-world Example:**
-```vue
-<!-- General hero usage -->
-<ccmHero>
-  <template #top>
-    <ccm-topbar />
-  </template>
-  <h1>Welcome</h1>
-</ccmHero>
-
-<!-- Blog post variant - same slots, different content -->
-<ccmHero variant="post">
-  <template #top>
-    <ccm-topbar />
-    <NuxtLink to="/blog">← Back</NuxtLink>
-  </template>
-
-  <hgroup>
-    <h1>{{ title }}</h1>
-    <p>{{ tagline }}</p>
-  </hgroup>
-
-  <template #bottom>
-    <ccmByLine :date="date" :author="author" />
-  </template>
-</ccmHero>
-```
+Include the checklist in code review comments or PR template.
 
 ---
 
-## Complete Component Template
+## 6. Automation Matrix
 
-```vue
-<template>
-  <component
-    :is="componentTag"
-    class="ccm-{name}"
-    :variant="variant"
-    :style="cssVars"
-    :aria-label="computedAriaLabel"
-  >
-    <slot />
-  </component>
-</template>
+| Standard | Automation | Notes |
+| --- | --- | --- |
+| 1 | Pending ESLint rule | Manual review required today. |
+| 2 | ESLint (unused props) + TypeScript | Run `npx eslint` and `npm run typecheck`. |
+| 3 | Vitest suites | Tests must assert slot vs prop behavior. |
+| 4 | Manual review + demo visual QA | Consider future lint rule for naming pattern. |
+| 5 | Manual review + design QA | Potential for custom lint script; track in `_process/spec-drafts/`. |
+| 6 | `npm run validate:tokens` + grep checks | Scripts fail when undefined tokens detected. |
+| 7 | Manual accessibility QA | Additional automated tests encouraged. |
+| 8 | Manual QA + unit tests | Document results in PR checklist. |
+| 9 | `node ${PATH_SCRIPTS_DOCS}/generate-component-docs.ts` + reviewer sign-off | CI ensures generated JSON committed. |
+| 10 | `npx vitest run` | CI enforces tests before merge. |
 
-<script setup>
-import { computed } from 'vue'
-
-// Environment-based inheritAttrs
-defineOptions({
-  inheritAttrs: import.meta.env.PROD ? false : true
-})
-
-const props = defineProps({
-  // Structural props
-  is: { type: String, default: 'div' },
-
-  // Content props
-  label: { type: String, default: '' },
-
-  // Visual props
-  size: { type: String, default: 'm' },
-  backgroundColor: { type: String, default: 'transparent' },
-  variant: { type: String, default: 'default' },
-
-  // Accessibility props
-  ariaLabel: { type: String, default: null },
-
-  // Behavior props
-  disabled: { type: Boolean, default: false }
-})
-
-const componentTag = computed(() => {
-  // Polymorphic component logic if needed
-  return props.is
-})
-
-const cssVars = computed(() => ({
-  '--_ccm-{name}-padding': `var(--space-${props.size})`,
-  '--_ccm-{name}-background-color': `var(--${props.backgroundColor})`
-}))
-
-const computedAriaLabel = computed(() => {
-  if (props.ariaLabel) return props.ariaLabel
-  if (props.label) return props.label
-  return null
-})
-</script>
-
-<style scoped>
-.ccm-{name} {
-  /* Default CSS variable values */
-  --_ccm-{name}-padding: var(--space-m);
-  --_ccm-{name}-background-color: transparent;
-
-  /* Apply variables */
-  padding: var(--_ccm-{name}-padding);
-  background-color: var(--_ccm-{name}-background-color);
-}
-
-/* Variant attribute selectors */
-.ccm-{name}[variant='minimal'] {
-  padding: 0;
-}
-
-.ccm-{name}[variant='card'] {
-  border: 1px solid var(--color-base);
-}
-</style>
-```
 
 ---
 
-## Enforcement
+## 7. Change Control
 
-These standards apply to:
-- ✅ All new components created in `src/components/ds/`
-- ✅ All existing components during refactoring
-- ✅ All component updates and maintenance
+- Propose changes via `_process/spec-drafts/` with DS, docs, and accessibility maintainers.
+- Update this document’s version, `last_updated`, and changelog entry when standards evolve.
+- Reflect changes in `${PATH_DOCS_GUIDELINES}/component-design-decisions` with a new or revised ADR.
+- Communicate updated standards to all contributors (PR template, announcements, AI mirrors) before enforcement begins.
 
-**Review Checklist:**
-When reviewing component code, verify ALL 10 standards are met:
-1. [ ] CSS variables use `--_ccm-{component}-*` pattern
-2. [ ] Props map to CSS variables via `:style` binding
-3. [ ] `defineOptions({ inheritAttrs: ... })` is present
-4. [ ] `<style scoped>` is used with `.ccm-{name}` class
-5. [ ] Appropriate ARIA attributes are implemented
-6. [ ] Props are organized with category comments
-7. [ ] All props are used (no dead code)
-8. [ ] Defaults are production-ready (no placeholders)
-9. [ ] Slot fallbacks provide functional defaults (no warnings)
-10. [ ] Layout slots use positional naming (`#top`, `#bottom`)
+**Changelog (recent):**
+
+- **2025-11-02 (v2025.11):** Reorganized standards into thematic groups, added synchronization and testing requirements, aligned wording with new playbooks.
 
 ---
 
-**Document Version:** 1.2
-**Last Updated:** 2025-10-22
-**Status:** Canonical Reference
-**Changelog:** Added Standard 10 (Slot Naming Convention)
-**Related:** [Component Design Decisions](./component-design-decisions.md)
+## Appendices
+
+### Quick Reference (Standards → Example Components)
+
+| Standard | Reference Component |
+| --- | --- |
+| 1–5 | `ccmButton.vue`, `ccmCard.vue` |
+| 6 | `ccmHero.vue` (semantic tokens + CSS variables) |
+| 7–8 | `ccmTabs.vue`, `ccmMenu.vue` (composite accessibility) |
+| 9 | `src/pages/docs/demos/buttons.vue`, `src/content/docs/components/ccmButton.md` |
+| 10 | `src/tests/components/ds/ccm-button.spec.ts` |
+
+### Related Documentation
+
+- `${PATH_DOCS_GUIDELINES}/component-development` – Workflow for shipping DS components.
+- `${PATH_DOCS_GUIDELINES}/demo-playbook` – Demo authoring requirements.
+- `${PATH_DOCS_GUIDELINES}/styling-cube-css` – Detailed styling and token policies.
+- `${PATH_DOCS_GUIDELINES}/tokens-governance` – Token change management process.
+
+Adhering to these standards keeps the CCM design system consistent, accessible, and easy to maintain.
+
