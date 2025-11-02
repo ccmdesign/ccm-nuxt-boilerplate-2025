@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'DocsComponentSource'
+})
+
 const props = defineProps({
   name: {
     type: String,
@@ -17,7 +21,7 @@ async function copyToClipboard(text: string) {
       const originalText = button.textContent || ''
       button.textContent = 'Copied!'
       button.classList.add('copied')
-      
+
       setTimeout(() => {
         button.textContent = originalText
         button.classList.remove('copied')
@@ -65,7 +69,7 @@ onMounted(() => {
     <div v-else class="source-container">
       <div class="source-header | cluster">
         <h4 split-right>{{ name }}.vue</h4>
-        <ccm-button 
+        <ccm-button
           variant="ghost"
           size="s"
           @click="copyToClipboard(sourceCode)"
@@ -74,7 +78,7 @@ onMounted(() => {
           Copy
         </ccm-button>
       </div>
-      
+
       <pre class="source-code"><code>{{ sourceCode }}</code></pre>
     </div>
   </div>
@@ -142,3 +146,4 @@ onMounted(() => {
   tab-size: 2;
 }
 </style>
+

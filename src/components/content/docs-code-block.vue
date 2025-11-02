@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'DocsCodeBlock'
+})
+
 const props = defineProps({
   code: {
     type: String,
@@ -41,7 +45,7 @@ async function copyToClipboard() {
         <h4>{{ title }}</h4>
         <span class="language-badge">{{ language }}</span>
       </div>
-      <button 
+      <button
         v-if="showCopy"
         class="copy-button"
         @click="copyToClipboard"
@@ -190,3 +194,4 @@ async function copyToClipboard() {
   background: var(--color-secondary);
 }
 </style>
+

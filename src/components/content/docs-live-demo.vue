@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+defineOptions({
+  name: 'DocsLiveDemo'
+})
+
 const props = defineProps({
   code: {
     type: String,
@@ -20,7 +24,7 @@ const demoHtml = computed(() => {
     // Basic HTML sanitization - just remove script tags
     return template.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
   } catch (error) {
-    return `<div class="demo-error">Error processing demo code</div>`
+    return '<div class="demo-error">Error processing demo code</div>'
   }
 })
 </script>
@@ -28,11 +32,11 @@ const demoHtml = computed(() => {
 <template>
   <div class="live-demo">
     <!-- For now, render as HTML. In a full implementation, we'd compile to actual Vue components -->
-    <div 
-      class="demo-content" 
+    <div
+      class="demo-content"
       v-html="demoHtml"
     />
-    
+
     <!-- Future: Use actual Vue component compilation -->
     <!-- <component :is="dynamicComponent" /> -->
   </div>
@@ -78,3 +82,4 @@ const demoHtml = computed(() => {
   margin: var(--space-2xs);
 }
 </style>
+

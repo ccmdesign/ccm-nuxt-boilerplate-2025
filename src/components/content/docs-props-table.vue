@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { PropDoc } from '~/utils/parseComponentDocs'
 
+defineOptions({
+  name: 'DocsPropsTable'
+})
+
 const props = defineProps({
   props: {
     type: Array as PropType<PropDoc[]>,
@@ -21,7 +25,7 @@ const groupedProps = computed(() => {
 
   props.props.forEach(prop => {
     const name = prop.name.toLowerCase()
-    
+
     if (['is', 'to', 'href'].includes(name)) {
       groups.structural.push(prop)
     } else if (['label'].includes(name)) {
@@ -177,7 +181,7 @@ th, td {
 }
 
 .prop-row {
-  
+
 }
 
 .prop-row:last-child {
@@ -268,12 +272,12 @@ th, td {
   .props-table-table {
     font-size: var(--size--1);
   }
-  
+
   .props-table-table th,
   .prop-row td {
     padding: var(--space-2xs) var(--space-s);
   }
-  
+
   .prop-name,
   .prop-type,
   .prop-default,
@@ -282,19 +286,19 @@ th, td {
     width: auto;
     display: block;
   }
-  
+
   .prop-row {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-2xs);
     padding: var(--space-s);
   }
-  
+
   .prop-row td {
     padding: 0;
     border-bottom: none;
   }
-  
+
   .prop-row td::before {
     content: attr(data-label) ": ";
     font-weight: var(--font-weight-bold);
@@ -302,3 +306,4 @@ th, td {
   }
 }
 </style>
+
