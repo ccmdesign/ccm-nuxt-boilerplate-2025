@@ -102,18 +102,17 @@ Skills are invoked automatically by Claude Code based on context. You can also e
 
 ---
 
-## Integration with Shared Knowledge Base
+## Integration with Project Documentation
 
-This agent system references the shared knowledge base in `.ai/` for project-wide consistency:
+This agent system references project documentation for consistency:
 
 **Essential References**:
-- [`.ai/README.md`](../../.ai/README.md) - Navigation guide
-- [`.ai/architecture.md`](../../.ai/architecture.md) - Repository structure
-- [`.ai/component-system.md`](../../.ai/component-system.md) - Component standards
-- [`.ai/workflows.md`](../../.ai/workflows.md) - Development workflows
-- [`.ai/commands.md`](../../.ai/commands.md) - Complete command reference
+- [CLAUDE.md](../../CLAUDE.md) - Complete project guidance for Claude Code
+- [AGENTS.md](../../AGENTS.md) - Cross-agent guidelines and conventions
+- [Component Standards](../../src/content/docs/guidelines/component-standards.md) - Component development standards
+- [Implementation Guidelines](../../src/content/docs/guidelines/general-implementation-guidelines.md) - Development workflows
 
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
+**Always reference project documentation first** for project-wide knowledge and consistency.
 
 ---
 
@@ -149,7 +148,7 @@ For this Nuxt 3 project, Claude Code follows these specific patterns:
 ### Agent Instructions
 - **Primary**: [CLAUDE.md](../../CLAUDE.md) - Detailed project guidance
 - **General**: [AGENTS.md](../../AGENTS.md) - Cross-agent guidelines
-- **Shared**: [`.ai/`](../../.ai/) - Project-wide knowledge base
+- **Documentation**: [src/content/docs/guidelines/](../../src/content/docs/guidelines/) - Development guidelines
 
 ---
 
@@ -159,7 +158,7 @@ For this Nuxt 3 project, Claude Code follows these specific patterns:
 
 **Command not found**: Ensure command file exists in `commands/` directory
 **Skill not responding**: Check skill directory structure and README
-**Context issues**: Reference shared knowledge base in `.ai/`
+**Context issues**: Reference project documentation in `CLAUDE.md` and `src/content/docs/guidelines/`
 
 ### Validation
 
@@ -170,10 +169,10 @@ npm run validate:ai-instructions
 
 ### Getting Help
 
-1. Check shared knowledge base in `.ai/`
-2. Reference project-specific guidelines in `CLAUDE.md`
+1. Reference project-specific guidelines in `CLAUDE.md` and `AGENTS.md`
+2. Check component standards in `src/content/docs/guidelines/`
 3. Run validation to identify issues
-4. Consult component standards for development guidance
+4. Consult implementation guidelines for development guidance
 
 ---
 
@@ -195,7 +194,7 @@ npm run validate:ai-instructions
 
 ### Updates
 - Review and update commands when project structure changes
-- Maintain consistency with shared knowledge base
+- Maintain consistency with project documentation
 - Update documentation when adding new features
 - Run validation after changes
 
@@ -204,9 +203,9 @@ npm run validate:ai-instructions
 ## Related Files
 
 - **Project Instructions**: [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md)
-- **Shared Knowledge**: [`.ai/`](../../.ai/) directory
+- **Documentation**: [src/content/docs/guidelines/](../../src/content/docs/guidelines/) directory
 - **Validation**: [`npm run validate:ai-instructions`](../../package.json)
-- **Component Standards**: [`.ai/component-system.md`](../../.ai/component-system.md)
+- **Component Standards**: [component-standards.md](../../src/content/docs/guidelines/component-standards.md)
 
 ---
 

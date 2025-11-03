@@ -51,20 +51,6 @@ The Speckit framework follows this structured workflow:
 
 ---
 
-## Integration with Shared Knowledge Base
-
-This agent system references the shared knowledge base in `.ai/` for project-wide consistency:
-
-**Essential References**:
-- [`.ai/README.md`](../../.ai/README.md) - Navigation guide
-- [`.ai/architecture.md`](../../.ai/architecture.md) - Repository structure
-- [`.ai/component-system.md`](../../.ai/component-system.md) - Component standards
-- [`.ai/workflows.md`](../../.ai/workflows.md) - Development workflows
-- [`.ai/speckit-version-analysis.md`](../../.ai/speckit-version-analysis.md) - Speckit framework documentation
-
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
-
----
 
 ## Project-Specific Guidelines
 
@@ -113,7 +99,6 @@ For this Nuxt 3 project, Codex follows these specific patterns:
 ### Agent Instructions
 - **Primary**: [CLAUDE.md](../../CLAUDE.md) - Detailed project guidance
 - **General**: [AGENTS.md](../../AGENTS.md) - Cross-agent guidelines
-- **Shared**: [`.ai/`](../../.ai/) - Project-wide knowledge base
 
 ### Prompt Structure
 Each Speckit prompt follows this structure:
@@ -144,7 +129,6 @@ Each Speckit prompt follows this structure:
 ### Common Issues
 
 **Prompt not found**: Ensure prompt file exists in `prompts/` directory
-**Context issues**: Reference shared knowledge base in `.ai/`
 **Workflow gaps**: Check Speckit framework documentation
 
 ### Validation
@@ -156,10 +140,9 @@ npm run validate:ai-instructions
 
 ### Getting Help
 
-1. Check shared knowledge base in `.ai/`
-2. Reference project-specific guidelines in `CLAUDE.md`
-3. Consult Speckit framework documentation
-4. Run validation to identify issues
+1. Reference project-specific guidelines in `CLAUDE.md`
+2. Consult Speckit framework documentation
+3. Run validation to identify issues
 
 ---
 
@@ -189,8 +172,6 @@ npm run validate:ai-instructions
 ## Related Files
 
 - **Project Instructions**: [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md)
-- **Shared Knowledge**: [`.ai/`](../../.ai/) directory
-- **Speckit Analysis**: [`.ai/speckit-version-analysis.md`](../../.ai/speckit-version-analysis.md)
 - **Validation**: [`npm run validate:ai-instructions`](../../package.json)
 
 ---
@@ -200,8 +181,6 @@ npm run validate:ai-instructions
 **Current Version**: Compatible with Speckit v0.0.79 (latest as of 2025-10-28)
 
 **Status**: Up-to-date and functioning correctly. No immediate upgrade required.
-
-**For details**: See [Speckit Version Analysis](../../.ai/speckit-version-analysis.md)
 
 ---
 

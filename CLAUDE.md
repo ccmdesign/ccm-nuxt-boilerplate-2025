@@ -141,23 +141,23 @@ When creating or updating components in `src/components/ds/`:
 - Spec templates: `_process/_templates/`
 - When expanding scope, document in relevant spec files under `_process/spec-drafts/`
 
-## Shared Knowledge Base
+## Documentation and Guidelines
 
-This project includes a comprehensive shared knowledge base for all AI agents in `.ai/`:
+This project includes comprehensive documentation and guidelines:
 
 **Essential Reading:**
-- [`.ai/README.md`](.ai/README.md) - Navigation guide and overview
-- [`.ai/architecture.md`](.ai/architecture.md) - Repository structure and navigation
-- [`.ai/component-system.md`](.ai/component-system.md) - Component standards and development
-- [`.ai/styling.md`](.ai/styling.md) - CUBE CSS and design tokens
-- [`.ai/workflows.md`](.ai/workflows.md) - Development workflows and processes
-- [`.ai/commands.md`](.ai/commands.md) - Complete command reference
-- [`.ai/testing.md`](.ai/testing.md) - Testing approach and organization
+- [Component Standards](src/content/docs/guidelines/component-standards.md) - Component development standards
+- [General Implementation Guidelines](src/content/docs/guidelines/general-implementation-guidelines.md) - How to build features
+- [Component Design Decisions](src/content/docs/guidelines/component-design-decisions.md) - Design rationale
+- [CUBE CSS Guidelines](src/content/docs/guidelines/cube-css.md) - CUBE CSS methodology and design tokens
+- [Documentation Governance](src/content/docs/guidelines/documentation-governance.md) - Documentation standards
+- [Demo Page Blueprint](src/content/docs/guidelines/demo-page-blueprint.md) - Demo page creation guide
 
-**Templates:**
-- [`.ai/templates/`](.ai/templates/) - Templates for commands, skills, and agent instructions
+**Agent-Specific Directories:**
+- [`.claude/`](.claude/) - Claude Code commands and skills
+- [`.codex/`](.codex/) - Codex prompts and workflows
 
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
+**Always reference project documentation first** for project-wide knowledge and consistency.
 
 ## Claude Skills
 

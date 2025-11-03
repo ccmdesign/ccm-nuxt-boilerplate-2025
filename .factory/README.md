@@ -53,18 +53,17 @@ The Speckit framework follows this structured workflow:
 
 ---
 
-## Integration with Shared Knowledge Base
+## Integration with Project Knowledge Base
 
-This agent system references the shared knowledge base in `.ai/` for project-wide consistency:
+This agent system references the project documentation for project-wide consistency:
 
 **Essential References**:
-- [`.ai/README.md`](../../.ai/README.md) - Navigation guide
-- [`.ai/architecture.md`](../../.ai/architecture.md) - Repository structure
-- [`.ai/component-system.md`](../../.ai/component-system.md) - Component standards
-- [`.ai/workflows.md`](../../.ai/workflows.md) - Development workflows
-- [`.ai/speckit-version-analysis.md`](../../.ai/speckit-version-analysis.md) - Speckit framework documentation
+- [README.md](../../README.md) - Project overview
+- [CLAUDE.md](../../CLAUDE.md) - Development guidelines
+- [AGENTS.md](../../AGENTS.md) - Cross-agent guidelines
+- Project documentation in `src/content/docs/` - Comprehensive component and system documentation
 
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
+**Always reference project documentation first** for project-wide knowledge and consistency.
 
 ---
 
@@ -115,7 +114,7 @@ For this Nuxt 3 project, Factory follows these specific patterns:
 ### Agent Instructions
 - **Primary**: [CLAUDE.md](../../CLAUDE.md) - Detailed project guidance
 - **General**: [AGENTS.md](../../AGENTS.md) - Cross-agent guidelines
-- **Shared**: [`.ai/`](../../.ai/) - Project-wide knowledge base
+- **Documentation**: Project documentation in `src/content/docs/` - Comprehensive component and system documentation
 
 ### Command Structure
 Each Speckit command follows this structure:
@@ -167,7 +166,7 @@ Factory-specific documentation and resources are stored in the `docs/` directory
 ### Common Issues
 
 **Command not found**: Ensure command file exists in `commands/` directory
-**Context issues**: Reference shared knowledge base in `.ai/`
+**Context issues**: Reference project documentation in `src/content/docs/`
 **Workflow gaps**: Check Speckit framework documentation
 
 ### Validation
@@ -179,7 +178,7 @@ npm run validate:ai-instructions
 
 ### Getting Help
 
-1. Check shared knowledge base in `.ai/`
+1. Check project documentation in `src/content/docs/`
 2. Reference project-specific guidelines in `CLAUDE.md`
 3. Consult Speckit framework documentation
 4. Run validation to identify issues
@@ -212,8 +211,7 @@ npm run validate:ai-instructions
 ## Related Files
 
 - **Project Instructions**: [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md)
-- **Shared Knowledge**: [`.ai/`](../../.ai/) directory
-- **Speckit Analysis**: [`.ai/speckit-version-analysis.md`](../../.ai/speckit-version-analysis.md)
+- **Project Documentation**: `src/content/docs/` directory
 - **Validation**: [`npm run validate:ai-instructions`](../../package.json)
 
 ---
@@ -226,9 +224,9 @@ npm run validate:ai-instructions
 
 **Key Fix Applied**: Updated `speckit.plan.md` agent context script to use `factory` instead of `codex`.
 
-**For details**: See [Speckit Version Analysis](../../.ai/speckit-version-analysis.md)
+**Speckit framework information**: Available in project documentation
 
 ---
 
 **Last Updated**: 2025-10-28  
-**Maintainer**: AI Instructions Implementation Phase 4.1
+**Maintainer**: Factory Agent System

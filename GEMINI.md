@@ -147,20 +147,6 @@ When creating or updating components in `src/components/ds/`:
 6. For production verification: `npm run build` followed by `npm run preview`
 7. Document architectural decisions in `src/content/docs/guidelines/`
 
-## Shared AI Knowledge Base
-
-This repository includes a shared knowledge base for all AI agents in `.ai/`:
-
-- [.ai/README.md](.ai/README.md) - Navigation guide for AI agents
-- [.ai/architecture.md](.ai/architecture.md) - How to understand repository structure
-- [.ai/component-system.md](.ai/component-system.md) - How to use component standards
-- [.ai/styling.md](.ai/styling.md) - How to apply CUBE CSS and tokens
-- [.ai/workflows.md](.ai/workflows.md) - How to execute common workflows
-- [.ai/commands.md](.ai/commands.md) - How to use npm scripts
-- [.ai/testing.md](.ai/testing.md) - How to write and run tests
-
-**Key Principle**: `.ai/` files teach **HOW to interpret and apply** standards, while `src/content/docs/` defines **WHAT the standards are**.
-
 ## Known Gaps
 
 - Content collections defined in `content.config.ts` (casestudies, services, uilibrary) have no corresponding directories in `src/content/`
@@ -175,4 +161,3 @@ This repository includes a shared knowledge base for all AI agents in `.ai/`:
 - ✅ Added QA commands (`validate:tokens`, `lint:css`)
 - ✅ Added component standards references
 - ✅ Expanded to match CLAUDE.md detail level
-- ✅ Added shared AI knowledge base references

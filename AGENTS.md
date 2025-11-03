@@ -2,27 +2,10 @@
 
 This document provides essential guidelines for AI agents and developers working on this Nuxt 3 project.
 
-## Shared Knowledge Base
+## Agent-Specific Instructions
 
-**⚠️ IMPORTANT**: All AI agents should first reference the comprehensive shared knowledge base in `.ai/`:
-
-**Essential Reading:**
-- [`.ai/README.md`](.ai/README.md) - Navigation guide and overview
-- [`.ai/architecture.md`](.ai/architecture.md) - Repository structure and navigation
-- [`.ai/component-system.md`](.ai/component-system.md) - Component standards and development
-- [`.ai/styling.md`](.ai/styling.md) - CUBE CSS and design tokens
-- [`.ai/workflows.md`](.ai/workflows.md) - Development workflows and processes
-- [`.ai/commands.md`](.ai/commands.md) - Complete command reference
-- [`.ai/testing.md`](.ai/testing.md) - Testing approach and organization
-
-**Templates:**
-- [`.ai/templates/`](.ai/templates/) - Templates for commands, skills, and agent instructions
-
-**Agent-Specific Instructions:**
 - [CLAUDE.md](CLAUDE.md) - Claude Code specific guidance
 - [GEMINI.md](GEMINI.md) - Gemini specific instructions
-
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
 
 ## Project Structure
 

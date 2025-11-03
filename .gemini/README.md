@@ -57,27 +57,12 @@ Gemini commands are stored in TOML format rather than Markdown. These primarily 
 
 ---
 
-## Integration with Shared Knowledge Base
-
-This agent system references the shared knowledge base in `.ai/` for project-wide consistency:
-
-**Essential References**:
-- [`.ai/README.md`](../.ai/README.md) - Navigation guide
-- [`.ai/architecture.md`](../.ai/architecture.md) - Repository structure
-- [`.ai/component-system.md`](../.ai/component-system.md) - Component standards
-- [`.ai/workflows.md`](../.ai/workflows.md) - Development workflows
-
-**Always reference `.ai/` files first** for project-wide knowledge and consistency.
-
----
-
 ## Recommendations
 
 ### For Current Project
 1. **Use GEMINI.md** as primary instruction source
-2. **Reference shared knowledge base** in `.ai/` for project-wide guidance
-3. **Maintain TOML commands** for Speckit framework compatibility
-4. **Consider consolidating** if Gemini usage increases
+2. **Maintain TOML commands** for Speckit framework compatibility
+3. **Consider consolidating** if Gemini usage increases
 
 ### Future Considerations
 - **Evaluate Usage**: Determine if TOML commands should be actively used
@@ -92,7 +77,6 @@ This agent system references the shared knowledge base in `.ai/` for project-wid
 ### Agent Instructions
 - **Primary**: [GEMINI.md](../GEMINI.md) - Detailed project guidance
 - **General**: [AGENTS.md](../AGENTS.md) - Cross-agent guidelines
-- **Shared**: [`.ai/`](../.ai/) - Project-wide knowledge base
 
 ### TOML Structure
 Gemini commands follow this TOML structure:
@@ -124,8 +108,6 @@ Detailed prompt content with execution steps
 
 - **Primary Instructions**: [GEMINI.md](../GEMINI.md)
 - **Project Guidelines**: [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md)
-- **Shared Knowledge**: [`.ai/`](../.ai/) directory
-- **Speckit Analysis**: [`.ai/speckit-version-analysis.md`](../.ai/speckit-version-analysis.md)
 
 ---
 
@@ -134,8 +116,6 @@ Detailed prompt content with execution steps
 **Current Version**: Compatible with Speckit v0.0.79 (latest as of 2025-10-28)
 
 **Status**: Commands present but format differs from other agent systems.
-
-**For details**: See [Speckit Version Analysis](../.ai/speckit-version-analysis.md)
 
 ---
 
