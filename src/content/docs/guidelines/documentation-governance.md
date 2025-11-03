@@ -1,168 +1,112 @@
 ---
 title: Documentation Governance
-description: Processes for authoring, reviewing, and maintaining CCM documentation outside component overviews.
-category: Guidelines
-type: standard
-status: canonical
-published: true
-priority: High
-version: 2025.11
-last_updated: 2025-11-02
-author: Documentation Team
-tags:
-  - documentation
-  - governance
-  - process
-hero:
-  brow: Guidelines
-  title: Documentation Governance
-  tagline: Keep CCM guidance consistent, current, and machine-readable
-related_docs:
-  - system-overview.md
-  - implementation-playbook.md
-  - tokens-governance.md
-  - component-design-decisions.md
+description: Policy for authoring, reviewing, and maintaining CCM documentation and agent guides.
+status: draft
+promptId: foundations-docs
+promptVersion: 1.0.0
+lastPromptRun: null
+legacySource: []
 ---
 
-# Documentation Governance
+## Scope & Purpose
+- Applies to every Markdown page under `src/content/docs/**` (guidelines, components, tokens, AI guidance) and their mirrors in `src/content/docs/prompts/`.
+- Defines ownership, workflow, validation, and archival rules so docs stay accurate for humans and LLM automations.
+- Complements the prompts pipeline: when automated scaffolds run, this policy governs how we review, merge, and communicate the results.
 
-This policy guarantees that every page under `${PATH_DOCS_GUIDELINES}`, `${PATH_DOCS_TOKENS}`, `${PATH_DOCS_UTILITIES}`, and related collections stays accurate, traceable, and consumable by humans and LLM agents. Follow these rules whenever you create, update, or retire documentation.
-
----
-
-## 1. Taxonomy & Ownership
-
-| Collection | Primary Purpose | Maintainer | Review Cadence |
+## Collections & Ownership
+| Collection | Location | Maintainers | Review cadence |
 | --- | --- | --- | --- |
-| `${PATH_DOCS_GUIDELINES}` | Canonical standards, playbooks, and governance docs | Design System Docs Team | Quarterly or when workflows change |
-| `${PATH_DOCS_TOKENS}` | Token architecture, usage, and maintenance guides | Token Owners (Design Ops + DS Engineering) | Monthly + after each token release |
-| `${PATH_DOCS_UTILITIES}` | Layout utilities, spacing helpers, Every Layout reference | Front-end Platform Team | Quarterly |
-| `${PATH_DOCS_COMPONENT_OVERVIEWS}` | Component overviews rendered via `<DocsTabs>` | Component Engineering + Docs Maintainers | With every component release |
-| `${PATH_AI_ROOT}` | Agent-facing mirrors of canonical docs | AI Enablement | Sync after each human doc change |
+| Guidelines | `src/content/docs/guidelines/` | Design system docs team | Quarterly or when workflows change |
+| Tokens | `src/content/docs/guidelines/tokens.md` + supporting exports | Token owners (Design Ops + DS engineering) | After each token release |
+| CUBE CSS & Utilities | `src/content/docs/guidelines/cube-css.md`, `utilities.md` | Front-end platform | Quarterly |
+| Component docs | `src/content/docs/components/` | Component engineering + docs maintainers | With every component release |
+| AI guidance | `src/content/docs/ai-guidelines/` | AI enablement + docs maintainers | When human docs change |
 
 Ownership expectations:
+- Each maintainer group assigns a publishing owner who signs off on accuracy, metadata, and changelog updates.
+- Cross-functional updates (e.g., token + component + AI docs) require sign-off from every affected owner before merge.
+- Log governance-level decisions in `src/content/docs/prompts/migration-map.md` or an ADR file so future contributors understand context.
 
-- Each maintainer group assigns a publishing owner who signs off on accuracy and metadata.
-- Cross-functional updates (tokens + docs + demos) require sign-off from all affected maintainers.
-- Record decisions or deviations in `${PATH_DOCS_GUIDELINES}/component-design-decisions` when documentation policy itself changes.
-
----
-
-## 2. Authoring Workflow
-
+## Authoring Workflow
 1. **Draft**
-   - Start from the appropriate template in `.ai/templates/` (guide, standard, runbook, ADR).
-   - Populate complete frontmatter (`title`, `description`, `status`, `type`, `version`, `last_updated`, `tags`, `related_docs`).
-   - Write in the structure defined by the General Documentation Blueprint (sections ordered by importance, no “see above/below”).
-2. **Internal Review**
-   - Request peer review from the maintainer group listed above.
-   - Verify cross-links use `${PATH_*}` tokens rather than hard-coded relative paths.
-   - Confirm examples reference canonical components, demos, or tokens already in the system.
+   - Start from the appropriate template under `src/content/docs/templates/` (guidelines, utilities, AI, etc.).
+   - Populate complete frontmatter (title, description, status, type if applicable, prompt metadata, version, last updated, tags, related docs).
+   - Structure content using the General Documentation Blueprint: overview → rules → examples → appendices.
+2. **Internal review**
+   - Request peer review from the maintainer group listed above; include the checklist below in the PR.
+   - Ensure internal links use the path-token helpers provided by `src/utils/docsPathTokens.ts` (tokens such as `${PATH_DOCS_COMPONENT_OVERVIEWS}`) or absolute paths.
+   - Verify examples reference canonical components, demos, or token names that actually exist.
 3. **Validation**
-   - Run `npx eslint src --ext .ts,.vue,.md` (configured to lint Markdown frontmatter/links).
-   - Execute link checker script if the doc introduces external URLs (`node ${PATH_SCRIPTS_DOCS}/validate-links.mjs`).
-   - For docs tied to automation (e.g., tokens), rerun domain-specific validation (`npm run validate:tokens`).
+   - Run `npm run docs:generate` when prompts or metadata changed, `npm run docs:demos:generate` if demos are affected.
+   - Execute `npx eslint src --ext .ts,.vue,.md` and `npm run lint:css` if CSS snippets were added.
+   - Use `npm run validate:tokens` whenever token names or usages change.
+   - Optional: run the link checker (`node scripts/docs-extract.ts --check-links`) when adding external URLs.
 4. **Publish**
-   - Merge the doc update with version bump, `last_updated`, and changelog entry.
-   - Update `${PATH_AI_ROOT}` mirror if content affects agents.
-   - Announce significant changes in the changelog or project communications channel as agreed with stakeholders.
+   - Bump `lastPromptRun`, `promptRunId`, or version metadata as needed; add a changelog entry at the bottom of the doc.
+   - Update AI mirrors (`src/content/docs/ai-guidelines/**`) if content impacts agent instructions.
+   - Announce major updates (breaking guidance, new workflows) in the team channel or release notes.
 
-Authoring checklist (include in PR description):
-
+### PR Checklist (copy into descriptions)
 ```
-- [ ] Frontmatter complete and valid YAML
-- [ ] Path tokens used for every internal link
-- [ ] Headings follow the designated template for this doc type
-- [ ] Related docs list updated
-- [ ] Validation commands executed (paste output)
+- [ ] Frontmatter complete (title, description, status, prompt metadata, version, last updated, tags, related docs)
+- [ ] Internal links use path tokens or absolute URLs
+- [ ] Validation commands executed and results attached
+- [ ] AI guidance reviewed/updated if applicable
+- [ ] References and changelog entries added
 ```
 
----
-
-## 3. Quality Gates
-
+## Quality Gates
 ### Automated
-
-- `npx eslint src --ext .ts,.vue,.md` – catches Markdown formatting issues, broken tokens, and lint violations.
-- `npm run lint:css` – required when docs reference CSS snippets to ensure examples compile.
-- `npm run validate:tokens` – mandatory for any change involving token files or documentation referencing new token names.
-- `node ${PATH_SCRIPTS_DOCS}/generate-component-docs.ts` – ensures DocsTabs output remains in sync when docs require regenerated excerpts.
+| Tool | Command | Purpose |
+| --- | --- | --- |
+| Docs generator | `npm run docs:generate` | Refreshes component, foundation, and demo outputs so prompt metadata stays accurate. |
+| ESLint | `npx eslint src --ext .ts,.vue,.md` | Lints Markdown headings, code fences, and ensures tokens resolve. |
+| CSS lint | `npm run lint:css` | Required if CSS snippets/utilities were edited. |
+| Token validator | `npm run validate:tokens` | Mandatory when docs cite new token identifiers. |
 
 ### Manual
+- Click every link and embedded demo updated in the change.
+- Confirm tables include headers, code blocks specify languages, and prose remains accessible.
+- Keep `src/content/docs/prompts/history.md` in sync with manual edits by adding changelog entries noting prompt versions and authors.
+- Ensure AI guidance mirrors are updated or an issue is filed.
 
-- **Link integrity** – Click through every Markdown link and DocsTabs embed added or edited.
-- **Accessibility** – Ensure tables include headers, code blocks have language annotations, and content meets readability expectations.
-- **Parity check** – Confirm the same guidance appears in `${PATH_AI_ROOT}` modules; update them in the same PR when possible.
-- **Traceability** – If updating standards or governance, log the change in `${PATH_DOCS_GUIDELINES}/component-design-decisions` or `_process/spec-drafts/` as appropriate.
+## Regeneration Cadence
+- **Components**: regenerate documentation and demos when component APIs change or at least quarterly.
+- **Foundations**: rerun `docs:foundations:generate` after token or CSS layer updates.
+- **AI guidance**: refresh when human docs change to avoid drift between human and agent instructions.
 
-No doc ships until all automated and manual gates pass.
+## Demo Validation Steps
+1. Run `npm run docs:demos:generate`.
+2. Visit affected docs routes locally, verifying each variant/state renders per the prompt specs.
+3. Confirm metadata JSON captures tokens, states, and variants, and capture static HTML snapshots in `src/public/component-docs/` when helpful.
+4. Update migration status in `src/content/docs/prompts/migration-map.md` after review.
 
----
+## Versioning & Changelog Policy
+- Use `YYYY.MM[.increment]` when tracking significant governance updates; patch releases document urgent fixes.
+- Add a `## Changelog` section (or append to existing one) with date, author, summary, prompt metadata.
+- Mark `status` as `canonical` only after full maintainer approval; use `deprecated` with a redirect when retiring content.
 
-## 4. Versioning & Changelog Policy
+## Retirement & Archiving
+1. Mark the doc `status: deprecated` with a banner linking to the successor.
+2. Log the decision (rationale, owner, follow-up) in an ADR or `migration-map.md`.
+3. Move the file to `_archive/docs-archive/` preserving directory structure.
+4. Update navigation and AI mirrors to point to the replacement.
 
-- **version** – Use `YYYY.MM[.increment]` for major updates driven by quarterly planning; append patch segments for urgent fixes (`2025.11.1`).
-- **last_updated** – ISO date of merge; bump on every publication.
-- **status** – `draft`, `active`, `canonical`, `deprecated`. Move to `canonical` only after sign-off from maintainers.
-- **Changelog logging** – Add a short entry to the bottom of the doc (or shared changelog if multiple docs share the change) describing what changed, why, and who approved it.
-- **Breaking changes** – When guidance contradicts previous instructions or requires developers to take action, communicate via project announcements and update related docs simultaneously (e.g., standards, playbooks, AI mirrors).
+## Automation & LLM Guidance
+- Use the path tokens defined in `src/utils/docsPathTokens.ts` anywhere automation should swap paths at build time.
+- Maintain structured sections and consistent headings so prompts and agents can locate data deterministically.
+- Record prompt execution metadata (`promptRunId`, `promptVersion`, `dataHash`) in frontmatter and append runs to `src/content/docs/prompts/history.md`.
+- When automation scripts fail, document manual steps required to reconcile outputs (include commands, file paths, expected artifacts).
 
----
+## Roles & Responsibilities
+- **Docs maintainers**: steward governance docs, review prompts, ensure changelog accuracy.
+- **Component authors**: keep specs, demos, and component docs current when code changes ship.
+- **Automation contributors**: evolve scripts under `scripts/generate-*.ts` and coordinate prompt updates with docs owners.
+- **AI enablement**: mirror human docs for agent workflows and surface drift alerts.
 
-## 5. Retirement & Archiving
-
-Criteria for deprecation:
-
-- Guidance no longer reflects active tooling or components.
-- Workflow replaced by new playbooks (ensure successor doc exists).
-- Doc duplicates canonical content elsewhere.
-
-Retirement process:
-
-1. Update frontmatter `status: deprecated` and add a banner at the top pointing to the replacement doc.
-2. Record the decision in `${PATH_DOCS_GUIDELINES}/component-design-decisions` (include rationale and links).
-3. Move the Markdown file to `_archive/docs-archive/` using the existing directory structure.
-4. Update navigation indices (sidebars, quick links) to remove or relabel the doc.
-5. Sync `${PATH_AI_ROOT}` mirrors—deprecated docs should clearly route agents to the new source of truth.
-
----
-
-## 6. LLM & Automation Considerations
-
-- **Path tokens** – Always use `${PATH_*}` tokens when referencing files, directories, or commands. This keeps AI instructions in sync when paths change.
-- **Structured sections** – Follow the General Documentation Blueprint to ensure consistent heading order; agents rely on predictable structures to locate data.
-- **Metadata parity** – Mirror frontmatter fields and doc IDs in `${PATH_AI_ROOT}`. Every human doc change should trigger an AI doc review.
-- **Generator inputs** – When instructions rely on generated artifacts (DocsTabs JSON, demo snippets), document the exact command to refresh them and any manual steps required if automation fails.
-- **Searchability** – Include relevant `tags` and `related_docs` to improve filtering for both humans and agents.
-
----
-
-## Appendices
-
-### Templates
-
-- `.ai/templates/demo-page-llm-guide.md` – Reference for aligning human docs with agent instructions.
-- `${PATH_DOCS_GUIDELINES}/component-standards` – Example of a standards doc applying the standard template.
-- `${PATH_DOCS_GUIDELINES}/component-design-decisions` – Example ADR log.
-
-### Review Checklist (Copyable)
-
-```
-- [ ] Frontmatter matches schema (title, description, status, type, version, last_updated, author, tags, related_docs)
-- [ ] Links use `${PATH_*}` tokens or fully qualified URLs
-- [ ] Section order matches document template (overview → rules → appendices)
-- [ ] Validation commands executed and attached
-- [ ] AI mirror updated or ticket created
-```
-
-### Tooling References
-
-| Tool | Command | Notes |
-| --- | --- | --- |
-| Markdown lint | `npx eslint src --ext .ts,.vue,.md` | Enforces style, headings, fenced code blocks. |
-| Link validation | `node ${PATH_SCRIPTS_DOCS}/validate-links.mjs` | Optional but recommended for outbound URLs. |
-| Token validation | `npm run validate:tokens` | Required when docs mention new token names. |
-| Docs generator | `node ${PATH_SCRIPTS_DOCS}/generate-component-docs.ts` | Keeps DocsTabs payloads aligned with component comments. |
-
-Keep this governance doc close whenever you update CCM guidance. Consistency here prevents documentation drift and keeps automated consumers trustworthy.
-
+## References
+- `src/content/docs/prompts/migration-map.md`
+- `src/content/docs/prompts/review-checklist.md`
+- `scripts/generate-component-docs.ts`, `scripts/generate-foundations-docs.ts`, `scripts/generate-component-demos.ts`
+- `src/utils/docsPathTokens.ts`
+- `npm run docs:generate`, `npm run docs:demos:generate`, `npm run validate:tokens`

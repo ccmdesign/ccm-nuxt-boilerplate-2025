@@ -37,14 +37,18 @@ npx vitest run --coverage  # execute test suite with coverage reporting
 npx eslint src --ext .ts,.vue  # lint application code
 ```
 
+## Documentation & AI Guidance
+- **Prompt library** → `src/content/docs/prompts/`: automation templates (`build-component`, `component-docs`, etc.), run history, migration map, and the LLM primer `docs-system-overview.md`.
+- **Design system standards** → `src/content/docs/guidelines/`: token governance, CUBE CSS, documentation governance, and AI maintenance (`guidelines/ai/ai-maintenance.md`).
+- **Component docs** → `src/content/docs/components/`: generated Markdown from specs; fill TODO sections using the referenced guidelines.
+- **Demo scaffolds** → `src/components/docs/demos/`: Vue demos plus metadata JSON consumed by docs routes.
+- **Orientation for new chats** → begin with `src/content/docs/prompts/docs-system-overview.md` to align LLM collaborators on structure, commands, and validation.
+
+Maintain parity between prompts and guidelines: update governance docs when processes change, bump prompt versions, and record runs in `src/content/docs/prompts/history.md`. 
+
 ## Content & Styling
 - Content entries live in `src/content/` and are defined through `content.config.ts` collections.
 - Layered CSS originates from `src/public/css/styles.css`, with individual files wrapping declarations in `@layer` to preserve cascade order.
 - Static assets are served from `src/public/`; Vercel/Netlify builds keep `.output/` at the repository root.
-
-## Additional Documentation
-- Quickstart: `/specs/001-process-spec-drafts/quickstart.md`
-- Implementation plan & tasks: `/specs/001-process-spec-drafts/plan.md`, `/specs/001-process-spec-drafts/tasks.md`
-- Migration verification log: `/specs/001-process-spec-drafts/migration-notes.md`
 
 For rollback steps, follow Section 7 of the quickstart guide.

@@ -1,131 +1,79 @@
 ---
 title: CCM System Overview
-description: Canonical map of the CCM design system, repository structure, and delivery lifecycle.
-category: Guidelines
-type: architecture
-status: canonical
-published: true
-priority: High
-version: 2025.11
-last_updated: 2025-11-02
-author: Design System Team
-tags:
-  - system
-  - overview
-  - architecture
-hero:
-  brow: Guidelines
-  title: CCM System Overview
-  tagline: Navigate how components, demos, and docs stay in sync
-related_docs:
-  - implementation-playbook.md
-  - component-development.md
-  - component-standards.md
-  - documentation-governance.md
+description: Map of the CCM design system, repository structure, and delivery lifecycle.
+status: draft
+legacySource:
+  - _process/docs-deprecated/guidelines/system-overview.md
 ---
 
-# CCM System Overview
+## Mission
+- Deliver consistent UI through reusable components, semantic tokens, and demos.  
+- Keep accessibility, performance, and documentation parity non-negotiable.  
+- Provide a single source of truth for humans and AI agents through synchronized guidelines and prompts.
 
-The CCM design system keeps engineers, designers, and documentation maintainers aligned on a single implementation. Use this page as the hub that explains what lives where, how work flows through the system, and which playbooks to open when you start a change.
-
----
-
-## Design System Mission & Principles
-
-- **Composition first** – Compose features from `${PATH_DS_COMPONENTS}` before writing wrappers or custom CSS. The implementation ladder (documented in `${PATH_DOCS_GUIDELINES}/implementation-playbook`) is the governing rule.
-- **Accessibility by default** – DS components ship with keyboard, ARIA, and focus affordances. Any change must preserve or improve these baselines; escalation goes to the accessibility reviewer listed in `${PATH_DOCS_GUIDELINES}/component-standards`.
-- **Performance & maintainability** – Keep bundles lean, reuse tokens, and respect the CUBE CSS layer order. Each layer (tokens, utilities, components) has dedicated documentation so humans and agents never guess.
-- **Documentation parity** – Demos, Markdown guidance, and generated JSON docs must move together. If one artifact changes, the other two must be updated in the same PR.
-
----
-
-## Repository Map
-
+## Repository Guide
 ```
-/ (repo root)
-├── src/                                # Application source (Nuxt app)
-│   ├── components/ds/                  # Design system components (ccm*)
-│   ├── components/content/             # Content orchestration components
-│   ├── pages/docs/demos/               # Interactive demos
-│   ├── content/docs/                   # Human-facing documentation (this directory)
-│   ├── public/css/                     # Tokens, utilities, base styles
-│   └── tests/                          # Vitest suites mirroring source
-├── .ai/                                # HOW-to guides for agents
-├── _process/                           # Specs, planning, decision logs
-└── scripts/                            # Automation (e.g., generate-component-docs)
+/
+├── src/
+│   ├── components/ds/           # Design system components (ccm*)
+│   ├── components/content/      # Content compositions built on DS components
+│   ├── components/docs/demos/   # Interactive demos + generated HTML fragments
+│   ├── content/docs/            # Nuxt Content pages (guidelines, components, prompts)
+│   ├── composables/             # Reusable logic for components and demos
+│   ├── public/css/              # Tokens, utilities, and layer styles
+│   └── tests/                   # Vitest suites mirroring source structure
+├── scripts/                     # Generators (`generate-component-docs.ts`, etc.)
+├── _process/                    # Specs, planning, and archived documentation
+└── .ai/                         # Agent-specific instructions (mirrors of guidelines)
 ```
 
-Additional navigation cues:
+Key navigation cues:
+- Component docs live in `src/content/docs/components/` and embed generator output from `public/component-docs/`.
+- Specs begin in `_process/spec-drafts/` and promote into `src/content/docs/guidelines/component-design-decisions.md`.
+- AI mirrors under `src/content/docs/guidelines/ai/` stay aligned with human docs; maintain both sides as part of any change.
 
-- `${PATH_DOCS_COMPONENT_OVERVIEWS}` embeds `<DocsTabs>` that load demos plus generated usage data.
-- `_process/spec-drafts/` holds in-flight specs; archive outcomes in `${PATH_DOCS_GUIDELINES}/component-design-decisions` once accepted.
-- `${PATH_AI_ROOT}` mirrors these docs for LLM consumption; keep tokens in sync when files move.
+## Lifecycle Overview
+1. **Intake & triage** – Use `implementation-playbook.md` to evaluate reuse vs. new work. Log context in `_process/spec-drafts/`.  
+2. **Design alignment** – Partner with design, product, accessibility, and token owners. Reference ADRs and standards.  
+3. **Implementation** – Build or update SFCs in `src/components/ds/` following `component-standards.md`.  
+4. **Documentation & demos** – Update demos, Markdown, and generated JSON together; regenerate assets via `npm run docs:components:generate`.  
+5. **Validation** – Execute the command matrix in `ai/validation.md` and perform manual QA.  
+6. **Release & support** – Version docs, sync AI guidance, announce changes, and capture follow-ups.
 
----
-
-## Lifecycle at a Glance
-
-1. **Intake & Triage** – Capture the request (component, styling, docs) and run the decision tree in `${PATH_DOCS_GUIDELINES}/implementation-playbook`. Confirm whether the need is satisfied by existing DS building blocks.
-2. **Design Alignment** – Validate requirements with design/system owners. Reference existing patterns via `${PATH_DOCS_GUIDELINES}/component-development` and review open ADRs in `${PATH_DOCS_GUIDELINES}/component-design-decisions`.
-3. **Implementation** – Build or update components in `${PATH_DS_COMPONENTS}` following the standards checklist. Keep CSS variable strategy, prop organization, and accessibility hooks aligned with `${PATH_DOCS_GUIDELINES}/component-standards`.
-4. **Documentation & Demos** – Update or create demo pages (`${PATH_DS_DEMOS}`) per `${PATH_DOCS_GUIDELINES}/demo-playbook` and refresh Nuxt Content entries here. Regenerate component JSON via `npm run docs:components:generate`.
-5. **Validation** – Run QA commands (`npx vitest run`, `npx eslint`, `npm run lint:css`, `npm run validate:tokens`, `npm run build`). Manual QA covers demos, DocsTabs, and accessibility checks.
-6. **Release & Support** – Version docs, log changes in ADRs or maintenance trackers, and note follow-ups in `${PATH_AI_ROOT}/maintenance.md`. Communicate releases through the project’s change log or roadmap as required.
-
----
-
-## Where to Start
-
-| Scenario | Primary Reference | Path Token |
+## Quick Reference Table
+| Scenario | Open This | Path |
 | --- | --- | --- |
-| Plan a product feature | Implementation Playbook | `${PATH_DOCS_GUIDELINES}/implementation-playbook` |
-| Deliver a new DS component | Component Development Guide | `${PATH_DOCS_GUIDELINES}/component-development` |
-| Verify standards compliance | Component Standards | `${PATH_DOCS_GUIDELINES}/component-standards` |
-| Update demos or embed them in docs | Demo Playbook | `${PATH_DOCS_GUIDELINES}/demo-playbook` |
-| Manage documentation lifecycle | Documentation Governance | `${PATH_DOCS_GUIDELINES}/documentation-governance` |
-| Create or adjust tokens | Tokens Governance | `${PATH_DOCS_GUIDELINES}/tokens-governance` |
-
-Keep this table in view while working—each entry links out to the deeper playbook for that domain.
-
----
+| Plan a feature using DS | `implementation-playbook.md` | `src/content/docs/guidelines/implementation-playbook.md` |
+| Build or evolve DS components | `component-development.md` | `src/content/docs/guidelines/component-development.md` |
+| Enforce component rules | `component-standards.md` | `src/content/docs/guidelines/component-standards.md` |
+| Author demos | `demo-playbook.md` | `src/content/docs/guidelines/demo-playbook.md` |
+| Manage tokens | `tokens-governance.md` | `src/content/docs/guidelines/tokens-governance.md` |
+| Sync AI guidance | `ai/README.md`, topic-specific files | `src/content/docs/guidelines/ai/` |
 
 ## Support & Escalation
-
-| Situation | Contact / Artifact | Notes |
+| Situation | Escalate To | Evidence Required |
 | --- | --- | --- |
-| Design uncertainty or missing patterns | Design system maintainers (log context in `_process/spec-drafts/`) | Attach mocks, acceptance criteria, and reference affected components. |
-| Token or styling regressions | Token owners (`${PATH_DOCS_GUIDELINES}/tokens-governance`) | Provide before/after screenshots and validation output. |
-| Documentation drift or broken DocsTabs | Docs maintainers (`${PATH_DOCS_GUIDELINES}/documentation-governance`) | Include affected Markdown paths and generator logs. |
-| Automation failures (`generate-component-docs`, lint) | Platform/Tooling point person (`scripts/` owners) | Attach command output, environment info, and suspected offending components. |
-| Accessibility concerns | Accessibility reviewer listed in `${PATH_DOCS_GUIDELINES}/component-standards` | Provide repro steps, assistive tech findings, and impacted components. |
+| Missing DS capability | Design system maintainers | Spec draft, impact analysis, proposed timeline |
+| Token gap or conflict | Token owners | Before/after screenshots, design approval, validation logs |
+| Documentation drift | Docs maintainers | Path list, generator output, QA notes |
+| Automation failure | Platform/tooling owner | Command output, component or demo references |
+| Accessibility concern | Accessibility reviewer | Repro steps, assistive tech findings, affected routes |
 
-Escalate early; unresolved gaps block delivery downstream.
-
----
+Escalate early and log decisions in `component-design-decisions.md` or `_process/spec-drafts/`.
 
 ## Glossary
+- **Design system component** – A component in `src/components/ds/` adhering to `component-standards.md`.  
+- **Wrapper component** – A feature-level component in `src/components/` that forwards DS props and reshapes domain data.  
+- **Content component** – A composition in `src/components/content/` orchestrating DS pieces for a page section.  
+- **DocsTabs** – Component docs experience that reads generator JSON + demos to surface usage information.  
+- **Semantic token** – A named CSS custom property defined under `src/public/css/tokens/semantic-*.css`.  
+- **Every Layout utility** – Layout helper classes in `src/public/css/utils/` (`stack`, `cluster`, `grid`, etc.).  
+- **ADR** – Architectural decision record stored in `src/content/docs/guidelines/component-design-decisions.md`.
 
-- **Design system component (DS component)** – An SFC in `${PATH_DS_COMPONENTS}` that implements CCM standards (pure presentation, CSS variable-driven styling).
-- **Wrapper / project component** – A component in `src/components/` that transforms domain data, forwards DS props, and optionally overrides slots.
-- **Content component** – An orchestration component in `src/components/content/` that composes DS components into page sections.
-- **DocsTabs** – Shared UI embedding demos, code, and usage in `${PATH_DOCS_COMPONENT_OVERVIEWS}`.
-- **Design token** – Named CSS custom property defined in `${PATH_PUBLIC_TOKENS}` representing color, spacing, typography, etc.
-- **Every Layout utility** – Token-aware layout helper (`stack`, `cluster`, `grid`, etc.) from `${PATH_DOCS_UTILITIES}`; use before writing custom CSS.
-- **ADR (Architectural Decision Record)** – Entry in `${PATH_DOCS_GUIDELINES}/component-design-decisions` capturing context, choice, and consequences for system-wide decisions.
-
----
-
-## Quick Links
-
-| Resource | Purpose |
-| --- | --- |
-| `${PATH_DOCS_GUIDELINES}/implementation-playbook` | Decision ladder for shipping features with CCM. |
-| `${PATH_DOCS_GUIDELINES}/component-development` | Lifecycle, checklists, and responsibilities for DS work. |
-| `${PATH_DOCS_GUIDELINES}/component-standards` | Canonical rules every DS component must satisfy. |
-| `${PATH_DOCS_GUIDELINES}/styling-cube-css` | Styling, token, and CUBE CSS policy. |
-| `${PATH_DOCS_GUIDELINES}/demo-playbook` | How to structure `/docs/demos/*` pages and embed them. |
-| `${PATH_DOCS_GUIDELINES}/tokens-governance` | Token change management, validation, and rollback. |
-| `${PATH_AI_ROOT}` | Agent-focused mirrors of these instructions (keep path tokens synced). |
-
-Refer back here whenever you need the canonical source of truth for how CCM fits together.
-
+## References
+- `src/components/ds/`
+- `src/components/docs/demos/`
+- `src/public/component-docs/`
+- `src/content/docs/guidelines/implementation-playbook.md`
+- `src/content/docs/guidelines/component-development.md`
+- `src/content/docs/guidelines/ai/README.md`

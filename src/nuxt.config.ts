@@ -87,6 +87,10 @@ export default defineNuxtConfig({
       pathPrefix: false
     },
     {
+      path: resolve(currentDir, 'components/docs'),
+      pathPrefix: false
+    },
+    {
       path: resolve(currentDir, 'components/templates'),
       pathPrefix: false
     },
