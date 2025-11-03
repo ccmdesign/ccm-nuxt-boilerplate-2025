@@ -1,0 +1,21 @@
+{
+  "component": "ccm-component",
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "label": "Primary action"
+      },
+      "tokens": [
+        "action/background/default"
+      ]
+    }
+  ],
+  "states": [
+    "focus-visible",
+    "disabled"
+  ],
+  "dependencies": [
+    "src/components/ds/ccm-component.vue"
+  ]
+}

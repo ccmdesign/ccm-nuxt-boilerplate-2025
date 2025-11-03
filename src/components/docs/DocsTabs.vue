@@ -91,10 +91,10 @@ const docsJsonUrl = computed(() => {
   return `/component-docs/${props.componentId}.json`
 })
 
-const demoModules = import.meta.glob('../../pages/docs/demos/**/*.vue')
-const guidanceModules = import.meta.glob('../../pages/docs/demos/_docs/*.html', { as: 'raw' })
+const demoModules = import.meta.glob('./demos/**/*.vue')
+const guidanceModules = import.meta.glob('./demos/_docs/*.html', { as: 'raw' })
 const dsSourceModules = import.meta.glob('../ds/**/*.vue', { as: 'raw' })
-const demoSourceModulesRaw = import.meta.glob('../../pages/docs/demos/**/*.vue', { as: 'raw' })
+const demoSourceModulesRaw = import.meta.glob('./demos/**/*.vue', { as: 'raw' })
 const codeSourceModules = { ...dsSourceModules, ...demoSourceModulesRaw }
 
 function normalizeKey(value: string): string {

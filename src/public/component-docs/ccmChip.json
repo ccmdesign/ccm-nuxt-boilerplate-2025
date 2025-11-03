@@ -42,7 +42,7 @@
       "description": "Visual size preset.\nValid values: 'xs' | 's' | 'm'. Defaults to 'm'.",
       "type": "string",
       "required": false,
-      "defaultValue": "'m'"
+      "defaultValue": "'s'"
     },
     {
       "name": "variant",
@@ -95,5 +95,6 @@
     }
   ],
   "examples": [],
+  "codeSnippets": [],
   "tags": {}
 }

@@ -1,22 +1,14 @@
-import { resolve } from 'node:path'
-import { readdir } from 'node:fs/promises'
 import { parseComponentDocs } from '../../../utils/parseComponentDocs'
+import { getDesignSystemComponentEntries } from '../../../utils/designSystemRegistry'
 
 export default defineEventHandler(async () => {
-  const dsDir = resolve(process.cwd(), 'src/components/ds')
-  let entries = []
+  const components = getDesignSystemComponentEntries()
 
-  try {
-    entries = await readdir(dsDir, { withFileTypes: true })
-  } catch {
+  if (!components.length) {
     return []
   }
 
-  const componentNames = entries
-    .filter(entry => entry.isFile() && entry.name.endsWith('.vue'))
-    .map(entry => entry.name.replace(/\.vue$/, ''))
-
-  const items = await Promise.all(componentNames.map(async (name) => {
+  const items = await Promise.all(components.map(async ({ name }) => {
     try {
       const meta = await parseComponentDocs(name)
       return {

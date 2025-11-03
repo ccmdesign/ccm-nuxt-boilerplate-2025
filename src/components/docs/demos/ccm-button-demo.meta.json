@@ -1,0 +1,22 @@
+{
+  "component": "ccmButton",
+  "slug": "ccm-button",
+  "promptId": "component-demo",
+  "promptVersion": "1.0.0",
+  "promptRunId": "component-demo-1762132777584",
+  "lastPromptRun": "2025-11-03T01:19:37.586Z",
+  "variants": [
+    {
+      "name": "default",
+      "props": {},
+      "tokens": []
+    }
+  ],
+  "states": [
+    "focus-visible",
+    "disabled"
+  ],
+  "dependencies": [
+    "~/components/ds/molecules/ccmButton.vue"
+  ]
+}

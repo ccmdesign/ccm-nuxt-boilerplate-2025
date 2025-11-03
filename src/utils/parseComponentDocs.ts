@@ -1,12 +1,12 @@
-import { readFileSync } from 'fs'
-import { resolve } from 'path'
 import { parse } from 'vue-docgen-api'
+import { findDesignSystemComponent } from './designSystemRegistry'
 
 export interface ComponentDoc {
   displayName: string
   description: string
   props: PropDoc[]
   examples: ExampleDoc[]
+  codeSnippets: CodeSnippetDoc[]
   tags: {
     component?: string
     category?: string
@@ -28,44 +28,37 @@ export interface ExampleDoc {
   code: string
 }
 
+export interface CodeSnippetDoc {
+  id: string
+  label: string
+  description?: string
+  code: string
+  language?: string
+}
+
 // Cache for development mode
 const cache = new Map<string, ComponentDoc>()
 
 export async function parseComponentDocs(componentName: string): Promise<ComponentDoc> {
-  // Check cache first (development mode)
   if (cache.has(componentName)) {
     return cache.get(componentName)!
   }
 
   try {
-    // Try different filename variations
-    const possibleNames = [
-      componentName,                    // as-is (ccmButton)
-      componentName.charAt(0).toUpperCase() + componentName.slice(1), // capitalize first letter
-      componentName.replace(/-([a-z])/g, (g) => g[1].toUpperCase()), // kebab to Pascal (ccm-button -> ccmButton)
-    ]
-    
-    let componentPath = null
-    let parsed = null
-    
-    for (const name of possibleNames) {
-      const path = resolve(process.cwd(), 'src/components/ds', `${name}.vue`)
-      try {
-        // Check if file exists by trying to read it
-        readFileSync(path)
-        componentPath = path
-        parsed = await parse(componentPath)
-        break
-      } catch {
-        // File doesn't exist, try next variation
-        continue
-      }
-    }
-    
-    if (!parsed) {
+    const componentFile = findDesignSystemComponent(componentName)
+
+    if (!componentFile) {
       throw new Error(`Component file not found for: ${componentName}`)
     }
-    
+
+    const cacheKey = componentFile.name
+
+    if (cache.has(cacheKey)) {
+      return cache.get(cacheKey)!
+    }
+
+    const parsed = await parse(componentFile.absolutePath)
+
     // Extract custom tags
     const customTags = extractCustomTags(parsed.tags || {})
     
@@ -83,10 +76,11 @@ export async function parseComponentDocs(componentName: string): Promise<Compone
 
     // Build component doc
     const componentDoc: ComponentDoc = {
-      displayName: parsed.displayName || componentName,
+      displayName: parsed.displayName || componentFile.name,
       description: parsed.description || '',
       props,
       examples,
+      codeSnippets: customTags.codeSnippets,
       tags: {
         component: customTags.component,
         category: customTags.category,
@@ -95,7 +89,10 @@ export async function parseComponentDocs(componentName: string): Promise<Compone
     }
 
     // Cache the result
-    cache.set(componentName, componentDoc)
+    cache.set(cacheKey, componentDoc)
+    if (componentName !== cacheKey) {
+      cache.set(componentName, componentDoc)
+    }
     
     return componentDoc
   } catch (error) {
@@ -107,6 +104,7 @@ export async function parseComponentDocs(componentName: string): Promise<Compone
       description: `Component documentation for ${componentName}`,
       props: [],
       examples: [],
+      codeSnippets: [],
       tags: {
         component: componentName,
         category: 'ds-component',
@@ -121,14 +119,17 @@ function extractCustomTags(tags: Record<string, any[]>): {
   category?: string
   standards?: string
   examples: ExampleDoc[]
+  codeSnippets: CodeSnippetDoc[]
 } {
   const result: {
     component?: string
     category?: string
     standards?: string
     examples: ExampleDoc[]
+    codeSnippets: CodeSnippetDoc[]
   } = {
-    examples: []
+    examples: [],
+    codeSnippets: []
   }
 
   // Extract standard tags
@@ -146,14 +147,53 @@ function extractCustomTags(tags: Record<string, any[]>): {
 
   // Extract examples
   if (tags.example) {
-    result.examples = tags.example.map((example: any) => ({
-      title: example.title || 'Example',
+    result.examples = tags.example.map((example: any, index: number) => ({
+      title: example.title || `Example ${index + 1}`,
       description: example.description,
-      code: example.code || example.description || ''
+      code: example.code || example.content || example.description || ''
     }))
   }
 
+  const usageTags = tags.usage || []
+  const snippetTags = tags.snippet || []
+
+  if (usageTags.length > 0) {
+    result.codeSnippets.push(...usageTags.map((item: any, index: number) => mapToCodeSnippet(item, `usage-${index + 1}`, index)))
+  }
+
+  if (snippetTags.length > 0) {
+    result.codeSnippets.push(...snippetTags.map((item: any, index: number) => mapToCodeSnippet(item, `snippet-${index + 1}`, index)))
+  }
+
+  result.codeSnippets = result.codeSnippets.filter(snippet => snippet.code)
+
   return result
+}
+
+function mapToCodeSnippet(raw: any, fallbackId: string, index: number): CodeSnippetDoc {
+  const label = raw?.title || raw?.name || `Snippet ${index + 1}`
+  const baseId = slugify(label)
+  const id = baseId || fallbackId
+  const description = raw?.description || raw?.content || undefined
+  const code = (raw?.code || raw?.content || raw?.description || '').toString().trim()
+  const language = raw?.lang || raw?.language || 'vue'
+
+  return {
+    id,
+    label,
+    description,
+    code,
+    language
+  }
+}
+
+function slugify(value: string | undefined): string {
+  if (!value) return ''
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }
 
 function formatType(type: any): string {

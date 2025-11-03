@@ -39,26 +39,42 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { PropType } from 'vue'
-import type { RouteLocationRaw } from 'vue-router'
-import ccmButton from '~/components/ds/molecules/ccmButton.vue'
-
-defineOptions({
-  inheritAttrs: import.meta.env.PROD ? false : true
-})
-
 /**
- * Breadcrumb navigation showing current page location in site hierarchy.
+ * Breadcrumb navigation component communicating the user's location within the site hierarchy.
  *
- * Uses an ordered list inside a navigation landmark, with separators hidden
- * from screen readers. Links are rendered with ccmButton[variant="link"].
- * Optionally injects JSON-LD (schema.org BreadcrumbList) for SEO.
+ * Overview:
+ * - Provides contextual navigation between parent routes without repeating the page title.
+ * - Intended for layout headers and hero regions where consistent wayfinding is required.
+ *
+ * Usage:
+ * - Do render before the primary `<h1>` to maintain sequential headings.
+ * - Do hide breadcrumbs when a hierarchy has only one level to avoid noise.
+ * - Don't combine with tertiary navigations (tabs, pills) in the same cluster.
+ *
+ * Anatomy:
+ * - Wrapper `<component>` defaults to a `<nav>` landmark with `aria-label`.
+ * - Ordered list `.cluster` spaces links via `--_ccm-breadcrumb-gap` (see `src/content/docs/guidelines/tokens.md`).
+ * - The optional `#separator` slot renders an icon or slash and should align with `.icon` utility guidance.
+ *
+ * Accessibility:
+ * - `aria-label` communicates the navigation purpose; the last item sets `aria-current="page"`.
+ * - Separators are marked `aria-hidden="true"` so screen readers focus on the links.
+ * - Optional JSON-LD `BreadcrumbList` improves SEO without affecting assistive tech behaviour.
+ *
+ * Content:
+ * - Keep labels concise (≤4 words) and title case; mirror IA language from content governance docs.
+ * - Avoid emojis or punctuation that would read awkwardly in assistive technologies.
+ * - For icon separators, align with tone guidance in `src/content/docs/guidelines/documentation-governance.md`.
+ *
+ * Demo Variants:
+ * - `variant="default"`, `size="s"`, chevron separator (baseline path).
+ * - `variant="wrap"` with long labels to demonstrate multi-line wrapping behaviour.
+ * - Custom separator slot example using `.icon` utility to show bespoke glyphs.
  *
  * @component ccmBreadcrumb
  * @category navigation
  * @standards all-10
- *
+ * @usage Pair with page headers and align spacing tokens via CUBE CSS utilities (`src/content/docs/guidelines/cube-css.md`).
  * @example Basic
  * <ccmBreadcrumb :items="[
  *   { label: 'Home', to: '/' },
@@ -80,7 +96,19 @@ defineOptions({
  *   </template>
  * </ccmBreadcrumb>
  */
+import { computed } from 'vue'
+import type { PropType } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
+import ccmButton from '~/components/ds/molecules/ccmButton.vue'
 
+defineOptions({
+  inheritAttrs: import.meta.env.PROD ? false : true
+})
+
+/**
+ * Shape for each breadcrumb trail entry consumed by the `items` prop.
+ * Prefer `to` for internal Nuxt navigation and `href` for absolute destinations.
+ */
 interface BreadcrumbItem {
   label: string
   to?: string | RouteLocationRaw
@@ -90,33 +118,62 @@ interface BreadcrumbItem {
 
 const props = defineProps({
   // Structural
-  /** Root element tag (navigation landmark recommended). */
+  /**
+   * Root element tag rendered by `<component>`. Defaults to `nav` for landmark semantics; switch to `div`
+   * when placing the breadcrumb inside an existing `nav` or header.
+   */
   is: { type: String, default: 'nav' },
 
   // Content
-  /** Ordered list of breadcrumb items. Last item is treated as current page. */
+  /**
+   * Ordered set of breadcrumb items. The final entry is surfaced as the current page (`aria-current`).
+   * Provide `ariaLabel` when the visual label would be ambiguous or truncated.
+   */
   items: { type: Array as PropType<BreadcrumbItem[]>, default: () => [] },
 
   // Visual
-  /** Control link size; forwarded to ccmButton. */
+  /**
+   * Link size forwarded to `ccmButton` (link variant). `s` keeps breadcrumbs compact; `m` aligns with hero headers
+   * and increases spacing tokens applied to the `.cluster` wrapper.
+   */
   size: { type: String as PropType<'s' | 'm'>, default: 's' },
-  /** Visual variant: default (no wrap) or wrap (allow line wrap). */
+  /**
+   * Layout variant controlling line wrapping. Use `default` to keep all items on one line; use `wrap` to allow
+   * multi-line breadcrumbs for deep IA while keeping tokens intact.
+   */
   variant: { type: String as PropType<'default' | 'wrap'>, default: 'default' },
-  /** Separator style: chevron, slash, or custom via #separator slot. */
+  /**
+   * Separator presentation. `chevron` uses an icon glyph, `slash` renders `/`, and `custom` defers entirely to the
+   * `#separator` slot. Custom separators should follow iconography rules from the design system.
+   */
   separator: { type: String as PropType<'chevron' | 'slash' | 'custom'>, default: 'chevron' },
-  /** Icon name for chevron separator, used with .icon utility. */
+  /**
+   * Icon glyph used when `separator` is `chevron`. Must map to a material/icon font name recognised by the `.icon` utility.
+   */
   iconName: { type: String, default: 'chevron_right' },
-  /** Inline padding for link items (space token key). */
+  /**
+   * Space token applied to inline padding on link items (`var(--space-{token})`). Reference semantic keys in
+   * the tokens guideline to ensure consistency across navigation components.
+   */
   itemPaddingInline: { type: String, default: '2xs' },
 
   // Accessibility
-  /** Aria-label for the nav landmark. */
+  /**
+   * Aria-label describing the breadcrumb navigation. Override when multiple breadcrumb regions exist on a page
+   * (e.g., admin + marketing shells) to keep landmarks unique.
+   */
   ariaLabel: { type: String, default: 'Breadcrumbs' },
 
   // Behavior/SEO
-  /** Include schema.org JSON-LD BreadcrumbList in document head. */
+  /**
+   * Toggles schema.org `BreadcrumbList` JSON-LD injection via `useHead`. Disable when another breadcrumb script
+   * already exists to avoid duplicate structured data in the document head.
+   */
   includeJsonLd: { type: Boolean, default: true },
-  /** Absolute base URL for JSON-LD items (e.g., https://example.com). */
+  /**
+   * Absolute site origin used to convert relative `to`/`href` values into canonical URLs inside the JSON-LD payload.
+   * Provide `null` to leave relative paths untouched (search engines may warn if they remain relative).
+   */
   baseUrl: { type: String as PropType<string | null>, default: null }
 })
 
@@ -198,5 +255,3 @@ li > a {
   font-weight: var(--font-weight-bold);
 }
 </style>
-
-

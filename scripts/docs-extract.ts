@@ -22,8 +22,15 @@ type ExtractOptions = {
 }
 
 type CommentBlock = {
-  comment: string
   title: string
+  description: string[]
+  meta: Array<{ label: string; value: string }>
+}
+
+type ParsedComment = {
+  description: string[]
+  meta: Array<{ label: string; value: string }>
+  tags: Record<string, string[]>
 }
 
 export async function extractDocs(options: ExtractOptions) {
@@ -77,12 +84,134 @@ function collectCommentBlocks(source: string): CommentBlock[] {
 
   while ((match = regex.exec(source))) {
     const comment = match[0]
+    const parsed = parseCommentBlock(comment)
+    if (!parsed) continue
+
     const context = extractContextLine(source, match.index + comment.length)
-    const title = determineTitle(comment, context)
-    blocks.push({ comment, title })
+    const title = determineTitle(parsed, context)
+
+    blocks.push({
+      title,
+      description: parsed.description,
+      meta: parsed.meta
+    })
   }
 
   return blocks
+}
+
+function parseCommentBlock(comment: string): ParsedComment | null {
+  const body = comment
+    .replace(/^\/\*\*/u, '')
+    .replace(/\*\/$/u, '')
+
+  const rawLines = body
+    .split(/\r?\n/)
+    .map(line => line.replace(/^\s*\*\s?/, '').trimEnd())
+
+  const description: string[] = []
+  const meta: Array<{ label: string; value: string }> = []
+  const tags: Record<string, string[]> = {}
+
+  let paragraphBuffer: string[] = []
+  let currentTag: { key: string; index: number } | null = null
+  let currentMetaEntry: { label: string; value: string } | null = null
+  let skippingExample = false
+
+  const flushParagraph = () => {
+    if (!paragraphBuffer.length) return
+    const text = paragraphBuffer.join('\n').trim()
+    if (text) {
+      description.push(text)
+    }
+    paragraphBuffer = []
+  }
+
+  const pushTagValue = (label: string, value: string) => {
+    if (!tags[label]) {
+      tags[label] = []
+    }
+    tags[label].push(value)
+    return tags[label].length - 1
+  }
+
+  for (const rawLine of rawLines) {
+    const trimmed = rawLine.trim()
+
+    if (!trimmed) {
+      flushParagraph()
+      currentTag = null
+      currentMetaEntry = null
+      if (skippingExample) {
+        skippingExample = false
+      }
+      continue
+    }
+
+    if (skippingExample) {
+      continue
+    }
+
+    if (trimmed.startsWith('@')) {
+      flushParagraph()
+
+      const spaceIndex = trimmed.indexOf(' ')
+      const label = spaceIndex === -1 ? trimmed.slice(1) : trimmed.slice(1, spaceIndex)
+      const rest = spaceIndex === -1 ? '' : trimmed.slice(spaceIndex + 1).trim()
+
+      if (label === 'example') {
+        skippingExample = true
+        currentTag = null
+        currentMetaEntry = null
+        continue
+      }
+
+      const tagIndex = pushTagValue(label, rest)
+      const shouldExpose = label !== 'component'
+
+      currentMetaEntry = shouldExpose ? { label, value: rest } : null
+      if (currentMetaEntry) {
+        meta.push(currentMetaEntry)
+      }
+
+      currentTag = { key: label, index: tagIndex }
+      continue
+    }
+
+    if (currentTag) {
+      const { key, index } = currentTag
+      const existing = tags[key][index]
+      tags[key][index] = existing ? `${existing}\n${rawLine}` : rawLine
+
+      if (currentMetaEntry) {
+        currentMetaEntry.value = currentMetaEntry.value
+          ? `${currentMetaEntry.value}\n${rawLine}`
+          : rawLine
+      }
+      continue
+    }
+
+    paragraphBuffer.push(rawLine)
+  }
+
+  flushParagraph()
+
+  if (description.length === 0 && meta.length === 0) {
+    return null
+  }
+
+  meta.forEach(entry => {
+    entry.value = entry.value.trim()
+  })
+
+  for (const key of Object.keys(tags)) {
+    tags[key] = tags[key].map(value => value.trim()).filter(Boolean)
+    if (tags[key].length === 0) {
+      delete tags[key]
+    }
+  }
+
+  return { description, meta, tags }
 }
 
 function extractContextLine(source: string, index: number): string {
@@ -97,13 +226,18 @@ function extractContextLine(source: string, index: number): string {
   return ''
 }
 
-function determineTitle(comment: string, contextLine: string): string {
-  const componentTag = comment.match(/@component\s+([^\s]+)/)
+function determineTitle(parsed: ParsedComment, contextLine: string): string {
+  const componentTag = parsed.tags.component?.[0]
   if (componentTag) {
-    return `Component: ${componentTag[1]}`
+    return `Component: ${componentTag}`
   }
 
-  const events = Array.from(comment.matchAll(/@event\s+([^\s]+)/g)).map(match => match[1])
+  const slotTag = parsed.tags.slot?.[0]
+  if (slotTag) {
+    return `Slot: ${slotTag}`
+  }
+
+  const events = parsed.tags.event ?? []
   if (events.length === 1) {
     return `Event: ${events[0]}`
   }
@@ -111,18 +245,29 @@ function determineTitle(comment: string, contextLine: string): string {
     return 'Events'
   }
 
-  const slotMatch = comment.match(/@slot\s+([^\s]+)/)
-  if (slotMatch) {
-    return `Slot: ${slotMatch[1]}`
+  const propTag = parsed.tags.prop?.[0]
+  if (propTag) {
+    return `Prop: ${propTag}`
   }
 
-  const propMatch = contextLine.match(/^['"]?([A-Za-z0-9_$-]+)['"]?\s*[:(=]/)
-  if (propMatch) {
-    return `Prop: ${propMatch[1]}`
+  const contextPropMatch = contextLine.match(/^['"]?([A-Za-z0-9_$-]+)['"]?\s*[:(=]/)
+  if (contextPropMatch) {
+    return `Prop: ${contextPropMatch[1]}`
   }
 
-  if (comment.includes('@example')) {
-    return 'Example'
+  if (parsed.description.length > 0) {
+    const firstParagraph = parsed.description[0]
+    const sentenceMatch = firstParagraph.match(/^([^.!?]+[.!?]?)/)
+    if (sentenceMatch) {
+      const sentence = sentenceMatch[1].trim()
+      if (sentence) {
+        return sentence
+      }
+    }
+  }
+
+  if (parsed.meta.length > 0) {
+    return formatMetaLabel(parsed.meta[0].label)
   }
 
   return 'Documentation'
@@ -137,9 +282,22 @@ async function writeFragment(componentPath: string, blocks: CommentBlock[]): Pro
   for (const block of blocks) {
     parts.push('  <article class="stack" data-space="2xs">')
     parts.push(`    <h3>${escapeHtml(block.title)}</h3>`)
-    parts.push('    <pre class="doc-code"><code class="language-text">')
-    parts.push(escapeHtml(block.comment))
-    parts.push('    </code></pre>')
+
+    for (const paragraph of block.description) {
+      parts.push(`    <p>${escapeHtmlWithBreaks(paragraph)}</p>`)
+    }
+
+    if (block.meta.length > 0) {
+      parts.push('    <dl class="stack" data-space="4xs">')
+      for (const entry of block.meta) {
+        const label = formatMetaLabel(entry.label)
+        const value = escapeHtmlWithBreaks(entry.value)
+        parts.push(`      <dt>${escapeHtml(label)}</dt>`)
+        parts.push(`      <dd>${value}</dd>`)
+      }
+      parts.push('    </dl>')
+    }
+
     parts.push('  </article>')
   }
 
@@ -239,6 +397,32 @@ function escapeHtml(value: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
+}
+
+function escapeHtmlWithBreaks(value: string): string {
+  return escapeHtml(value).replace(/\n/g, '<br />')
+}
+
+function formatMetaLabel(label: string): string {
+  const lower = label.toLowerCase()
+  const special: Record<string, string> = {
+    component: 'Component',
+    prop: 'Prop',
+    event: 'Event',
+    slot: 'Slot',
+    category: 'Category',
+    standards: 'Standards'
+  }
+
+  if (special[lower]) {
+    return special[lower]
+  }
+
+  return lower
+    .split(/[-_]/g)
+    .filter(Boolean)
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
 }
 
 function relativeToRoot(path: string): string {

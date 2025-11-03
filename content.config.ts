@@ -70,6 +70,49 @@ export default defineContentConfig({
         hasDocs: z.boolean().default(false),
         hasDemo: z.boolean().default(false)
       })
+    }),
+    componentDocs: defineCollection({
+      type: 'page',
+      source: {
+        include: 'docs/components/*.md',
+        cwd: contentDir
+      },
+      schema: z.object({
+        layout: z.string().optional(),
+        title: z.string(),
+        description: z.string().optional(),
+        status: z.string().optional(),
+        hero: z
+          .object({
+            brow: z.string().optional(),
+            title: z.string().optional(),
+            tagline: z.string().optional(),
+            backgroundColor: z.string().optional(),
+            size: z.string().optional(),
+            hideTopbar: z.boolean().optional()
+          })
+          .optional(),
+        promptId: z.string().optional(),
+        promptVersion: z.string().optional(),
+        promptRunId: z.string().optional(),
+        lastPromptRun: z.string().optional(),
+        componentId: z.string().optional(),
+        componentVersion: z.string().optional(),
+        demoComponent: z.string().optional(),
+        demoPath: z.string().optional(),
+        docsJson: z.string().optional(),
+        legacySource: z.union([z.string(), z.array(z.string())]).optional(),
+        dataHash: z.string().optional(),
+        guidanceHtml: z.string().optional(),
+        codeSources: z
+          .array(
+            z.object({
+              label: z.string(),
+              path: z.string()
+            })
+          )
+          .optional()
+      })
     })
   }
 })

@@ -12,7 +12,7 @@
 
         <li v-for="item in componentsList" :key="item.name" class="component-card | box" data-padding="s" data-border="none">
           <div class="doc-info | stack" data-space="3xs">
-            <NuxtLink :to="`/docs/${item.slug}`" class="doc-title">{{ item.displayName || item.name }}</NuxtLink>
+            <NuxtLink :to="`/docs/components/${item.slug}`" class="doc-title">{{ item.displayName || item.name }}</NuxtLink>
             <span v-if="item.description" class="doc-description">{{ item.description }}</span>
             <ccmButton
               v-if="item.slug"

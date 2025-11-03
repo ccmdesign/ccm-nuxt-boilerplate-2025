@@ -1,6 +1,6 @@
 {
   "displayName": "ccmTable",
-  "description": "",
+  "description": "Accessible, token-driven table with slot-first API and data-driven fallback.\n\nRenders semantic table markup. When the default slot is provided, it renders\nthe given table structure as-is. Otherwise, it can render a simple table from\na 2D data structure via the `data` prop. Visuals are controlled via CSS tokens.",
   "props": [
     {
       "name": "data",
@@ -67,5 +67,10 @@
     }
   ],
   "examples": [],
-  "tags": {}
+  "codeSnippets": [],
+  "tags": {
+    "component": "ccmTable",
+    "category": "molecule",
+    "standards": "all-10"
+  }
 }
