@@ -1,9 +1,12 @@
 <template>
-  <nuxt-link class="article-card | stack" :to="article.path">
-    <h5 v-if="article.category">{{ article.category }}</h5>
-    <h3 v-if="article.title">{{ article.title }}</h3>
-    <p v-if="article.excerpt" v-html="article.excerpt"></p>
-  </nuxt-link>
+  <div class="article-card">
+    <div class="article-card__content | stack">
+      <h5 v-if="article.category">{{ article.category }}</h5>
+      <h3 v-if="article.title"><nuxt-link :to="article.path">{{ article.title }}</nuxt-link></h3>
+      <p v-if="article.excerpt" v-html="article.excerpt"></p>
+    </div>
+    <ccm-article-controls />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -19,7 +22,7 @@ defineProps({
 a { text-decoration: none; }
 
 .article-card {
-  display: block;
+  display: flex;
   color: inherit;
   padding: var(--space-l) var(--space-m);
   border-top: 2px solid var(--color-neutral-tint-05);
@@ -30,12 +33,21 @@ a { text-decoration: none; }
   transition: all 0.4s ease-in-out;
 }
 
-.article-card > * {
+h3 a {
+  color: inherit;
+}
+
+.article-card__content {
+  flex: 1;
+}
+
+
+.article-card__content > * {
   transition: all 0.4s ease-in-out;
   transform: scale(1);
 }
 
-.article-card:hover > * {
+.article-card:hover .article-card__content > * {
   transition: all 0.4s ease-in-out;
   transform: scale(1.02);
 }
@@ -43,13 +55,14 @@ a { text-decoration: none; }
 h3 {
   font-size: var(--size-3) !important;
   margin-block: 0 !important;
+  letter-spacing: 0.015em;
 }
 
 h5 {
   font-family: var(--font-family-body) !important;
   text-transform: uppercase;
   font-size: var(--size--2) !important;
-
+  letter-spacing: 0.15em;
 }
 
 .article-card:hover {
