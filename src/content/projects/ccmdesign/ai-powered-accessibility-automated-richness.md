@@ -17,6 +17,7 @@ keywords:
 primary_keyword: AI-powered accessibility
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: automated-data-visualization-risks
     title: 'Automated Data Visualization: The Hidden Risks of Click-to-Graph'

@@ -19,6 +19,7 @@ keywords:
 primary_keyword: matrícula do imóvel
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts: []
 tldr: >-
   *   **Discrepâncias Físicas e Jurídicas:** Divergências entre a área

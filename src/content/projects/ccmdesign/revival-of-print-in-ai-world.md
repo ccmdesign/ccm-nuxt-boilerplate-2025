@@ -17,6 +17,7 @@ keywords:
 primary_keyword: print in an AI world
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: designing-human-in-the-loop-flag
     title: 'Designing the ''Human in the Loop'' Flag: The New Standard for Digital Trust'

@@ -19,6 +19,7 @@ keywords:
 primary_keyword: protecting IP from AI scraping
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: content-provenance-research-credibility
     title: >-

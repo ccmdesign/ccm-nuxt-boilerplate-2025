@@ -8,14 +8,20 @@ const contentDir = resolve(rootDir, 'src/content')
 
 export default defineContentConfig({
   collections: {
-    blog: defineCollection({
+    projects: defineCollection({
       type: 'page',
       source: {
-        include: 'blog/*.md',
+        include: 'projects/**/*.md',
         cwd: contentDir
       },
       schema: z.object({
-        published: z.boolean().default(true)
+        published: z.boolean().default(true),
+        title: z.string().optional(),
+        excerpt: z.string().optional(),
+        category: z.string().optional(),
+        status: z.string().optional(),
+        date: z.string().optional(),
+        created_at: z.string().optional()
       })
     }),
     casestudies: defineCollection({

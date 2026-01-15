@@ -18,6 +18,7 @@ keywords:
 primary_keyword: data physicalization
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: authenticity-as-design-aesthetic
     title: >-

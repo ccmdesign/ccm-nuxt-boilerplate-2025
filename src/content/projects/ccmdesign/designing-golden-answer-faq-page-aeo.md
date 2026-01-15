@@ -19,6 +19,7 @@ keywords:
 primary_keyword: answer engine optimization
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: designing-for-ai-reader-geo-structured-data
     title: 'Designing for the AI Reader: The Shift to Generative Engine Optimization'

@@ -19,6 +19,7 @@ keywords:
 primary_keyword: structured-data
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: semantic-html-ai-visibility
     title: 'Semantic HTML for AI: The New Standard for Visibility'

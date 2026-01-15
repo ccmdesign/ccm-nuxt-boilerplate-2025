@@ -17,6 +17,7 @@ keywords:
 primary_keyword: dynamic content
 author: CCM Design
 status: ready
+created_at: "2026-01-14"
 related_posts:
   - slug: evaluating-living-review-model
     title: 'Beyond the PDF: Evaluating the ''Living Review'' Model'
