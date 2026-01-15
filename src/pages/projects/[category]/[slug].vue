@@ -1,17 +1,19 @@
 <template>
-  <NuxtLayout name="default">
-    <ccm-section v-if="project">
-      <div class="prose">
-        <ContentRenderer :value="project" />
-      </div>
-    </ccm-section>
-    <ccm-section v-else>
-      <p>Project not found.</p>
-    </ccm-section>
-  </NuxtLayout>
+  <ccm-section v-if="project">
+    <div class="prose">
+      <ContentRenderer :value="project" />
+    </div>
+  </ccm-section>
+  <ccm-section v-else>
+    <p>Project not found.</p>
+  </ccm-section>
 </template>
 
 <script setup>
+definePageMeta({
+  layout: 'article'
+})
+
 const route = useRoute()
 const { category, slug } = route.params
 

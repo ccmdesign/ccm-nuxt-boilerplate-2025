@@ -37,7 +37,7 @@
     /* Typography semantic tokens */
     :root {
       /* Font families */
-      --font-family-display: "Sentinel SSm A", "Sentinel SSm B", sans-serif;
+      --font-family-display: "Instrument Serif", serif;
       --font-family-body: "trade-gothic-next", sans-serif;
       --font-family-icon: "Material Icons";
   

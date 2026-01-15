@@ -1,14 +1,8 @@
 <template>
-  <nuxt-link class="article-card" :to="article.path">
-    <div class="article-card__content">
-      <p v-if="article.category"><strong>Category:</strong> {{ article.category }}</p>
-      <p v-if="article.title"><strong>Title:</strong> {{ article.title }}</p>
-      <p v-if="article.excerpt"><strong>Excerpt:</strong> {{ article.excerpt }}</p>
-      <p v-if="article.status"><strong>Status:</strong> {{ article.status }}</p>
-      <p v-if="article.date"><strong>Date:</strong> {{ article.date }}</p>
-      <p v-if="article.created_at"><strong>Created At:</strong> {{ article.created_at }}</p>
-      <p v-if="article.path"><strong>Path:</strong> {{ article.path }}</p>
-    </div>
+  <nuxt-link class="article-card | stack" :to="article.path">
+    <h5 v-if="article.category">{{ article.category }}</h5>
+    <h3 v-if="article.title">{{ article.title }}</h3>
+    <p v-if="article.excerpt" v-html="article.excerpt"></p>
   </nuxt-link>
 </template>
 
@@ -22,26 +16,47 @@ defineProps({
 </script>
 
 <style scoped>
+a { text-decoration: none; }
+
 .article-card {
   display: block;
-  text-decoration: none;
   color: inherit;
-  padding: var(--space-m);
-  border: 1px solid var(--color-neutral-tint-50);
-  border-radius: var(--border-radius-m);
+  padding: var(--space-l) var(--space-m);
+  border-top: 2px solid var(--color-neutral-tint-05);
+  border-bottom: 2px solid var(--color-neutral-tint-05);
+  margin-top: -2px;
+  --_stack-space: var(--space-xs);
+  color: var(--color-neutral-tint-60);
+  transition: all 0.4s ease-in-out;
+}
+
+.article-card > * {
+  transition: all 0.4s ease-in-out;
+  transform: scale(1);
+}
+
+.article-card:hover > * {
+  transition: all 0.4s ease-in-out;
+  transform: scale(1.02);
+}
+
+h3 {
+  font-size: var(--size-3) !important;
+  margin-block: 0 !important;
+}
+
+h5 {
+  font-family: var(--font-family-body) !important;
+  text-transform: uppercase;
+  font-size: var(--size--2) !important;
+
 }
 
 .article-card:hover {
-  background-color: var(--color-neutral-tint-90);
+  border-color: var(--color-neutral-tint-20);
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease-in-out;
 }
 
-.article-card__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.article-card__content p {
-  margin: 0;
-}
 </style>

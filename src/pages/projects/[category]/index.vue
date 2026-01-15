@@ -1,60 +1,72 @@
 <template>
-  <!-- Action buttons: right-aligned using cluster + split-left -->
-  <ccm-section size="s">
-    <div class="cluster" data-space="s">
-      <span split-left></span>
-      <ccm-button variant="ghost" size="s" to="/login">Login</ccm-button>
-      <ccm-button variant="ghost" size="s" to="/logout">Logout</ccm-button>
-      <ccm-button variant="secondary" size="s" to="/settings">Settings</ccm-button>
-    </div>
-  </ccm-section>
+  <div>
+    <!-- Date filters using tab buttons -->
+    <ccm-section size="s">
+      <div class="cluster" data-space="xl">
+        <ccm-tab-button
+          v-for="filter in dateFilters"
+          :key="filter.value"
+          :label="filter.label"
+          :active="selectedFilter === filter.value"
+          @click="selectedFilter = filter.value"
+        />
+      </div>
+    </ccm-section>
 
-  <!-- Date filters using chips -->
-  <ccm-section size="s">
-    <div class="cluster" data-space="xs">
-      <ccm-chip
-        v-for="filter in dateFilters"
-        :key="filter.value"
-        :label="filter.label"
-        :variant="selectedFilter === filter.value ? 'filled' : 'outlined'"
-        :color="selectedFilter === filter.value ? 'primary' : 'neutral'"
-        interactive
-        @click="selectedFilter = filter.value"
-      />
-    </div>
-  </ccm-section>
-
-  <!-- List of projects (vertical stack) -->
-  <ccm-section>
-    <div class="stack" data-space="s">
-      <article-card
+    <!-- List of projects (vertical stack) -->
+    <ccm-section class="article-list">
+      <ccm-article-card
         v-for="project in filteredProjects"
         :key="project.path"
         :article="project"
       />
       <p v-if="!filteredProjects?.length">No projects found.</p>
-    </div>
-  </ccm-section>
+    </ccm-section>
+  </div>
 </template>
+
+<style scoped>
+.cluster {
+  justify-content: center !important;
+}
+</style>
 
 <script setup>
 const route = useRoute()
 const category = route.params.category
 
-const dateFilters = [
-  { label: 'All Time', value: 'all' },
-  { label: 'This Year', value: 'year' },
-  { label: 'Last 6 Months', value: '6months' },
-  { label: 'Last Month', value: 'month' }
-]
-
 const selectedFilter = ref('all')
+
+// Format date as "16 Jan"
+const formatDate = (dateStr) => {
+  const date = new Date(dateStr)
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+}
 
 // Fetch projects for this category
 const { data: allProjects } = await useAsyncData(`projects-${category}`, () => {
   return queryCollection('projects')
+    .select('path', 'title', 'excerpt', 'category', 'status', 'created_at')
     .where('path', 'LIKE', `/projects/${category}/%`)
     .all()
+})
+
+// Extract unique dates from projects
+const dateFilters = computed(() => {
+  const filters = [{ label: 'All', value: 'all' }]
+  if (!allProjects.value) return filters
+
+  const uniqueDates = [...new Set(
+    allProjects.value
+      .map(p => p.created_at)
+      .filter(Boolean)
+  )].sort().reverse()
+
+  uniqueDates.forEach(date => {
+    filters.push({ label: formatDate(date), value: date })
+  })
+
+  return filters
 })
 
 // Filter by date
@@ -62,16 +74,6 @@ const filteredProjects = computed(() => {
   if (!allProjects.value) return []
   if (selectedFilter.value === 'all') return allProjects.value
 
-  const now = new Date()
-  const cutoff = new Date()
-
-  if (selectedFilter.value === 'year') cutoff.setFullYear(now.getFullYear() - 1)
-  else if (selectedFilter.value === '6months') cutoff.setMonth(now.getMonth() - 6)
-  else if (selectedFilter.value === 'month') cutoff.setMonth(now.getMonth() - 1)
-
-  return allProjects.value.filter(p => {
-    if (!p.date) return true
-    return new Date(p.date) >= cutoff
-  })
+  return allProjects.value.filter(p => p.created_at === selectedFilter.value)
 })
 </script>

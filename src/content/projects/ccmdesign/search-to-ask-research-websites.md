@@ -18,7 +18,7 @@ keywords:
 primary_keyword: conversational-ui
 author: CCM Design
 status: ready
-created_at: "2026-01-14"
+created_at: "2026-01-07"
 related_posts:
   - slug: designing-for-ai-reader-geo-structured-data
     title: 'Designing for the AI Reader: The Shift to Generative Engine Optimization'

@@ -19,7 +19,7 @@ keywords:
 primary_keyword: content provenance
 author: CCM Design
 status: ready
-created_at: "2026-01-14"
+created_at: "2026-01-07"
 related_posts:
   - slug: deepfakes-research-integrity-crisis
     title: AI Deepfakes and the Research Integrity Crisis
